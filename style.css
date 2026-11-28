@@ -868,32 +868,46 @@ img {
   }
 }
 
-/* CENTER THE BOOK */
-.reader {
-  width: min(1100px, calc(100% - 40px));
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.book-spread {
-  width: 100%;
-  margin: 0 auto;
-}
+/* =========================================
+   CENTERED BOOK LAYOUT
+========================================= */
 
 .app-shell {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 20px;
 }
 
-/* INDEPENDENT PAGE SCROLLING */
+.reader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.reader-header {
+  width: 100%;
+  max-width: 1100px;
+}
+
 .book-spread {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
+  width: 100%;
+  max-width: 1100px;
   height: min(650px, 75vh);
   min-height: 500px;
+  margin: 0 auto;
   overflow: hidden;
+  align-items: stretch;
 }
 
 .book-page {
@@ -918,7 +932,22 @@ img {
   background: #a88c61;
   border-radius: 10px;
 }
+
+.reader-navigation {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* MOBILE */
 @media (max-width: 760px) {
+  .app-shell {
+    padding: 65px 18px 75px;
+  }
+
+  .reader {
+    width: 100%;
+  }
+
   .book-spread {
     grid-template-columns: 1fr;
     height: auto;
@@ -930,5 +959,231 @@ img {
     height: 450px;
     min-height: 0;
     overflow-y: auto;
+  }
+}
+
+/* =========================================
+   FINAL READER LAYOUT FIX
+========================================= */
+
+/* Center the entire application */
+.app-shell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 20px;
+  overflow-x: hidden;
+}
+
+/* Keep decorations out of the layout flow */
+.evergreen-branch {
+  position: absolute;
+  width: 230px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.evergreen-branch--left {
+  top: -20px;
+  left: -35px;
+}
+
+.evergreen-branch--right {
+  right: -30px;
+  bottom: -15px;
+  transform: rotate(165deg);
+}
+
+.winter-moon {
+  position: absolute;
+  top: 9%;
+  right: 15%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #f4ead7;
+  box-shadow: 0 0 40px rgba(244, 234, 215, 0.2);
+  pointer-events: none;
+}
+
+/* Reader container */
+.reader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+/* Merry Christmas heading */
+.reader-topline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.reader-title {
+  margin: 0;
+  color: #f8f0e3;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.reader-subtitle {
+  margin: 8px 0 12px;
+  color: #d9b875;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+#pageRange {
+  color: rgba(248, 240, 227, 0.65);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+/* Book and side navigation */
+.book-frame {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  height: min(650px, 75vh);
+  min-height: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #f4ead7;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Independent page scrolling */
+.book-page {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  padding: 45px 35px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a88c61 #e7d8bd;
+}
+
+.book-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-page::-webkit-scrollbar-track {
+  background: #e7d8bd;
+}
+
+.book-page::-webkit-scrollbar-thumb {
+  background: #a88c61;
+  border-radius: 10px;
+}
+
+/* Side page-turn buttons */
+.turn-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 50px;
+  padding: 5px;
+  border: 1px solid rgba(217, 184, 117, 0.6);
+  border-radius: 50%;
+  background: transparent;
+  color: #f8f0e3;
+}
+
+.turn-control svg {
+  width: 24px;
+  height: 24px;
+}
+
+.turn-control:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.reader-footer {
+  margin-top: 22px;
+  color: rgba(248, 240, 227, 0.65);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.back-to-cover {
+  margin-top: 15px;
+  padding: 9px 18px;
+  border: 1px solid rgba(217, 184, 117, 0.6);
+  background: transparent;
+  color: #f8f0e3;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 55px 12px;
+  }
+
+  .reader {
+    width: 100%;
+  }
+
+  .book-frame {
+    grid-template-columns: 25px minmax(0, 1fr) 25px;
+  }
+
+  .book-spread {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .book-page {
+    height: 450px;
+    padding: 35px 22px;
+    overflow-y: auto;
+  }
+
+  .turn-control {
+    width: 25px;
+    height: 38px;
+  }
+
+  .turn-control svg {
+    width: 19px;
+  }
+
+  .reader-title {
+    font-size: 54px;
+  }
+
+  .evergreen-branch {
+    width: 140px;
   }
 }

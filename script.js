@@ -51,7 +51,7 @@ function WinterTree() {
   return `
     <svg class="tree-scene" viewBox="0 0 260 300"
       fill="none" role="img"
-      aria-label="Illustration of a snow-covered Christmas tree">
+      aria-label="Snow-covered Christmas tree">
 
       <defs>
         <linearGradient id="treeGreen" x1="50" y1="20" x2="210" y2="270">
@@ -107,7 +107,7 @@ function WinterTree() {
 }
 
 /* =========================================
-   SUGAR CUBE
+   OPENING SUGAR CUBE
 ========================================= */
 
 function SugarCube() {
@@ -172,7 +172,7 @@ function TimelinePage() {
       image: "images/aMelMelMel.jpg"
     },
     {
-      date: "October 9,10,11th",
+      date: "October 9, 10, 11th",
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
@@ -182,22 +182,18 @@ function TimelinePage() {
       date: "Our daily facetime calls",
       title: "A special memory",
       description:
-        "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
+        "The best part of my day, it makes long distance seem like nothing. You make my life better everyday.",
       image: "images/timeline-4.JPG"
     }
   ];
 
   return `
     <section class="timeline-page">
-      <div class="timeline-heading">
-        <h2>Our story so far!</h2>
-      </div>
+      <h2 class="timeline-heading">Our story so far!</h2>
 
       <div class="timeline">
         ${milestones.map((milestone) => `
           <article class="timeline-item">
-            <span class="timeline-marker"></span>
-
             <div class="timeline-entry">
               <span class="timeline-date">${milestone.date}</span>
               <h3>${milestone.title}</h3>
@@ -221,10 +217,12 @@ function TimelinePage() {
 
 function ReminderPage() {
   return `
-    <section class="placeholder-page love-page reminder-page">
+    <section class="reminder-page">
       <span class="letter-eyebrow">
         For the days you need some affirmations
       </span>
+
+      <h2 class="reminder-heading">A few things to remember...</h2>
 
       <div class="love-reminders">
         <p>You are so, so loved.</p>
@@ -235,7 +233,6 @@ function ReminderPage() {
         <p>You never EVER have to face everything alone.</p>
       </div>
     </section>
-    image: "images/timeline-4.JPG"
   `;
 }
 
@@ -245,10 +242,10 @@ function ReminderPage() {
 
 function VoiceMessagePage() {
   return `
-    <section class="placeholder-page voice-page">
-      <h2>One Last Thing...</h2>
+    <section class="voice-page">
+      <h2 class="voice-heading">One Last Thing...</h2>
 
-      <p>
+      <p class="voice-description">
         I wanted to leave you something special to me. It took me weeks to get
         it right, maybe you just want to hear my voice, but regardless i hope
         this brings you some solace.
@@ -280,11 +277,11 @@ function Cover() {
       <section class="cover-copy">
         <p class="eyebrow">A little something for you</p>
 
-        <h1>
-          Merry<em>Christmas</em>
+        <h1 class="cover-main-title">
+          Merry <em>Christmas</em>
         </h1>
 
-        <p>
+        <p class="cover-description">
           For a quiet moment, a warm candle, and someone dear (preferably me).
         </p>
 
@@ -311,12 +308,15 @@ function Cover() {
 function Reader() {
   return `
     <main class="reader">
-      <div class="reader-topline">
-        <span>A little book of memories</span>
+
+      <header class="reader-topline">
+        <h1 class="reader-title">Merry Christmas</h1>
+        <p class="reader-subtitle">A LITTLE BOOK OF MEMORIES</p>
         <span id="pageRange">Pages 1–2 of 4</span>
-      </div>
+      </header>
 
       <div class="book-frame">
+
         <button class="turn-control turn-control--prev"
           id="previousSpread" disabled
           aria-label="Previous pages" type="button">
@@ -328,6 +328,7 @@ function Reader() {
         </button>
 
         <div class="book-spread">
+
           <div class="book-page book-page--left" id="leftPage">
             ${ChristmasLetter()}
             <span class="page-number">1</span>
@@ -337,6 +338,7 @@ function Reader() {
             ${TimelinePage()}
             <span class="page-number">2</span>
           </div>
+
         </div>
 
         <button class="turn-control turn-control--next"
@@ -347,21 +349,23 @@ function Reader() {
               stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
+
       </div>
 
-      <div class="reader-footer">
+      <footer class="reader-footer">
         <span>Made with love, just for you</span>
-      </div>
+      </footer>
 
       <button class="back-to-cover" id="backToCover" type="button">
         Back to cover
       </button>
+
     </main>
   `;
 }
 
 /* =========================================
-   APP STATE AND NAVIGATION
+   APP STATE
 ========================================= */
 
 const app = document.getElementById("app");
@@ -369,9 +373,14 @@ const app = document.getElementById("app");
 let currentView = "opening";
 let currentSpread = 0;
 
+/* =========================================
+   RENDER APP
+========================================= */
+
 function renderApp() {
   app.innerHTML = `
     <div class="app-shell ${currentView === "opening" ? "app-shell--opening" : ""}">
+
       <div class="winter-moon" aria-hidden="true"></div>
 
       ${FirSprig("evergreen-branch--left")}
@@ -390,13 +399,17 @@ function renderApp() {
       ` : ""}
 
       ${currentView === "cover" ? Cover() : ""}
-
       ${currentView === "reader" ? Reader() : ""}
+
     </div>
   `;
 
   attachEvents();
 }
+
+/* =========================================
+   VIEW NAVIGATION
+========================================= */
 
 function openCover() {
   currentView = "cover";
@@ -421,6 +434,10 @@ function changeSpread(direction) {
   updateSpread();
 }
 
+/* =========================================
+   UPDATE BOOK PAGES
+========================================= */
+
 function updateSpread() {
   const leftPage = document.getElementById("leftPage");
   const rightPage = document.getElementById("rightPage");
@@ -431,12 +448,21 @@ function updateSpread() {
   if (!leftPage || !rightPage) return;
 
   if (currentSpread === 0) {
-    leftPage.innerHTML = ChristmasLetter() + '<span class="page-number">1</span>';
-    rightPage.innerHTML = TimelinePage() + '<span class="page-number">2</span>';
+    leftPage.innerHTML =
+      ChristmasLetter() + '<span class="page-number">1</span>';
+
+    rightPage.innerHTML =
+      TimelinePage() + '<span class="page-number">2</span>';
   } else {
-    leftPage.innerHTML = ReminderPage() + '<span class="page-number">3</span>';
-    rightPage.innerHTML = VoiceMessagePage() + '<span class="page-number">4</span>';
+    leftPage.innerHTML =
+      ReminderPage() + '<span class="page-number">3</span>';
+
+    rightPage.innerHTML =
+      VoiceMessagePage() + '<span class="page-number">4</span>';
   }
+
+  leftPage.scrollTop = 0;
+  rightPage.scrollTop = 0;
 
   pageRange.textContent = currentSpread === 0
     ? "Pages 1–2 of 4"
@@ -446,18 +472,25 @@ function updateSpread() {
   next.disabled = currentSpread === 1;
 }
 
+/* =========================================
+   BUTTON EVENTS
+========================================= */
+
 function attachEvents() {
-  document.getElementById("openSugarCube")?.addEventListener("click", openCover);
-  document.getElementById("openBook")?.addEventListener("click", openReader);
-  document.getElementById("backToCover")?.addEventListener("click", backToCover);
+  document.getElementById("openSugarCube")
+    ?.addEventListener("click", openCover);
 
-  document.getElementById("previousSpread")?.addEventListener("click", () => {
-    changeSpread(-1);
-  });
+  document.getElementById("openBook")
+    ?.addEventListener("click", openReader);
 
-  document.getElementById("nextSpread")?.addEventListener("click", () => {
-    changeSpread(1);
-  });
+  document.getElementById("backToCover")
+    ?.addEventListener("click", backToCover);
+
+  document.getElementById("previousSpread")
+    ?.addEventListener("click", () => changeSpread(-1));
+
+  document.getElementById("nextSpread")
+    ?.addEventListener("click", () => changeSpread(1));
 }
 
 /* =========================================
