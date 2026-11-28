@@ -867,3 +867,68 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* CENTER THE BOOK */
+.reader {
+  width: min(1100px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.book-spread {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.app-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* INDEPENDENT PAGE SCROLLING */
+.book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  height: min(650px, 75vh);
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.book-page {
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a88c61 #e7d8bd;
+}
+
+.book-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-page::-webkit-scrollbar-track {
+  background: #e7d8bd;
+}
+
+.book-page::-webkit-scrollbar-thumb {
+  background: #a88c61;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .book-spread {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .book-page {
+    height: 450px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

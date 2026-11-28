@@ -169,7 +169,7 @@ function TimelinePage() {
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      image: "images/aMelM.jpg"
+      image: "images/aMelMelMel.jpg"
     },
     {
       date: "October 9,10,11th",
@@ -183,7 +183,7 @@ function TimelinePage() {
       title: "A special memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
-      image: "images/timeline-4.heic"
+      image: "images/timeline-4.JPG"
     }
   ];
 
@@ -235,6 +235,7 @@ function ReminderPage() {
         <p>You never EVER have to face everything alone.</p>
       </div>
     </section>
+    image: "images/timeline-4.JPG"
   `;
 }
 
