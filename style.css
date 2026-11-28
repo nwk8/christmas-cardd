@@ -1077,3 +1077,219 @@ img {
     width: 100%;
   }
 }
+
+/* =========================================
+   DEFINITIVE LAYOUT CENTERING
+========================================= */
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#app {
+  display: block;
+}
+
+.app-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 60px 20px;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Decorations never take up layout space */
+.winter-moon,
+.evergreen-branch,
+.scene-caption {
+  position: absolute;
+  pointer-events: none;
+}
+
+.winter-moon {
+  top: 9%;
+  right: 12%;
+}
+
+.evergreen-branch--left {
+  top: 0;
+  left: 0;
+}
+
+.evergreen-branch--right {
+  right: 0;
+  bottom: 0;
+}
+
+.scene-caption {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Title page */
+.title-page {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 120px);
+  margin: 0;
+  padding: 20px;
+
+  text-align: center;
+}
+
+.title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100%, 560px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title-heading {
+  width: 100%;
+  margin: 10px 0 20px;
+  text-align: center;
+}
+
+.title-description {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.title-signature,
+.title-invitation,
+.title-footer {
+  width: 100%;
+  text-align: center;
+}
+
+.title-divider {
+  width: 70px;
+  height: 1px;
+  margin: 25px auto;
+  background: var(--brass);
+}
+
+.sugar-cube-button {
+  display: grid;
+  place-items: center;
+  margin: 25px auto;
+}
+
+/* Reader */
+.reader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(1100px, 100%);
+  max-width: 1100px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.reader-topline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.reader-title,
+.reader-subtitle {
+  width: 100%;
+  text-align: center;
+}
+
+.book-frame {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.book-page {
+  min-width: 0;
+}
+
+.reader-footer,
+.back-to-cover {
+  align-self: center;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 45px 12px 65px;
+  }
+
+  .title-page {
+    min-height: calc(100vh - 110px);
+    padding: 12px;
+  }
+
+  .reader {
+    width: 100%;
+  }
+
+  .book-frame {
+    grid-template-columns: 25px minmax(0, 1fr) 25px;
+  }
+
+  .book-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-page {
+    height: 450px;
+    overflow-y: auto;
+  }
+}
