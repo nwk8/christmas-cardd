@@ -1,7 +1,7 @@
 
 /* =========================================
    CHRISTMAS CARD — VANILLA JAVASCRIPT
-   Faithful recreation of the original App.jsx
+   No intermediate Christmas cover
 ========================================= */
 
 const app = document.getElementById("app");
@@ -46,61 +46,6 @@ function firSprig(className = "") {
       <circle cx="106" cy="89" r="6" fill="#a84347"/>
       <circle cx="248" cy="193" r="6" fill="#b94d4d"/>
       <circle cx="327" cy="244" r="5" fill="#d9b875"/>
-    </svg>`;
-}
-
-function winterTree() {
-  return `
-    <svg class="tree-scene" viewBox="0 0 260 300"
-      fill="none" role="img" aria-label="Snow-covered Christmas tree">
-      <defs>
-        <linearGradient id="treeGreen" x1="50" y1="20" x2="210" y2="270">
-          <stop stop-color="#66866a"/>
-          <stop offset="1" stop-color="#183b32"/>
-        </linearGradient>
-        <linearGradient id="snowWhite" x1="80" y1="20" x2="190" y2="230">
-          <stop stop-color="#fffdf3"/>
-          <stop offset="1" stop-color="#d8e1d5"/>
-        </linearGradient>
-      </defs>
-
-      <path d="M130 31L139 48L157 43L151 61L171 68L153 81L176 91L151 105L183 119L151 134L195 153L150 170L210 195L151 214L222 235H38L109 214L50 195L110 170L66 153L109 134L77 119L108 105L84 91L108 81L89 68L111 61L105 43L124 48Z"
-        fill="url(#treeGreen)" stroke="#c7d2bc" stroke-width="1.5"/>
-
-      <path d="M130 31L139 48L157 43L151 61L171 68L153 81L176 91L151 105L183 119L151 134L195 153L150 170L210 195L151 214L222 235H38L109 214L50 195L110 170L66 153L109 134L77 119L108 105L84 91L108 81L89 68L111 61L105 43L124 48Z"
-        stroke="url(#snowWhite)" stroke-width="3"
-        stroke-linecap="round" stroke-linejoin="round"
-        stroke-dasharray="2 9"/>
-
-      <path d="M119 234H141V264H119Z" fill="#8a5b3e"/>
-      <path d="M129 8L134 19L146 20L137 28L140 40L129 33L118 40L121 28L112 20L124 19Z"
-        fill="#e6c987" stroke="#f5e8c9" stroke-width="1.5"/>
-
-      <g fill="#d8b875">
-        <circle cx="129" cy="78" r="4"/>
-        <circle cx="104" cy="119" r="4"/>
-        <circle cx="155" cy="145" r="4"/>
-        <circle cx="112" cy="179" r="4"/>
-        <circle cx="174" cy="200" r="4"/>
-      </g>
-
-      <g fill="#a84347">
-        <circle cx="145" cy="100" r="5"/>
-        <circle cx="128" cy="158" r="5"/>
-        <circle cx="92" cy="195" r="5"/>
-      </g>
-
-      <g fill="#fffaf0">
-        <circle cx="75" cy="87" r="2"/>
-        <circle cx="188" cy="128" r="2"/>
-        <circle cx="75" cy="177" r="2"/>
-        <circle cx="190" cy="214" r="2"/>
-      </g>
-
-      <path d="M27 266C78 253 181 253 233 266"
-        stroke="#e7e0cb" stroke-width="3" stroke-linecap="round"/>
-      <path d="M48 276C102 267 166 267 213 276"
-        stroke="#b8c8b8" stroke-width="2" stroke-linecap="round"/>
     </svg>`;
 }
 
@@ -299,44 +244,7 @@ function openingScreen() {
 }
 
 /* =========================================
-   CHRISTMAS COVER
-========================================= */
-
-function coverScreen() {
-  return `
-    <main class="cover-scene">
-
-      <section class="cover-copy">
-        <p class="eyebrow">A little something for you</p>
-
-        <h1>Merry<em>Christmas</em></h1>
-
-        <p>
-          For a quiet moment, a warm candle, and someone dear (preferably me).
-        </p>
-
-        <span class="cover-note">Made by yours truly, with love</span>
-      </section>
-
-      <button class="cover-book" id="openBook"
-        aria-label="Open the Christmas book" type="button">
-
-        <div class="cover-art">
-          <span class="cover-small">A little book of memories</span>
-          <h2 class="cover-title">Merry<br>Christmas</h2>
-          ${winterTree()}
-          <span class="cover-year">Christmas 2026</span>
-        </div>
-
-      </button>
-
-    </main>`;
-}
-
-/* =========================================
-   BOOK READER — FOUR DISTINCT PAGES
-   Spread 1: Pages 1 + 2
-   Spread 2: Pages 3 + 4
+   BOOK READER — FOUR PAGES / TWO SPREADS
 ========================================= */
 
 function readerScreen() {
@@ -372,12 +280,14 @@ function readerScreen() {
 
         <div class="book-spread">
 
-          <article class="book-page book-page--left" data-page="${leftPage}">
+          <article class="book-page book-page--left"
+            data-page="${leftPage}">
             ${renderPage(leftPage)}
             <span class="page-number">${leftPage}</span>
           </article>
 
-          <article class="book-page book-page--right" data-page="${rightPage}">
+          <article class="book-page book-page--right"
+            data-page="${rightPage}">
             ${renderPage(rightPage)}
             <span class="page-number">${rightPage}</span>
           </article>
@@ -408,7 +318,7 @@ function readerScreen() {
       </div>
 
       <button class="back-to-cover" id="backToCover" type="button">
-        Back to cover
+        Back to opening
       </button>
 
     </main>`;
@@ -420,17 +330,14 @@ function readerScreen() {
 
 function attachEvents() {
 
+  // Sugar cube opens the book directly.
   document.getElementById("openCube")?.addEventListener("click", () => {
-    view = "cover";
-    renderApp();
-  });
-
-  document.getElementById("openBook")?.addEventListener("click", () => {
     spread = 0;
     view = "reader";
     renderApp();
   });
 
+  // Previous spread.
   document.getElementById("previousPages")?.addEventListener("click", () => {
     if (spread > 0) {
       spread--;
@@ -438,6 +345,7 @@ function attachEvents() {
     }
   });
 
+  // Next spread.
   document.getElementById("nextPages")?.addEventListener("click", () => {
     if (spread < 1) {
       spread++;
@@ -445,9 +353,10 @@ function attachEvents() {
     }
   });
 
+  // Return to the opening screen.
   document.getElementById("backToCover")?.addEventListener("click", () => {
     spread = 0;
-    view = "cover";
+    view = "opening";
     renderApp();
   });
 }
@@ -468,7 +377,6 @@ function renderApp() {
       <span class="scene-caption">December 15, 2026</span>
 
       ${view === "opening" ? openingScreen() : ""}
-      ${view === "cover" ? coverScreen() : ""}
       ${view === "reader" ? readerScreen() : ""}
 
     </div>`;
