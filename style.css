@@ -1293,3 +1293,200 @@ body {
     overflow-y: auto;
   }
 }
+
+
+/* =========================================
+   TWO-SCREEN DESIGN
+========================================= */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 55px 20px;
+  overflow: hidden;
+}
+
+/* =========================================
+   TITLE PAGE CENTERING
+========================================= */
+
+.title-page {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(100vh - 110px);
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title-heading,
+.title-description,
+.title-signature,
+.title-invitation,
+.title-footer {
+  width: 100%;
+  text-align: center;
+}
+
+.title-description {
+  max-width: 430px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.title-divider {
+  width: 70px;
+  height: 1px;
+  margin: 25px auto;
+  background: var(--brass);
+}
+
+.sugar-cube-button {
+  display: grid;
+  place-items: center;
+  margin: 25px auto;
+}
+
+/* =========================================
+   LETTER PAGE CENTERING
+========================================= */
+
+.letter-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - 110px);
+  margin: 0 auto;
+  padding: 35px 20px;
+}
+
+.letter-content {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.letter-heading {
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+.greeting-message,
+.story-text {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  text-align: center;
+  line-height: 1.85;
+}
+
+/* =========================================
+   IMAGES - ORIGINAL PROPORTIONS
+========================================= */
+
+.greeting-image {
+  width: 100%;
+  margin: 30px auto 15px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.greeting-image img {
+  display: block;
+  width: auto;
+  height: auto;
+
+  /* Preserve original image proportions */
+  max-width: 100%;
+  max-height: 65vh;
+
+  object-fit: contain;
+  object-position: center;
+
+  /* Remove all borders and shadows */
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  background: transparent;
+}
+
+.greeting-image figcaption {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* No white frames on any images */
+.greeting-image img,
+.timeline-photo img,
+img {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-to-title {
+  display: block;
+  margin: 30px auto 0;
+  padding: 10px 20px;
+  border: 1px solid var(--brass);
+  background: transparent;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 45px 14px 65px;
+  }
+
+  .title-page,
+  .letter-page {
+    min-height: calc(100vh - 110px);
+    padding: 15px 8px;
+  }
+
+  .letter-content {
+    width: 100%;
+  }
+
+  .greeting-image img {
+    max-width: 100%;
+    max-height: 55vh;
+  }
+
+  .greeting-message,
+  .story-text {
+    font-size: 15px;
+  }
+}
