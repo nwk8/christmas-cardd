@@ -1,12 +1,11 @@
 
 /* =========================================
    CHRISTMAS CARD — VANILLA JAVASCRIPT
-   No intermediate Christmas cover
+   DIRECTLY OPENS TO THE FOUR-PAGE BOOK
 ========================================= */
 
 const app = document.getElementById("app");
 
-let view = "opening";
 let spread = 0;
 
 const TOTAL_PAGES = 4;
@@ -14,7 +13,7 @@ const TOTAL_PAGES = 4;
 const asset = (path) => path;
 
 /* =========================================
-   DECORATIONS
+   EVERGREEN DECORATIONS
 ========================================= */
 
 function firSprig(className = "") {
@@ -196,7 +195,7 @@ function voiceMessagePage() {
 }
 
 /* =========================================
-   PAGE ROUTING
+   PAGE ROUTING — ALL FOUR PAGES
 ========================================= */
 
 const pages = [
@@ -212,39 +211,7 @@ function renderPage(pageNumber) {
 }
 
 /* =========================================
-   OPENING SCREEN
-========================================= */
-
-function sugarCube() {
-  return `
-    <button class="sugar-cube-button" id="openCube"
-      aria-label="Open me" type="button">
-
-      <span class="sugar-cube">
-        <span class="sugar-cube-top"></span>
-        <span class="sugar-cube-front"><span>OPEN ME</span></span>
-        <span class="sugar-cube-side"></span>
-      </span>
-
-    </button>`;
-}
-
-function openingScreen() {
-  return `
-    <main class="opening-scene">
-
-      <div class="opening-copy">
-        <span class="opening-eyebrow">A little something awaits</span>
-        <h1>A Christmas surprise</h1>
-      </div>
-
-      ${sugarCube()}
-
-    </main>`;
-}
-
-/* =========================================
-   BOOK READER — FOUR PAGES / TWO SPREADS
+   BOOK READER — TWO SPREADS
 ========================================= */
 
 function readerScreen() {
@@ -317,10 +284,6 @@ function readerScreen() {
         <span>Made with love, just for you</span>
       </div>
 
-      <button class="back-to-cover" id="backToCover" type="button">
-        Back to opening
-      </button>
-
     </main>`;
 }
 
@@ -330,14 +293,6 @@ function readerScreen() {
 
 function attachEvents() {
 
-  // Sugar cube opens the book directly.
-  document.getElementById("openCube")?.addEventListener("click", () => {
-    spread = 0;
-    view = "reader";
-    renderApp();
-  });
-
-  // Previous spread.
   document.getElementById("previousPages")?.addEventListener("click", () => {
     if (spread > 0) {
       spread--;
@@ -345,7 +300,6 @@ function attachEvents() {
     }
   });
 
-  // Next spread.
   document.getElementById("nextPages")?.addEventListener("click", () => {
     if (spread < 1) {
       spread++;
@@ -353,12 +307,6 @@ function attachEvents() {
     }
   });
 
-  // Return to the opening screen.
-  document.getElementById("backToCover")?.addEventListener("click", () => {
-    spread = 0;
-    view = "opening";
-    renderApp();
-  });
 }
 
 /* =========================================
@@ -367,7 +315,7 @@ function attachEvents() {
 
 function renderApp() {
   app.innerHTML = `
-    <div class="app-shell ${view === "opening" ? "app-shell--opening" : ""}">
+    <div class="app-shell">
 
       <div class="winter-moon" aria-hidden="true"></div>
 
@@ -376,8 +324,7 @@ function renderApp() {
 
       <span class="scene-caption">December 15, 2026</span>
 
-      ${view === "opening" ? openingScreen() : ""}
-      ${view === "reader" ? readerScreen() : ""}
+      ${readerScreen()}
 
     </div>`;
 
@@ -385,7 +332,7 @@ function renderApp() {
 }
 
 /* =========================================
-   START APPLICATION
+   START DIRECTLY ON PAGE 1
 ========================================= */
 
 renderApp();
