@@ -8,149 +8,234 @@
 :root {
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: #f6eddd;
-  background: #173c37;
+  background: #183b2c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --forest: #183b2c;
+  --forest-dark: #10291f;
+  --forest-light: #31583f;
+  --cream: #f6eddd;
+  --paper: #f4ead8;
+  --ink: #354333;
+  --gold: #c8a96b;
+  --muted-gold: #ad9361;
+  --red: #a84347;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
+html,
+body,
+#root,
+#app {
+  width: 100%;
   min-height: 100%;
-  scroll-behavior: smooth;
+  margin: 0;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at top, #28564b 0%, #173c37 55%, #102d29 100%);
+  overflow-x: hidden;
 }
 
 button {
   font: inherit;
 }
 
-#app {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 32px 20px;
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 /* =========================================
-   MAIN SCENE
+   OPENING SCREEN
 ========================================= */
 
-.scene {
+.app-shell {
   position: relative;
   width: 100%;
-  min-height: calc(100vh - 64px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 28px;
+  min-height: 100vh;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 38%, #31583f 0%, transparent 55%),
+    linear-gradient(145deg, #1d4432, #10291f);
 }
 
-.scene-caption {
-  color: #d8c6a8;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-align: center;
+.app-shell--opening {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
 }
 
-.moon {
+.winter-moon {
   position: absolute;
-  top: 7%;
-  right: 12%;
+  top: 9%;
+  right: 14%;
   width: 65px;
   height: 65px;
   border-radius: 50%;
-  background: #f6eddd;
-  box-shadow: 0 0 35px #f6eddd55;
+  background: #f1e5c9;
   opacity: 0.8;
+  box-shadow: 0 0 35px rgba(241, 229, 201, 0.18);
 }
 
-.fir-sprig {
+.evergreen-branch {
   position: absolute;
-  color: #a8b9a0;
-  opacity: 0.55;
+  width: min(270px, 25vw);
+  height: auto;
   pointer-events: none;
+  opacity: 0.75;
+}
+
+.evergreen-branch--left {
+  top: 0;
+  left: 0;
+  transform: rotate(-12deg);
+  transform-origin: top left;
+}
+
+.evergreen-branch--right {
+  right: 0;
+  bottom: 0;
+  transform: rotate(168deg);
+  transform-origin: bottom right;
+}
+
+.opening-scene {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.opening-copy {
+  margin-bottom: 24px;
+}
+
+.opening-eyebrow {
+  margin: 0 0 8px;
+  color: #d8c49b;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.opening-copy h1 {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.scene-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d8c49b;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
 }
 
 /* =========================================
-   OPENING SCREEN — SUGAR CUBE
+   SUGAR CUBE
 ========================================= */
 
-.opening-screen {
-  width: 100%;
-  min-height: 75vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 20px;
-}
-
-.opening-screen h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  font-weight: 400;
-  margin: 0;
-  color: #f6eddd;
-}
-
-.opening-screen p {
-  font-size: 19px;
-  color: #d8c6a8;
-  margin: 0;
+.sugar-cube-button {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 500px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sugar-cube {
-  width: 150px;
-  height: 150px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
+  width: 85px;
+  height: 85px;
+  transform-style: preserve-3d;
+  transform: rotate(-30deg) rotateX(18deg);
   transition: transform 0.35s ease;
+  animation: cube-float 3s ease-in-out infinite;
 }
 
-.sugar-cube:hover {
-  transform: translateY(-8px) rotate(-4deg);
+.sugar-cube-button:hover .sugar-cube {
+  transform: rotate(-30deg) rotateX(18deg) scale(1.08);
 }
 
-.sugar-cube img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.sugar-cube-top,
+.sugar-cube-front,
+.sugar-cube-side {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(145deg, #fffdf4, #e8dfcc);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.6);
 }
 
-.open-button {
-  border: 1px solid #d8c6a8;
-  background: transparent;
-  color: #f6eddd;
-  padding: 12px 32px;
-  letter-spacing: 0.2em;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.25s ease;
+.sugar-cube-top {
+  top: 0;
+  left: 0;
+  width: 85px;
+  height: 85px;
+  transform: rotateX(90deg) translateZ(42px);
 }
 
-.open-button:hover {
-  background: #d8c6a8;
-  color: #173c37;
+.sugar-cube-front {
+  top: 0;
+  left: 0;
+  width: 85px;
+  height: 85px;
+  transform: translateZ(42px);
+  color: #667052;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sugar-cube-side {
+  top: 0;
+  left: 0;
+  width: 85px;
+  height: 85px;
+  transform: rotateY(90deg) translateZ(42px);
+  background: linear-gradient(145deg, #ded4c0, #c9bea9);
+}
+
+@keyframes cube-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
 }
 
 /* =========================================
@@ -158,382 +243,657 @@ button {
 ========================================= */
 
 .reader {
-  width: min(100%, 920px);
-  margin: 0 auto;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 18px 20px;
+  background:
+    radial-gradient(ellipse at center, #31583f 0%, transparent 75%),
+    linear-gradient(145deg, #1d4432, #10291f);
+}
+
+.reader-topline {
+  margin: 0 0 18px;
+  color: #e3d4b4;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .book-frame {
-  width: 100%;
+  position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 15px;
+  justify-content: center;
+  width: min(920px, 100%);
+  margin: 0 auto;
 }
 
 .book-spread {
-  width: min(100%, 820px);
-  aspect-ratio: 1 / 1;
-  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(760px, calc(100% - 100px));
+  min-height: 430px;
+  max-height: 570px;
   overflow: hidden;
   border-radius: 5px;
-  background: #e8d9bd;
+  background: var(--paper);
   box-shadow:
-    0 25px 65px #00000045,
-    0 5px 15px #00000025;
-  position: relative;
+    0 18px 45px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* =========================================
-   INDIVIDUAL BOOK PAGES
-========================================= */
-
 .book-page {
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  padding: clamp(22px, 4vw, 48px);
-  background: #f5ead7;
-  color: #51402f;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow-y: auto;
   position: relative;
+  min-width: 0;
+  min-height: 430px;
+  padding: 30px 28px;
+  overflow-y: auto;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+    var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: #b6a88c transparent;
 }
 
 .book-page--left {
-  border-right: 1px solid #d5c2a3;
-  box-shadow: inset -12px 0 18px -18px #59442e;
+  border-right: 1px solid rgba(120, 103, 72, 0.2);
 }
 
 .book-page--right {
-  border-left: 1px solid #e5d5bc;
-  box-shadow: inset 12px 0 18px -18px #59442e;
-}
-
-/* Centre fold */
-
-.book-spread::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 10px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background: linear-gradient(
-    to right,
-    #bba88733,
-    #8e765344,
-    #bba88733
-  );
+  border-left: 1px solid rgba(120, 103, 72, 0.08);
 }
 
 /* =========================================
-   LETTER CONTENT
+   PAGE TURN ARROWS
 ========================================= */
 
-.letter-content {
-  width: 100%;
-  max-width: 340px;
-  margin: auto;
+.turn-control {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(232, 216, 180, 0.5);
+  border-radius: 50%;
+  color: var(--cream);
+  background: rgba(16, 41, 31, 0.65);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.turn-control:hover {
+  background: rgba(200, 169, 107, 0.3);
+}
+
+.turn-control--prev {
+  left: 5px;
+}
+
+.turn-control--next {
+  right: 5px;
+}
+
+.turn-control svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================
+   READER FOOTER
+========================================= */
+
+.reader-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  color: #e3d4b4;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
   text-align: center;
 }
 
-.letter-content h2 {
+.back-to-cover {
+  padding: 5px 12px;
+  border: 0;
+  color: #d8c49b;
+  background: transparent;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================
+   CHRISTMAS LETTER
+========================================= */
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.greeting-content {
+  width: 100%;
+  max-width: 360px;
+}
+
+.greeting-text {
+  margin: 0 auto;
+}
+
+.letter-heading {
+  margin: 0 0 15px;
+  color: #526448;
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 400;
-  color: #7b6046;
-  margin: 0 0 20px;
+  line-height: 1.2;
 }
 
-.letter-content p {
-  font-size: clamp(14px, 1.7vw, 18px);
-  line-height: 1.8;
-  margin: 0 0 16px;
-  color: #594936;
+.greeting-message,
+.story-text {
+  margin: 0 0 13px;
+  color: #4a5142;
+  font-size: 0.98rem;
+  line-height: 1.55;
 }
 
-.letter-content img {
-  display: block;
-  max-width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  margin: 18px auto;
-  border-radius: 3px;
+.greeting-image {
+  width: min(190px, 75%);
+  margin: 18px auto 0;
 }
 
-.letter-signature {
-  font-family: 'Great Vibes', cursive;
-  font-size: 30px;
-  color: #7b6046;
-  margin-top: 20px;
+.greeting-image img {
+  width: 100%;
+  max-height: 170px;
+  border: 4px solid #fffaf0;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.greeting-image figcaption {
+  margin-top: 6px;
+  color: #7d765f;
+  font-size: 0.8rem;
+  font-style: italic;
 }
 
 /* =========================================
    TIMELINE
 ========================================= */
 
-.timeline-content {
+.timeline-page {
   width: 100%;
-  max-width: 340px;
-  text-align: center;
-  margin: auto;
 }
 
-.timeline-content h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  font-weight: 400;
-  color: #7b6046;
+.timeline-heading {
   margin: 0 0 18px;
+  color: #526448;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  text-align: center;
 }
 
-.timeline-content p {
-  font-size: 17px;
-  line-height: 1.7;
-  color: #594936;
-}
-
-.timeline-content img {
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
   width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  margin: 12px auto;
+  padding-left: 17px;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 4px;
+  width: 1px;
+  background: #b9a77e;
+  content: '';
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 95px;
+  gap: 10px;
+  align-items: start;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 5px;
+  left: -17px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #f4ead8;
+  border-radius: 50%;
+  background: #9b7650;
+}
+
+.timeline-entry {
+  min-width: 0;
+}
+
+.timeline-date {
+  margin: 0 0 4px;
+  color: #9b7650;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timeline-entry h3 {
+  margin: 0 0 5px;
+  color: #40533d;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.timeline-entry p {
+  margin: 0;
+  color: #59604e;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.timeline-photo {
+  width: 95px;
+  height: 95px;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid #fffaf0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* =========================================
-   LOVE REMINDERS
+   REMINDERS
 ========================================= */
 
-.reminders-content {
+.placeholder-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: 340px;
-  margin: auto;
+  min-height: 100%;
   text-align: center;
 }
 
-.reminders-content h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  font-weight: 400;
-  color: #7b6046;
-  margin: 0 0 22px;
+.love-page {
+  padding: 15px 5px;
 }
 
-.reminder {
-  font-size: 19px;
-  line-height: 1.6;
-  color: #594936;
-  padding: 12px 0;
-  border-bottom: 1px solid #d9c8ad;
+.letter-eyebrow {
+  display: block;
+  margin-bottom: 25px;
+  color: #9b7650;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.love-reminders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 330px;
+}
+
+.love-reminders p {
+  margin: 0;
+  color: #526448;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
 }
 
 /* =========================================
    VOICE MESSAGE
 ========================================= */
 
-.voice-content {
-  width: 100%;
-  max-width: 340px;
-  text-align: center;
-  margin: auto;
+.voice-page {
+  padding: 20px 8px;
 }
 
-.voice-content h2 {
+.voice-page h2 {
+  margin: 0 0 14px;
+  color: #526448;
   font-family: 'Great Vibes', cursive;
-  font-size: 40px;
+  font-size: 2.2rem;
   font-weight: 400;
-  color: #7b6046;
 }
 
-.voice-content p {
-  color: #594936;
-  font-size: 17px;
-  line-height: 1.7;
+.voice-page > p {
+  max-width: 320px;
+  margin: 0 auto 25px;
+  color: #59604e;
+  font-size: 0.98rem;
+  line-height: 1.55;
 }
 
-.voice-content audio {
-  width: 100%;
-  margin-top: 20px;
-}
-
-/* =========================================
-   NAVIGATION
-========================================= */
-
-.reader-navigation {
-  width: 100%;
+.voice-player {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 24px;
+  width: 100%;
+  max-width: 310px;
+  padding: 20px 15px;
+  border: 1px solid #d7c8aa;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.3);
 }
 
-.reader-navigation button {
-  border: 1px solid #d8c6a8;
+.voice-player-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  border-radius: 50%;
   color: #f6eddd;
-  background: transparent;
-  padding: 10px 24px;
-  cursor: pointer;
-  letter-spacing: 0.12em;
-  font-size: 13px;
-  transition: all 0.25s ease;
+  background: #667b58;
+  font-size: 1.3rem;
 }
 
-.reader-navigation button:hover {
-  background: #d8c6a8;
-  color: #173c37;
+.voice-player-title {
+  margin: 0 0 13px;
+  color: #526448;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
-.reader-navigation button:disabled {
-  opacity: 0.3;
-  cursor: default;
+.voice-player audio {
+  width: 100%;
+  max-width: 270px;
+  height: 38px;
 }
 
-.reader-navigation button:disabled:hover {
-  background: transparent;
-  color: #f6eddd;
+.page-closing {
+  margin-top: 25px;
+  color: #8b7655;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem;
 }
 
 /* =========================================
-   RESPONSIVE — TABLET
+   TABLET
 ========================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 700px) {
   .reader {
-    width: 100%;
+    padding: 18px 10px;
+  }
+
+  .reader-topline {
+    margin-bottom: 13px;
+    font-size: 0.78rem;
   }
 
   .book-frame {
-    padding: 8px;
-  }
-
-  .book-spread {
     width: 100%;
   }
 
-  .book-page {
-    padding: 22px;
+  .book-spread {
+    width: calc(100% - 76px);
+    min-height: 400px;
+    max-height: 520px;
   }
 
-  .letter-content p {
-    font-size: 15px;
+  .book-page {
+    min-height: 400px;
+    padding: 22px 17px;
+  }
+
+  .turn-control {
+    width: 32px;
+    height: 32px;
+  }
+
+  .turn-control--prev {
+    left: 3px;
+  }
+
+  .turn-control--next {
+    right: 3px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr 75px;
+    gap: 8px;
+  }
+
+  .timeline-photo {
+    width: 75px;
+    height: 75px;
   }
 }
 
 /* =========================================
-   RESPONSIVE — MOBILE
+   MOBILE
 ========================================= */
 
-@media (max-width: 520px) {
-  #app {
-    padding: 15px 10px;
+@media (max-width: 480px) {
+  .app-shell--opening {
+    padding: 25px 15px;
   }
 
-  .scene {
-    min-height: calc(100vh - 30px);
-    gap: 18px;
+  .winter-moon {
+    top: 8%;
+    right: 12%;
+    width: 45px;
+    height: 45px;
   }
 
-  .opening-screen {
-    min-height: 70vh;
+  .evergreen-branch {
+    width: 190px;
   }
 
-  .sugar-cube {
+  .opening-copy h1 {
+    font-size: 2.35rem;
+  }
+
+  .opening-eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .sugar-cube-button {
     width: 125px;
     height: 125px;
   }
 
-  .reader {
-    gap: 14px;
+  .sugar-cube {
+    transform: rotate(-30deg) rotateX(18deg) scale(0.85);
   }
 
-  .book-frame {
-    padding: 0;
+  .sugar-cube-button:hover .sugar-cube {
+    transform: rotate(-30deg) rotateX(18deg) scale(0.92);
+  }
+
+  .reader {
+    justify-content: center;
+    padding: 14px 6px;
+  }
+
+  .reader-topline {
+    margin-bottom: 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
   }
 
   .book-spread {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+    width: calc(100% - 54px);
+    min-height: 390px;
+    max-height: 70vh;
   }
 
   .book-page {
-    padding: 12px 10px;
+    min-height: 390px;
+    padding: 17px 11px;
   }
 
   .book-page--left {
-    border-right: 1px solid #d5c2a3;
+    border-right: 1px solid rgba(120, 103, 72, 0.2);
   }
 
-  .book-page--right {
-    border-left: 1px solid #e5d5bc;
+  .letter-heading {
+    font-size: 1.65rem;
   }
 
-  .letter-content {
-    max-width: 100%;
+  .greeting-message,
+  .story-text {
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 
-  .letter-content h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
+  .greeting-image {
+    width: 90%;
+    margin-top: 12px;
   }
 
-  .letter-content p {
-    font-size: 12px;
-    line-height: 1.55;
-    margin-bottom: 10px;
+  .greeting-image img {
+    max-height: 115px;
   }
 
-  .letter-content img {
-    max-height: 130px;
-    margin: 8px auto;
+  .timeline-heading {
+    margin-bottom: 13px;
+    font-size: 1.6rem;
   }
 
-  .letter-signature {
-    font-size: 23px;
+  .timeline {
+    gap: 13px;
   }
 
-  .timeline-content h2,
-  .reminders-content h2,
-  .voice-content h2 {
-    font-size: 27px;
+  .timeline-item {
+    grid-template-columns: 1fr 55px;
+    gap: 6px;
   }
 
-  .timeline-content p,
-  .voice-content p {
-    font-size: 13px;
+  .timeline-photo {
+    width: 55px;
+    height: 55px;
+    border-width: 2px;
   }
 
-  .timeline-content img {
-    max-height: 130px;
+  .timeline-date {
+    font-size: 0.62rem;
   }
 
-  .reminder {
-    font-size: 13px;
-    padding: 8px 0;
+  .timeline-entry h3 {
+    font-size: 0.82rem;
   }
 
-  .reader-navigation {
-    gap: 12px;
+  .timeline-entry p {
+    font-size: 0.7rem;
+    line-height: 1.3;
   }
 
-  .reader-navigation button {
-    padding: 9px 15px;
-    font-size: 11px;
+  .letter-eyebrow {
+    margin-bottom: 18px;
+    font-size: 0.67rem;
   }
 
-  .moon {
-    width: 42px;
-    height: 42px;
+  .love-reminders {
+    gap: 13px;
+  }
+
+  .love-reminders p {
+    font-size: 1.35rem;
+  }
+
+  .voice-page h2 {
+    font-size: 1.85rem;
+  }
+
+  .voice-page > p {
+    font-size: 0.84rem;
+  }
+
+  .voice-player {
+    padding: 14px 9px;
+  }
+
+  .voice-player audio {
+    width: 100%;
+  }
+
+  .page-closing {
+    font-size: 1.5rem;
+  }
+
+  .turn-control {
+    width: 27px;
+    height: 27px;
+  }
+
+  .turn-control svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .reader-footer {
+    margin-top: 12px;
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 650px) {
+  .reader {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .reader-topline {
+    margin-bottom: 8px;
+  }
+
+  .book-spread {
+    min-height: 0;
+    max-height: 68vh;
+  }
+
+  .book-page {
+    min-height: 0;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .reader-footer {
+    margin-top: 8px;
+  }
+
+  .greeting-image img {
+    max-height: 100px;
   }
 }
