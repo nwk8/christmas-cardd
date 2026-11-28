@@ -6,49 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173c37">
   <meta name="description" content="A little Christmas love letter.">
-  <title>Our Christmas</title>
+  <title>A Christmas Surprise</title>
   <link rel="stylesheet" href="style.css">
-
-
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-
-  <main class="app">
-    <!-- Opening screen -->
-    <section id="opening" class="screen opening">
-      <div class="opening-decoration">✦</div>
-      <p class="eyebrow">A little something for you</p>
-      <h1>Merry Christmas,<br><span>my love.</span></h1>
-      <p class="opening-note">I made something for you.</p>
-      <button id="openCard" class="primary-button">Open your letter</button>
-      <div class="opening-decoration bottom">❄</div>
-    </section>
-
-    <!-- Card -->
-    <section id="card" class="screen card-screen hidden">
-      <div class="book">
-        <div class="book-header">
-          <span>WITH LOVE, ALWAYS</span>
-          <span id="pageLabel">01 / 04</span>
-        </div>
-
-        <article id="page" class="page">
-          <!-- Content rendered by script.js -->
-        </article>
-
-        <div class="book-footer">
-          <button id="prevPage" class="nav-button" aria-label="Previous page">←</button>
-          <span class="page-dots" id="pageDots"></span>
-          <button id="nextPage" class="nav-button" aria-label="Next page">→</button>
-        </div>
-      </div>
-
-      <button id="closeCard" class="close-button">Close letter</button>
-    </section>
-  </main>
-
+  <div id="app"></div>
   <script src="script.js"></script>
 </body>
-
 </html>
