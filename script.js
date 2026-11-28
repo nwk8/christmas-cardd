@@ -169,7 +169,7 @@ function TimelinePage() {
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      image: "images/aMelMelMel.jpg"
+      image: "images/aMelM.jpg"
     },
     {
       date: "October 9,10,11th",
