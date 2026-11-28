@@ -172,6 +172,7 @@ button {
   0%, 100% {
     translate: 0 0;
   }
+
   50% {
     translate: 0 -9px;
   }
@@ -205,7 +206,7 @@ button {
 }
 
 /* =========================================
-   BOOK FRAME + ARROWS
+   BOOK FRAME
 ========================================= */
 
 .book-frame {
@@ -308,23 +309,41 @@ button {
 }
 
 /* =========================================
-   LETTER IMAGE
-   Preserves original image proportions
+   IMAGES — ORIGINAL PROPORTIONS
 ========================================= */
 
-.greeting-image {
+/*
+  No fixed image heights.
+  No square aspect ratios.
+  No cropping.
+  The browser calculates image height from
+  each image's original dimensions.
+*/
+
+.greeting-image,
+.timeline-photo {
   display: block;
-  width: min(220px, 100%);
   height: auto;
-  margin: 20px auto 0;
-  padding: 0;
+  max-height: none;
+  aspect-ratio: auto;
   overflow: visible;
+  padding: 0;
+}
+
+/* Letter image */
+
+.greeting-image {
+  width: 100%;
+  max-width: 240px;
+  margin: 20px auto 0;
 }
 
 .greeting-image img {
   display: block;
   width: 100%;
   height: auto;
+  min-height: 0;
+  max-width: 100%;
   max-height: none;
   aspect-ratio: auto;
   object-fit: contain;
@@ -428,21 +447,20 @@ button {
   line-height: 1.6;
 }
 
-/* Timeline photos keep their natural aspect ratio */
+/* Timeline images */
 
 .timeline-photo {
-  display: block;
-  width: min(150px, 100%);
-  height: auto;
+  width: 100%;
+  max-width: 180px;
   margin: 12px 0 0;
-  padding: 0;
-  overflow: visible;
 }
 
 .timeline-photo img {
   display: block;
   width: 100%;
   height: auto;
+  min-height: 0;
+  max-width: 100%;
   max-height: none;
   aspect-ratio: auto;
   object-fit: contain;
@@ -593,7 +611,7 @@ button {
 }
 
 /* =========================================
-   READER FOOTER / BACK BUTTON
+   READER FOOTER
 ========================================= */
 
 .reader-footer {
@@ -618,7 +636,7 @@ button {
 }
 
 .back-to-cover:hover {
-  background: rgba(244, 234, 216, 0.12);
+  background: rgba(244, 224, 216, 0.12);
 }
 
 /* =========================================
@@ -675,7 +693,7 @@ button {
   }
 
   .greeting-image {
-    width: min(190px, 85%);
+    max-width: 200px;
   }
 
   .timeline {
@@ -683,7 +701,7 @@ button {
   }
 
   .timeline-photo {
-    width: min(130px, 100%);
+    max-width: 150px;
   }
 
   .love-reminders p {
@@ -706,6 +724,6 @@ button {
   }
 
   .greeting-image {
-    width: min(165px, 85%);
+    max-width: 175px;
   }
 }
