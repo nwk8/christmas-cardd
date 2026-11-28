@@ -1,12 +1,13 @@
 
 /* =========================================
-   CHRISTMAS LETTER — VANILLA JAVASCRIPT
+   CHRISTMAS CARD — VANILLA JAVASCRIPT
 ========================================= */
 
 const app = document.getElementById("app");
 
 let view = "opening";
-let pageIndex = 0;
+let sectionIndex = 0;
+let letterSpread = 0;
 
 const asset = (path) => `./images/${path}`;
 
@@ -16,93 +17,118 @@ const asset = (path) => `./images/${path}`;
 
 function firSprig(className = "") {
   return `
-    <svg class="evergreen-branch ${className}"
-         viewBox="0 0 300 220"
-         xmlns="http://www.w3.org/2000/svg"
-         aria-hidden="true">
-      <g fill="none" stroke="#9aab8a" stroke-width="2"
-         stroke-linecap="round">
-        <path d="M10 15 Q145 110 285 200"/>
-        ${Array.from({ length: 19 }, (_, i) => {
-          const x = 15 + i * 14;
-          const y = 20 + i * 9;
-          return `
-            <path d="M${x} ${y} l-25 -20"/>
-            <path d="M${x} ${y} l-30 5"/>
-            <path d="M${x} ${y} l-15 25"/>
-            <path d="M${x} ${y} l20 -25"/>
-            <path d="M${x} ${y} l25 5"/>
-            <path d="M${x} ${y} l10 25"/>
-          `;
-        }).join("")}
-      </g>
-    </svg>
+    <div class="fir-sprig ${className}" aria-hidden="true">
+      ❧
+    </div>
   `;
 }
 
 /* =========================================
-   OPENING SCREEN — SUGAR CUBE
+   OPENING SCREEN
 ========================================= */
 
 function openingScreen() {
   return `
-    <section class="opening-scene">
-      <div class="opening-copy">
-        <p class="opening-eyebrow">Something just for you</p>
-        <h1>A Christmas surprise</h1>
-      </div>
+    <main class="opening-screen">
 
-      <button class="sugar-cube-button" id="open-letter"
-              aria-label="Open your Christmas letter">
-        <span class="sugar-cube">
-          <span class="sugar-cube-top"></span>
-          <span class="sugar-cube-side"></span>
-          <span class="sugar-cube-front">
-            <span>OPEN ME</span>
-          </span>
-        </span>
+      <p>Something just for you</p>
+
+      <h1>A Christmas surprise</h1>
+
+      <button
+        class="sugar-cube"
+        id="open-card"
+        aria-label="Open your Christmas letter"
+      >
+        <span class="sugar-cube-shape">❄</span>
       </button>
-    </section>
+
+      <button class="open-button" id="open-button">
+        OPEN ME
+      </button>
+
+    </main>
   `;
 }
 
 /* =========================================
-   LETTER PAGE
+   LETTER — FOUR INDIVIDUAL PAGES
+========================================= */
+
+const letterPages = [
+
+  // PAGE 1
+  `
+    <div class="letter-content">
+      <h2>My love,</h2>
+
+      <p>
+        Your first page of the letter goes here.
+        Write your opening thoughts here.
+      </p>
+    </div>
+  `,
+
+  // PAGE 2
+  `
+    <div class="letter-content">
+
+      <p>
+        Your second page of the letter goes here.
+        Continue your message here.
+      </p>
+
+    </div>
+  `,
+
+  // PAGE 3
+  `
+    <div class="letter-content">
+
+      <p>
+        Your third page of the letter goes here.
+        Continue your message here.
+      </p>
+
+    </div>
+  `,
+
+  // PAGE 4
+  `
+    <div class="letter-content">
+
+      <p>
+        Your final page of the letter goes here.
+      </p>
+
+      <div class="letter-signature">
+        With all my love
+      </div>
+
+    </div>
+  `
+];
+
+/* =========================================
+   LETTER SPREAD RENDERING
 ========================================= */
 
 function letterPage() {
+  const leftPage = letterPages[letterSpread * 2];
+  const rightPage = letterPages[letterSpread * 2 + 1];
+
   return `
-    <section class="greeting">
-      <div class="greeting-content">
-        <div class="greeting-text">
-          <p class="letter-eyebrow">For my love</p>
-          <h2 class="letter-heading">Merry Christmas, my love.</h2>
+    <div class="book-spread">
 
-          <p class="greeting-message">
-            Merry Christmas, my love. I wanted to give you something
-            that you could keep, something to remind you of how loved
-            you are and how grateful I am to have you in my life.
-          </p>
+      <section class="book-page book-page--left">
+        ${leftPage}
+      </section>
 
-          <p class="greeting-message">
-            Even from a distance, you have become such a meaningful
-            part of my days. I hope this little gift brings you some
-            warmth, happiness, and a reminder that I am always
-            cheering you on.
-          </p>
+      <section class="book-page book-page--right">
+        ${rightPage}
+      </section>
 
-          <p class="greeting-message">
-            I love you. Always.
-          </p>
-        </div>
-
-        <figure class="greeting-image">
-          <img src="${asset("page3.heic")}"
-               alt="A memory together"
-               onerror="this.onerror=null;this.src='./images/page3.JPG';">
-        </figure>
-      </div>
-    </section>
+    </div>
   `;
 }
 
@@ -112,64 +138,46 @@ function letterPage() {
 
 function timelinePage() {
   return `
-    <section class="timeline-page">
-      <div class="timeline-heading">
-        <p class="letter-eyebrow">Little moments, big feelings</p>
-        <h2>Our story</h2>
-      </div>
+    <div class="book-spread">
 
-      <div class="timeline">
+      <section class="book-page book-page--left">
+        <div class="timeline-content">
 
-        <div class="timeline-item">
-          <span class="timeline-marker"></span>
-          <div class="timeline-entry">
-            <span class="timeline-date">June 26th / September 29th, 10:20pm</span>
-            <h3>The beginning</h3>
-            <p>
-              Somewhere along the way, something that started so simply
-              became something I treasure so much.
-            </p>
-            <figure class="timeline-photo">
-              <img src="${asset("aMelMelMel.jpg")}"
-                   alt="A memory of us">
-            </figure>
-          </div>
+          <h2>Our little memories</h2>
+
+          <img
+            src="${asset("aMelMelMel.jpg")}"
+            alt="A memory together"
+          >
+
+          <p>
+            A little moment that means so much to me.
+          </p>
+
         </div>
+      </section>
 
-        <div class="timeline-item">
-          <span class="timeline-marker"></span>
-          <div class="timeline-entry">
-            <span class="timeline-date">October 9th, 10th and 11th</span>
-            <h3>Our first date</h3>
-            <p>
-              One of the memories I will always hold close.
-              I am so glad we got to make it ours.
-            </p>
-            <figure class="timeline-photo">
-              <img src="${asset("timeline-1.HEIC")}"
-                   alt="Our first date">
-            </figure>
-          </div>
+      <section class="book-page book-page--right">
+        <div class="timeline-content">
+
+          <img
+            src="${asset("timeline-1.HEIC")}"
+            alt="Another memory together"
+          >
+
+          <p>
+            Another memory I will always hold close.
+          </p>
+
+          <img
+            src="${asset("timeline-4.JPG")}"
+            alt="A special memory"
+          >
+
         </div>
+      </section>
 
-        <div class="timeline-item">
-          <span class="timeline-marker"></span>
-          <div class="timeline-entry">
-            <span class="timeline-date">Every day</span>
-            <h3>Our daily FaceTime calls</h3>
-            <p>
-              The ordinary moments, the conversations, the laughter
-              and the comfort of having you there.
-            </p>
-            <figure class="timeline-photo">
-              <img src="${asset("timeline-4.JPG")}"
-                   alt="A memory from our calls">
-            </figure>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    </div>
   `;
 }
 
@@ -177,21 +185,42 @@ function timelinePage() {
    LOVE REMINDERS
 ========================================= */
 
+const reminders = [
+  "You are so, so loved.",
+  "You never have to earn my affection.",
+  "I'm happy with you, even in the quiet moments.",
+  "You don't have to have everything figured out.",
+  "I'm grateful that I get to know you.",
+  "You never EVER have to face everything alone."
+];
+
 function remindersPage() {
   return `
-    <section class="placeholder-page">
-      <p class="letter-eyebrow">Whenever you need them</p>
-      <h2 class="letter-heading">Little reminders</h2>
+    <div class="book-spread">
 
-      <div class="love-reminders">
-        <p>You are so, so loved.</p>
-        <p>You never have to earn my affection.</p>
-        <p>I'm happy with you, even in the quiet moments.</p>
-        <p>You don't have to have everything figured out.</p>
-        <p>I'm grateful that I get to know you.</p>
-        <p>You never EVER have to face everything alone.</p>
-      </div>
-    </section>
+      <section class="book-page book-page--left">
+        <div class="reminders-content">
+
+          <h2>A few things to remember</h2>
+
+          ${reminders.slice(0, 3).map(reminder => `
+            <div class="reminder">${reminder}</div>
+          `).join("")}
+
+        </div>
+      </section>
+
+      <section class="book-page book-page--right">
+        <div class="reminders-content">
+
+          ${reminders.slice(3).map(reminder => `
+            <div class="reminder">${reminder}</div>
+          `).join("")}
+
+        </div>
+      </section>
+
+    </div>
   `;
 }
 
@@ -201,137 +230,202 @@ function remindersPage() {
 
 function voiceMessagePage() {
   return `
-    <section class="placeholder-page voice-page">
-      <p class="letter-eyebrow">A little something extra</p>
-      <h2>One Last Thing...</h2>
+    <div class="book-spread">
 
-      <p>
-        I wanted to leave you with something you can listen to
-        whenever you need a little reminder of me.
-      </p>
+      <section class="book-page book-page--left">
+        <div class="voice-content">
 
-      <div class="voice-player">
-        <div class="voice-player-icon">♡</div>
-        <p class="voice-player-title">A voice message for you</p>
-        <audio controls preload="metadata">
-          <source src="./images/voice-message.mp3" type="audio/mpeg">
-          Your browser does not support audio playback.
-        </audio>
-      </div>
+          <h2>A little something from me</h2>
 
-      <p class="page-closing">All my love, always.</p>
-    </section>
+          <p>
+            I wanted you to have my voice here, too.
+          </p>
+
+        </div>
+      </section>
+
+      <section class="book-page book-page--right">
+        <div class="voice-content">
+
+          <p>
+            Whenever you want to hear me, press play.
+          </p>
+
+          <audio controls preload="none">
+            <source
+              src="${asset("voice-message.mp3")}"
+              type="audio/mpeg"
+            >
+            Your browser does not support audio playback.
+          </audio>
+
+        </div>
+      </section>
+
+    </div>
   `;
 }
 
 /* =========================================
-   INDIVIDUAL PAGES
+   READER SECTIONS
 ========================================= */
 
-const pages = [
-  letterPage,
-  timelinePage,
-  remindersPage,
-  voiceMessagePage
+const sections = [
+  {
+    render: letterPage,
+    type: "letter"
+  },
+  {
+    render: timelinePage,
+    type: "normal"
+  },
+  {
+    render: remindersPage,
+    type: "normal"
+  },
+  {
+    render: voiceMessagePage,
+    type: "normal"
+  }
 ];
 
+/* =========================================
+   READER NAVIGATION
+========================================= */
+
 function renderReader() {
-  return `
-    <section class="reader">
+  const currentSection = sections[sectionIndex];
 
-      <div class="book-frame">
+  app.innerHTML = `
+    <main class="scene">
 
-        <button class="turn-control"
-                id="previous"
-                aria-label="Previous page"
-                ${pageIndex === 0 ? "disabled" : ""}>
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
-        </button>
+      <div class="moon"></div>
 
-        <div class="book-spread">
-          <article class="book-page book-page--left">
-            ${pages[pageIndex]()}
-          </article>
+      ${firSprig("fir-top-left")}
+      ${firSprig("fir-bottom-right")}
+
+      <div class="reader">
+
+        <div class="book-frame">
+          ${currentSection.render()}
         </div>
 
-        <button class="turn-control"
-                id="next"
-                aria-label="Next page"
-                ${pageIndex === pages.length - 1 ? "disabled" : ""}>
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8">
-            <path d="M9 18l6-6-6-6"/>
-          </svg>
-        </button>
+        <nav class="reader-navigation">
+
+          <button
+            id="previous-button"
+            ${sectionIndex === 0 && letterSpread === 0 ? "disabled" : ""}
+          >
+            ← PREVIOUS
+          </button>
+
+          <button
+            id="next-button"
+          >
+            NEXT →
+          </button>
+
+        </nav>
 
       </div>
 
-    </section>
-  `;
-}
-
-/* =========================================
-   EVENTS
-========================================= */
-
-function attachEvents() {
-  const openButton = document.getElementById("open-letter");
-
-  if (openButton) {
-    openButton.addEventListener("click", () => {
-      view = "reader";
-      pageIndex = 0;
-      renderApp();
-    });
-  }
-
-  const previousButton = document.getElementById("previous");
-
-  if (previousButton) {
-    previousButton.addEventListener("click", () => {
-      if (pageIndex > 0) {
-        pageIndex--;
-        renderApp();
-      }
-    });
-  }
-
-  const nextButton = document.getElementById("next");
-
-  if (nextButton) {
-    nextButton.addEventListener("click", () => {
-      if (pageIndex < pages.length - 1) {
-        pageIndex++;
-        renderApp();
-      }
-    });
-  }
-}
-
-/* =========================================
-   RENDER APP
-========================================= */
-
-function renderApp() {
-  app.innerHTML = `
-    <main class="app-shell">
-
-      <div class="winter-moon"></div>
-
-      ${firSprig("evergreen-branch--left")}
-      ${firSprig("evergreen-branch--right")}
-
-      ${view === "opening" ? openingScreen() : renderReader()}
-
-      <p class="scene-caption">A little winter magic</p>
+      <div class="scene-caption">
+        A little winter magic
+      </div>
 
     </main>
   `;
 
-  attachEvents();
+  document
+    .getElementById("previous-button")
+    .addEventListener("click", previousPage);
+
+  document
+    .getElementById("next-button")
+    .addEventListener("click", nextPage);
+}
+
+/* =========================================
+   NEXT
+========================================= */
+
+function nextPage() {
+  const currentSection = sections[sectionIndex];
+
+  if (currentSection.type === "letter" && letterSpread === 0) {
+    letterSpread = 1;
+    renderReader();
+    return;
+  }
+
+  if (sectionIndex < sections.length - 1) {
+    sectionIndex++;
+    letterSpread = 0;
+    renderReader();
+  }
+}
+
+/* =========================================
+   PREVIOUS
+========================================= */
+
+function previousPage() {
+  const currentSection = sections[sectionIndex];
+
+  if (currentSection.type === "letter" && letterSpread === 1) {
+    letterSpread = 0;
+    renderReader();
+    return;
+  }
+
+  if (sectionIndex > 0) {
+    sectionIndex--;
+    letterSpread = 0;
+    renderReader();
+  }
+}
+
+/* =========================================
+   OPEN THE CARD
+========================================= */
+
+function openCard() {
+  view = "reader";
+  sectionIndex = 0;
+  letterSpread = 0;
+
+  renderReader();
+}
+
+/* =========================================
+   INITIAL RENDER
+========================================= */
+
+function renderApp() {
+  app.innerHTML = `
+    <main class="scene">
+
+      <div class="moon"></div>
+
+      ${firSprig("fir-top-left")}
+      ${firSprig("fir-bottom-right")}
+
+      ${openingScreen()}
+
+      <div class="scene-caption">
+        A little winter magic
+      </div>
+
+    </main>
+  `;
+
+  document
+    .getElementById("open-card")
+    .addEventListener("click", openCard);
+
+  document
+    .getElementById("open-button")
+    .addEventListener("click", openCard);
 }
 
 renderApp();
