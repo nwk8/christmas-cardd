@@ -1,11 +1,11 @@
 
 /* =========================================
    CHRISTMAS CARD — VANILLA JAVASCRIPT
-   DIRECTLY OPENS TO THE FOUR-PAGE BOOK
 ========================================= */
 
 const app = document.getElementById("app");
 
+let view = "opening";
 let spread = 0;
 
 const TOTAL_PAGES = 4;
@@ -13,39 +13,65 @@ const TOTAL_PAGES = 4;
 const asset = (path) => path;
 
 /* =========================================
-   EVERGREEN DECORATIONS
+   DECORATIONS
 ========================================= */
 
 function firSprig(className = "") {
-  let branches = "";
-
-  for (let i = 0; i < 13; i++) {
-    const x = 28 + i * 29;
-    const y = 36 + i * 19;
-
-    branches += `
-      <g stroke-linecap="round">
-        <path d="M${x} ${y} l-${20 + i} -28"
-          stroke="#496c4e" stroke-width="5"/>
-        <path d="M${x + 7} ${y + 5} l${24 + i} -23"
-          stroke="#31583f" stroke-width="5"/>
-        <path d="M${x + 11} ${y + 9} l-${13 + i} 27"
-          stroke="#71865b" stroke-width="4"/>
-        <path d="M${x + 16} ${y + 13} l${25 + i} 13"
-          stroke="#496c4e" stroke-width="4"/>
-      </g>`;
-  }
-
   return `
-    <svg class="evergreen-branch ${className}"
-      viewBox="0 0 420 310" fill="none" aria-hidden="true">
-      <path d="M15 28C105 73 188 136 410 290"
-        stroke="#8b9b70" stroke-width="5" stroke-linecap="round"/>
-      ${branches}
-      <circle cx="106" cy="89" r="6" fill="#a84347"/>
-      <circle cx="248" cy="193" r="6" fill="#b94d4d"/>
-      <circle cx="327" cy="244" r="5" fill="#d9b875"/>
-    </svg>`;
+    <svg class="evergreen-branch ${className}" viewBox="0 0 300 180" aria-hidden="true">
+      <g fill="none" stroke="#d9b875" stroke-width="1.5" opacity="0.75">
+        <path d="M10 20 Q140 100 290 155"/>
+        <path d="M30 30 L10 5 M40 40 L20 10 M55 45 L35 15
+                 M70 55 L50 20 M85 65 L65 30 M100 75 L80 35
+                 M115 85 L95 40 M130 95 L110 45 M145 105 L125 50
+                 M160 115 L140 60 M175 125 L155 70 M190 135 L170 80
+                 M205 140 L185 90 M220 145 L200 100 M235 150 L215 110
+                 M250 155 L230 115 M265 160 L245 120"/>
+      </g>
+      <g fill="#315b4a">
+        <path d="M10 20 L30 30 L10 5 Z"/>
+        <path d="M40 40 L55 45 L20 10 Z"/>
+        <path d="M70 55 L85 65 L50 20 Z"/>
+        <path d="M100 75 L115 85 L80 35 Z"/>
+        <path d="M130 95 L145 105 L110 45 Z"/>
+        <path d="M160 115 L175 125 L140 60 Z"/>
+        <path d="M190 135 L205 140 L170 80 Z"/>
+        <path d="M220 145 L235 150 L200 100 Z"/>
+        <path d="M250 155 L265 160 L230 115 Z"/>
+      </g>
+    </svg>
+  `;
+}
+
+/* =========================================
+   OPENING — SUGAR CUBE
+========================================= */
+
+function openingScreen() {
+  return `
+    <section class="opening-scene">
+
+      <div class="opening-copy">
+        <p class="opening-eyebrow">A little something for you</p>
+        <h1>A Christmas surprise</h1>
+      </div>
+
+      <button class="sugar-cube-button" id="open-letter" aria-label="Open your Christmas letter">
+        <span class="sugar-cube">
+
+          <span class="sugar-cube-top"></span>
+
+          <span class="sugar-cube-front">
+            <span>OPEN ME</span>
+          </span>
+
+          <span class="sugar-cube-side"></span>
+
+        </span>
+      </button>
+
+    </section>
+  `;
 }
 
 /* =========================================
@@ -55,61 +81,36 @@ function firSprig(className = "") {
 function christmasLetter() {
   return `
     <section class="greeting">
+
       <div class="greeting-content">
 
         <div class="greeting-text">
+
           <h2 class="letter-heading">Merry Christmas, my love.</h2>
 
           <p class="greeting-message">
-            I hope this Christmas brings you as much warmth and happiness as you
-            bring into my life. I'm so grateful for all the little moments we've
-            shared, and for the memories still waiting for us.
+            I wanted to make you something a little special this Christmas.
+            Something that you could keep, revisit, and hopefully smile at
+            whenever you need a little reminder of how loved you are.
           </p>
 
-          <p class="story-text">
-            Meeting you changed my life, I really didn't think I would find my
-            match. I wasn't even looking for it. Out of all the people in that
-            godforsaken city, I met you. I got to know you, care about you, and
-            experience what it's like to have someone who means everything to
-            me. I'm so grateful I met you, and I wouldn't want it any other way.
-          </p>
         </div>
 
         <figure class="greeting-image">
-          <img src="${asset("images/front.heic")}" alt="My baby ❤️">
-          <figcaption>My baby ❤️</figcaption>
+          <img src="${asset("images/front.heic")}" alt="A Christmas memory">
         </figure>
 
       </div>
-    </section>`;
+
+    </section>
+  `;
 }
 
 /* =========================================
-   PAGE 2 — RELATIONSHIP TIMELINE
+   PAGE 2 — TIMELINE
 ========================================= */
 
 function timelinePage() {
-  const milestones = [
-    {
-      date: "The beginning",
-      title: "June 26th / September 29th at 10:20pm",
-      description: "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      image: "images/aMelMelMel.jpg"
-    },
-    {
-      date: "October 9,10,11th",
-      title: "Our first date",
-      description: "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
-      image: "images/timeline-1.HEIC"
-    },
-    {
-      date: "Our daily facetime calls",
-      title: "A special memory",
-      description: "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
-      image: "images/timeline-4.heic"
-    }
-  ];
-
   return `
     <section class="timeline-page">
 
@@ -118,24 +119,86 @@ function timelinePage() {
       </div>
 
       <div class="timeline">
-        ${milestones.map(item => `
-          <article class="timeline-item">
-            <span class="timeline-marker"></span>
 
-            <div class="timeline-entry">
-              <span class="timeline-date">${item.date}</span>
-              <h3>${item.title}</h3>
-              <p>${item.description}</p>
+        <div class="timeline-item">
 
-              <figure class="timeline-photo">
-                <img src="${asset(item.image)}" alt="${item.title}">
-              </figure>
-            </div>
-          </article>
-        `).join("")}
+          <span class="timeline-marker"></span>
+
+          <div class="timeline-entry">
+
+            <span class="timeline-date">
+              June 26th / September 29th at 10:20pm
+            </span>
+
+            <h3>The beginning</h3>
+
+            <p>
+              Somehow, somewhere along the way, you became someone
+              I look forward to every single day.
+            </p>
+
+            <figure class="timeline-photo">
+              <img src="${asset("images/aMelMelMel.jpg")}" alt="A memory of us">
+            </figure>
+
+          </div>
+
+        </div>
+
+        <div class="timeline-item">
+
+          <span class="timeline-marker"></span>
+
+          <div class="timeline-entry">
+
+            <span class="timeline-date">
+              October 9, 10, 11th
+            </span>
+
+            <h3>Our first date</h3>
+
+            <p>
+              One of my favourite memories, and a moment I wish
+              I could revisit over and over again.
+            </p>
+
+            <figure class="timeline-photo">
+              <img src="${asset("images/timeline-1.HEIC")}" alt="Our first date">
+            </figure>
+
+          </div>
+
+        </div>
+
+        <div class="timeline-item">
+
+          <span class="timeline-marker"></span>
+
+          <div class="timeline-entry">
+
+            <span class="timeline-date">
+              A little piece of everyday life
+            </span>
+
+            <h3>A special memory</h3>
+
+            <p>
+              Our daily FaceTime calls. Even from miles away,
+              you have a way of making things feel a little less distant.
+            </p>
+
+            <figure class="timeline-photo">
+              <img src="${asset("images/timeline-4.heic")}" alt="A FaceTime memory">
+            </figure>
+
+          </div>
+
+        </div>
+
       </div>
 
-    </section>`;
+    </section>
+  `;
 }
 
 /* =========================================
@@ -144,22 +207,28 @@ function timelinePage() {
 
 function reminderPage() {
   return `
-    <section class="placeholder-page love-page reminder-page">
+    <section class="placeholder-page">
 
-      <span class="letter-eyebrow">
-        For the days you need some affirmations
-      </span>
+      <p class="letter-eyebrow">Whenever you need to hear it</p>
 
       <div class="love-reminders">
+
         <p>You are so, so loved.</p>
+
         <p>You never have to earn my affection.</p>
+
         <p>I'm happy with you, even in the quiet moments.</p>
+
         <p>You don't have to have everything figured out.</p>
+
         <p>I'm grateful that I get to know you.</p>
+
         <p>You never EVER have to face everything alone.</p>
+
       </div>
 
-    </section>`;
+    </section>
+  `;
 }
 
 /* =========================================
@@ -173,29 +242,32 @@ function voiceMessagePage() {
       <h2>One Last Thing...</h2>
 
       <p>
-        I wanted to leave you something special to me. It took me weeks to get
-        it right, maybe you just want to hear my voice, but regardless i hope
-        this brings you some solace.
+        I wanted to leave you something special to me.
+        So, whenever you miss me, or just want to hear my voice,
+        this is here for you.
       </p>
 
       <div class="voice-player">
-        <div class="voice-player-icon"><span>♫</span></div>
 
-        <p class="voice-player-title">A message from me to you</p>
+        <div class="voice-player-icon">♡</div>
+
+        <p class="voice-player-title">A little message from me</p>
 
         <audio controls preload="metadata">
           <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
           Your browser does not support audio playback.
         </audio>
+
       </div>
 
-      <span class="page-closing">All my love, always.</span>
+      <p class="page-closing">All my love, always.</p>
 
-    </section>`;
+    </section>
+  `;
 }
 
 /* =========================================
-   PAGE ROUTING — ALL FOUR PAGES
+   PAGE COLLECTION
 ========================================= */
 
 const pages = [
@@ -205,77 +277,73 @@ const pages = [
   voiceMessagePage
 ];
 
-function renderPage(pageNumber) {
-  const page = pages[pageNumber - 1];
-  return page ? page() : "";
-}
-
 /* =========================================
-   BOOK READER — TWO SPREADS
+   READER
 ========================================= */
+
+function renderPage(pageNumber) {
+  if (pageNumber < 1 || pageNumber > TOTAL_PAGES) {
+    return "";
+  }
+
+  return pages[pageNumber - 1]();
+}
 
 function readerScreen() {
   const leftPage = spread * 2 + 1;
   const rightPage = leftPage + 1;
 
+  const leftContent = renderPage(leftPage);
+  const rightContent = rightPage <= TOTAL_PAGES
+    ? renderPage(rightPage)
+    : "";
+
   return `
-    <main class="reader">
+    <section class="reader">
 
       <div class="reader-topline">
         <span>A little book of memories</span>
-        <span>Pages ${leftPage}–${rightPage} of ${TOTAL_PAGES}</span>
+        <span>Pages ${leftPage}–${Math.min(rightPage, TOTAL_PAGES)} of ${TOTAL_PAGES}</span>
       </div>
 
       <div class="book-frame">
 
         <button
-          class="turn-control turn-control--prev"
-          id="previousPages"
-          ${spread === 0 ? "disabled" : ""}
+          class="turn-control"
+          id="previous-spread"
           aria-label="Previous pages"
-          type="button">
-
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M15 18L9 12L15 6"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
+          ${spread === 0 ? "disabled" : ""}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
           </svg>
-
         </button>
 
         <div class="book-spread">
 
-          <article class="book-page book-page--left"
-            data-page="${leftPage}">
-            ${renderPage(leftPage)}
+          <article class="book-page book-page--left">
+            ${leftContent}
             <span class="page-number">${leftPage}</span>
           </article>
 
-          <article class="book-page book-page--right"
-            data-page="${rightPage}">
-            ${renderPage(rightPage)}
-            <span class="page-number">${rightPage}</span>
+          <article class="book-page book-page--right">
+            ${rightContent}
+            ${rightContent ? `<span class="page-number">${rightPage}</span>` : ""}
           </article>
 
         </div>
 
         <button
-          class="turn-control turn-control--next"
-          id="nextPages"
-          ${spread === 1 ? "disabled" : ""}
+          class="turn-control"
+          id="next-spread"
           aria-label="Next pages"
-          type="button">
-
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18L15 12L9 6"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
+          ${spread >= 1 ? "disabled" : ""}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
           </svg>
-
         </button>
 
       </div>
@@ -284,55 +352,77 @@ function readerScreen() {
         <span>Made with love, just for you</span>
       </div>
 
-    </main>`;
+    </section>
+  `;
 }
 
 /* =========================================
-   EVENT HANDLERS
+   EVENTS
 ========================================= */
 
 function attachEvents() {
 
-  document.getElementById("previousPages")?.addEventListener("click", () => {
-    if (spread > 0) {
-      spread--;
-      renderApp();
-    }
-  });
+  const openButton = document.getElementById("open-letter");
 
-  document.getElementById("nextPages")?.addEventListener("click", () => {
-    if (spread < 1) {
-      spread++;
+  if (openButton) {
+    openButton.addEventListener("click", () => {
+      view = "reader";
+      spread = 0;
       renderApp();
-    }
-  });
+    });
+  }
 
+  const previousButton = document.getElementById("previous-spread");
+
+  if (previousButton) {
+    previousButton.addEventListener("click", () => {
+      if (spread > 0) {
+        spread--;
+        renderApp();
+      }
+    });
+  }
+
+  const nextButton = document.getElementById("next-spread");
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      if (spread < 1) {
+        spread++;
+        renderApp();
+      }
+    });
+  }
 }
 
 /* =========================================
-   APP RENDERING
+   RENDER
 ========================================= */
 
 function renderApp() {
-  app.innerHTML = `
-    <div class="app-shell">
 
-      <div class="winter-moon" aria-hidden="true"></div>
+  app.innerHTML = `
+    <main class="app-shell">
 
       ${firSprig("evergreen-branch--left")}
       ${firSprig("evergreen-branch--right")}
 
-      <span class="scene-caption">December 15, 2026</span>
+      <div class="winter-moon"></div>
 
-      ${readerScreen()}
+      ${view === "opening" ? openingScreen() : readerScreen()}
 
-    </div>`;
+      <div class="scene-caption">
+        A little Christmas magic
+      </div>
+
+    </main>
+  `;
 
   attachEvents();
 }
 
 /* =========================================
-   START DIRECTLY ON PAGE 1
+   START
 ========================================= */
 
 renderApp();
