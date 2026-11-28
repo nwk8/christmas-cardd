@@ -66,7 +66,11 @@ button:focus-visible {
   justify-content: center;
   padding: 70px 30px;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(65, 101, 79, 0.45), transparent 60%),
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(65, 101, 79, 0.45),
+      transparent 60%
+    ),
     linear-gradient(145deg, #173c37, #102e2a 75%);
 }
 
@@ -397,7 +401,7 @@ button:focus-visible {
   width: min(100%, 1050px);
   min-height: 610px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid rgba(217,184,117,0.55);
   border-radius: 4px;
@@ -410,7 +414,6 @@ button:focus-visible {
   min-width: 0;
   min-height: 610px;
   padding: 45px;
-  overflow: hidden;
   color: #35483c;
   background:
     linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)),
@@ -618,6 +621,10 @@ button:focus-visible {
    VOICE MESSAGE
 ========================================= */
 
+.voice-page {
+  justify-content: center;
+}
+
 .voice-page h2 {
   margin: 0 0 20px;
   color: #294c3c;
@@ -631,6 +638,7 @@ button:focus-visible {
   color: #536052;
   font-size: 17px;
   line-height: 1.6;
+  text-align: center;
 }
 
 .voice-player {
@@ -746,12 +754,14 @@ button:focus-visible {
 
 /* =========================================
    MOBILE
+   Both pages remain visible in each spread.
 ========================================= */
 
 @media (max-width: 600px) {
   .app-shell {
     min-height: 100svh;
     padding: 65px 15px 55px;
+    align-items: flex-start;
   }
 
   .winter-moon {
@@ -777,7 +787,7 @@ button:focus-visible {
   }
 
   .opening-scene {
-    min-height: 450px;
+    min-height: calc(100svh - 120px);
     gap: 55px;
   }
 
@@ -790,6 +800,7 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 35px;
+    margin: auto 0;
   }
 
   .cover-copy h1 {
@@ -810,41 +821,57 @@ button:focus-visible {
 
   .reader {
     gap: 15px;
+    margin: auto 0;
   }
 
   .reader-topline,
   .reader-footer {
     font-size: 9px;
     letter-spacing: 0.1em;
+    gap: 10px;
   }
 
   .book-frame {
     gap: 5px;
+    align-items: flex-start;
   }
 
   .book-spread {
-    min-height: 0;
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    min-height: 0;
+    overflow: visible;
   }
 
   .book-page {
-    min-height: 510px;
-    padding: 32px 22px;
-  }
-
-  .book-page--right {
-    display: none;
+    width: 100%;
+    min-height: 0;
+    padding: 35px 24px 45px;
+    overflow: visible;
   }
 
   .book-page--left {
-    border: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(91,83,62,0.2);
+  }
+
+  .book-page--right {
+    display: block;
+    border-left: none;
+  }
+
+  .page-number {
+    bottom: 12px;
   }
 
   .turn-control {
+    position: sticky;
+    top: 45vh;
     flex-basis: 30px;
     width: 30px;
     height: 30px;
+    flex-shrink: 0;
   }
 
   .greeting-content {
