@@ -271,10 +271,11 @@ function VoiceMessagePage() {
    CHRISTMAS BOOK COVER
 ========================================= */
 
+
 function Cover() {
   return `
     <main class="cover-scene">
-      <section class="cover-copy">
+      <div class="cover-copy">
         <p class="eyebrow">A little something for you</p>
 
         <h1 class="cover-main-title">
@@ -285,18 +286,22 @@ function Cover() {
           For a quiet moment, a warm candle, and someone dear (preferably me).
         </p>
 
-        <span class="cover-note">Made by yours truly, with love</span>
-      </section>
+        <span class="cover-note">
+          Made by yours truly, with love
+        </span>
 
-      <button class="cover-book" id="openBook"
-        aria-label="Open the Christmas book" type="button">
-        <div class="cover-art">
-          <span class="cover-small">A little book of memories</span>
-          <h2 class="cover-title">Merry<br>Christmas</h2>
-          ${WinterTree()}
-          <span class="cover-year">Christmas 2026</span>
-        </div>
-      </button>
+        <div class="cover-divider"></div>
+
+        <p class="cover-invitation">
+          A little book of memories awaits.
+        </p>
+
+        <button class="cover-open-button" id="openBook" type="button">
+          Open your Christmas surprise
+        </button>
+
+        <span class="cover-year">Christmas 2026</span>
+      </div>
     </main>
   `;
 }

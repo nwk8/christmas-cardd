@@ -933,3 +933,147 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   FINAL CENTERING + TEXT-ONLY COVER
+========================================= */
+
+/* Center the entire application */
+.app-shell {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 20px;
+}
+
+/* Center the cover content */
+.cover-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 65vh;
+  margin: auto;
+  text-align: center;
+}
+
+.cover-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(600px, 100%);
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Make the cover title beautifully prominent */
+.cover-main-title {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(60px, 9vw, 100px);
+}
+
+/* Center the supporting text */
+.cover-description {
+  max-width: 440px;
+  margin: 15px auto;
+  text-align: center;
+}
+
+.cover-note,
+.cover-year {
+  text-align: center;
+}
+
+.cover-divider {
+  width: 75px;
+  height: 1px;
+  margin: 28px auto;
+  background: var(--brass);
+}
+
+.cover-invitation {
+  color: var(--cream);
+  font-size: 17px;
+  text-align: center;
+}
+
+.cover-open-button {
+  margin-top: 20px;
+  padding: 13px 25px;
+  border: 1px solid var(--brass);
+  background: transparent;
+  color: var(--cream);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.cover-open-button:hover {
+  background: var(--brass);
+  color: var(--pine-deep);
+}
+
+.cover-year {
+  display: block;
+  margin-top: 35px;
+}
+
+/* Center the reader and its contents */
+.reader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(1100px, 100%);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.reader-topline {
+  width: 100%;
+  text-align: center;
+}
+
+.book-frame {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.book-spread {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* Keep the mobile layout centered too */
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 50px 14px 65px;
+  }
+
+  .cover-scene {
+    min-height: 65vh;
+  }
+
+  .cover-copy {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .reader {
+    width: 100%;
+  }
+
+  .book-frame {
+    width: 100%;
+  }
+}
