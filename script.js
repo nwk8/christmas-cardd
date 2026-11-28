@@ -6,7 +6,7 @@
 const app = document.getElementById("app");
 
 let view = "opening";
-let spread = 0;
+let pageIndex = 0;
 
 const asset = (path) => `./images/${path}`;
 
@@ -41,7 +41,7 @@ function firSprig(className = "") {
 }
 
 /* =========================================
-   OPENING PAGE
+   OPENING SCREEN — SUGAR CUBE
 ========================================= */
 
 function openingScreen() {
@@ -67,7 +67,7 @@ function openingScreen() {
 }
 
 /* =========================================
-   LETTER
+   LETTER PAGE
 ========================================= */
 
 function letterPage() {
@@ -225,35 +225,26 @@ function voiceMessagePage() {
 }
 
 /* =========================================
-   SPREADS
+   INDIVIDUAL PAGES
 ========================================= */
 
 const pages = [
-  letterPage(),
-  timelinePage(),
-  remindersPage(),
-  voiceMessagePage()
+  letterPage,
+  timelinePage,
+  remindersPage,
+  voiceMessagePage
 ];
 
-const TOTAL_SPREADS = 2;
-
-function renderSpread() {
-  const leftPage = pages[spread * 2];
-  const rightPage = pages[spread * 2 + 1];
-
+function renderReader() {
   return `
     <section class="reader">
-      <div class="reader-topline">
-        <span>A Christmas letter</span>
-        <span>With all my love</span>
-      </div>
 
       <div class="book-frame">
 
         <button class="turn-control"
                 id="previous"
-                aria-label="Previous pages"
-                ${spread === 0 ? "disabled" : ""}>
+                aria-label="Previous page"
+                ${pageIndex === 0 ? "disabled" : ""}>
           <svg viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="1.8">
             <path d="M15 18l-6-6 6-6"/>
@@ -261,23 +252,15 @@ function renderSpread() {
         </button>
 
         <div class="book-spread">
-
           <article class="book-page book-page--left">
-            ${leftPage}
-            <span class="page-number">${spread * 2 + 1}</span>
+            ${pages[pageIndex]()}
           </article>
-
-          <article class="book-page book-page--right">
-            ${rightPage}
-            <span class="page-number">${spread * 2 + 2}</span>
-          </article>
-
         </div>
 
         <button class="turn-control"
                 id="next"
-                aria-label="Next pages"
-                ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}>
+                aria-label="Next page"
+                ${pageIndex === pages.length - 1 ? "disabled" : ""}>
           <svg viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="1.8">
             <path d="M9 18l6-6-6-6"/>
@@ -286,10 +269,6 @@ function renderSpread() {
 
       </div>
 
-      <div class="reader-footer">
-        <span>Made with love</span>
-        <span>${spread + 1} / ${TOTAL_SPREADS}</span>
-      </div>
     </section>
   `;
 }
@@ -304,7 +283,7 @@ function attachEvents() {
   if (openButton) {
     openButton.addEventListener("click", () => {
       view = "reader";
-      spread = 0;
+      pageIndex = 0;
       renderApp();
     });
   }
@@ -313,8 +292,8 @@ function attachEvents() {
 
   if (previousButton) {
     previousButton.addEventListener("click", () => {
-      if (spread > 0) {
-        spread--;
+      if (pageIndex > 0) {
+        pageIndex--;
         renderApp();
       }
     });
@@ -324,8 +303,8 @@ function attachEvents() {
 
   if (nextButton) {
     nextButton.addEventListener("click", () => {
-      if (spread < TOTAL_SPREADS - 1) {
-        spread++;
+      if (pageIndex < pages.length - 1) {
+        pageIndex++;
         renderApp();
       }
     });
@@ -333,7 +312,7 @@ function attachEvents() {
 }
 
 /* =========================================
-   RENDER
+   RENDER APP
 ========================================= */
 
 function renderApp() {
@@ -345,11 +324,7 @@ function renderApp() {
       ${firSprig("evergreen-branch--left")}
       ${firSprig("evergreen-branch--right")}
 
-      ${
-        view === "opening"
-          ? openingScreen()
-          : renderSpread()
-      }
+      ${view === "opening" ? openingScreen() : renderReader()}
 
       <p class="scene-caption">A little winter magic</p>
 

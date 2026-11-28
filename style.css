@@ -767,3 +767,69 @@ button:focus-visible {
     font-size: 9px;
   }
 }
+
+/* =========================================
+   SINGLE PAGE READER — OVERRIDES
+========================================= */
+
+.book-spread {
+  display: block;
+  width: min(100%, 850px);
+  min-height: 610px;
+}
+
+.book-page {
+  width: 100%;
+  min-height: 610px;
+}
+
+.book-page--left {
+  border-right: none;
+}
+
+.reader {
+  width: 100%;
+  margin: auto;
+}
+
+.book-frame {
+  width: 100%;
+}
+
+/* Center the individual reader page */
+
+.book-page--left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-page--left > * {
+  width: 100%;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .book-spread {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .book-page {
+    min-height: 0;
+    padding: 30px 22px;
+  }
+
+  .book-page--left {
+    display: block;
+  }
+
+  .book-frame {
+    gap: 5px;
+  }
+
+  .reader {
+    margin: auto 0;
+  }
+}
