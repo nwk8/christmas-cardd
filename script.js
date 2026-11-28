@@ -1,12 +1,15 @@
 
 /* =========================================
    CHRISTMAS CARD — VANILLA JAVASCRIPT
+   Faithful recreation of the original App.jsx
 ========================================= */
 
 const app = document.getElementById("app");
 
 let view = "opening";
 let spread = 0;
+
+const TOTAL_PAGES = 4;
 
 const asset = (path) => path;
 
@@ -102,13 +105,14 @@ function winterTree() {
 }
 
 /* =========================================
-   PAGE CONTENT
+   PAGE 1 — CHRISTMAS LETTER
 ========================================= */
 
 function christmasLetter() {
   return `
     <section class="greeting">
       <div class="greeting-content">
+
         <div class="greeting-text">
           <h2 class="letter-heading">Merry Christmas, my love.</h2>
 
@@ -131,9 +135,14 @@ function christmasLetter() {
           <img src="${asset("images/front.heic")}" alt="My baby ❤️">
           <figcaption>My baby ❤️</figcaption>
         </figure>
+
       </div>
     </section>`;
 }
+
+/* =========================================
+   PAGE 2 — RELATIONSHIP TIMELINE
+========================================= */
 
 function timelinePage() {
   const milestones = [
@@ -159,6 +168,7 @@ function timelinePage() {
 
   return `
     <section class="timeline-page">
+
       <div class="timeline-heading">
         <h2>Our story so far!</h2>
       </div>
@@ -167,10 +177,12 @@ function timelinePage() {
         ${milestones.map(item => `
           <article class="timeline-item">
             <span class="timeline-marker"></span>
+
             <div class="timeline-entry">
               <span class="timeline-date">${item.date}</span>
               <h3>${item.title}</h3>
               <p>${item.description}</p>
+
               <figure class="timeline-photo">
                 <img src="${asset(item.image)}" alt="${item.title}">
               </figure>
@@ -178,12 +190,18 @@ function timelinePage() {
           </article>
         `).join("")}
       </div>
+
     </section>`;
 }
+
+/* =========================================
+   PAGE 3 — LOVE REMINDERS
+========================================= */
 
 function reminderPage() {
   return `
     <section class="placeholder-page love-page reminder-page">
+
       <span class="letter-eyebrow">
         For the days you need some affirmations
       </span>
@@ -196,12 +214,18 @@ function reminderPage() {
         <p>I'm grateful that I get to know you.</p>
         <p>You never EVER have to face everything alone.</p>
       </div>
+
     </section>`;
 }
+
+/* =========================================
+   PAGE 4 — VOICE MESSAGE
+========================================= */
 
 function voiceMessagePage() {
   return `
     <section class="placeholder-page voice-page">
+
       <h2>One Last Thing...</h2>
 
       <p>
@@ -212,7 +236,9 @@ function voiceMessagePage() {
 
       <div class="voice-player">
         <div class="voice-player-icon"><span>♫</span></div>
+
         <p class="voice-player-title">A message from me to you</p>
+
         <audio controls preload="metadata">
           <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
           Your browser does not support audio playback.
@@ -220,7 +246,24 @@ function voiceMessagePage() {
       </div>
 
       <span class="page-closing">All my love, always.</span>
+
     </section>`;
+}
+
+/* =========================================
+   PAGE ROUTING
+========================================= */
+
+const pages = [
+  christmasLetter,
+  timelinePage,
+  reminderPage,
+  voiceMessagePage
+];
+
+function renderPage(pageNumber) {
+  const page = pages[pageNumber - 1];
+  return page ? page() : "";
 }
 
 /* =========================================
@@ -231,66 +274,70 @@ function sugarCube() {
   return `
     <button class="sugar-cube-button" id="openCube"
       aria-label="Open me" type="button">
+
       <span class="sugar-cube">
         <span class="sugar-cube-top"></span>
         <span class="sugar-cube-front"><span>OPEN ME</span></span>
         <span class="sugar-cube-side"></span>
       </span>
+
     </button>`;
 }
 
 function openingScreen() {
   return `
     <main class="opening-scene">
+
       <div class="opening-copy">
         <span class="opening-eyebrow">A little something awaits</span>
         <h1>A Christmas surprise</h1>
       </div>
+
       ${sugarCube()}
+
     </main>`;
 }
 
 /* =========================================
-   CHRISTMAS BOOK COVER
+   CHRISTMAS COVER
 ========================================= */
 
 function coverScreen() {
   return `
     <main class="cover-scene">
+
       <section class="cover-copy">
         <p class="eyebrow">A little something for you</p>
+
         <h1>Merry<em>Christmas</em></h1>
+
         <p>
           For a quiet moment, a warm candle, and someone dear (preferably me).
         </p>
+
         <span class="cover-note">Made by yours truly, with love</span>
       </section>
 
       <button class="cover-book" id="openBook"
         aria-label="Open the Christmas book" type="button">
+
         <div class="cover-art">
           <span class="cover-small">A little book of memories</span>
           <h2 class="cover-title">Merry<br>Christmas</h2>
           ${winterTree()}
           <span class="cover-year">Christmas 2026</span>
         </div>
+
       </button>
+
     </main>`;
 }
 
 /* =========================================
-   BOOK READER
+   BOOK READER — FOUR DISTINCT PAGES
+   Spread 1: Pages 1 + 2
+   Spread 2: Pages 3 + 4
 ========================================= */
-
-function renderPage(pageNumber) {
-  switch (pageNumber) {
-    case 1: return christmasLetter();
-    case 2: return timelinePage();
-    case 3: return reminderPage();
-    case 4: return voiceMessagePage();
-    default: return "";
-  }
-}
 
 function readerScreen() {
   const leftPage = spread * 2 + 1;
@@ -298,43 +345,62 @@ function readerScreen() {
 
   return `
     <main class="reader">
+
       <div class="reader-topline">
         <span>A little book of memories</span>
-        <span>Pages ${leftPage}–${rightPage} of 4</span>
+        <span>Pages ${leftPage}–${rightPage} of ${TOTAL_PAGES}</span>
       </div>
 
       <div class="book-frame">
-        <button class="turn-control turn-control--prev"
-          id="previousPages" ${spread === 0 ? "disabled" : ""}
-          aria-label="Previous pages" type="button">
+
+        <button
+          class="turn-control turn-control--prev"
+          id="previousPages"
+          ${spread === 0 ? "disabled" : ""}
+          aria-label="Previous pages"
+          type="button">
+
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M15 18L9 12L15 6" stroke="currentColor"
-              stroke-width="1.7" stroke-linecap="round"
+            <path d="M15 18L9 12L15 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
+
         </button>
 
         <div class="book-spread">
-          <div class="book-page book-page--left">
+
+          <article class="book-page book-page--left" data-page="${leftPage}">
             ${renderPage(leftPage)}
             <span class="page-number">${leftPage}</span>
-          </div>
+          </article>
 
-          <div class="book-page book-page--right">
+          <article class="book-page book-page--right" data-page="${rightPage}">
             ${renderPage(rightPage)}
             <span class="page-number">${rightPage}</span>
-          </div>
+          </article>
+
         </div>
 
-        <button class="turn-control turn-control--next"
-          id="nextPages" ${spread === 1 ? "disabled" : ""}
-          aria-label="Next pages" type="button">
+        <button
+          class="turn-control turn-control--next"
+          id="nextPages"
+          ${spread === 1 ? "disabled" : ""}
+          aria-label="Next pages"
+          type="button">
+
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18L15 12L9 6" stroke="currentColor"
-              stroke-width="1.7" stroke-linecap="round"
+            <path d="M9 18L15 12L9 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
+
         </button>
+
       </div>
 
       <div class="reader-footer">
@@ -344,30 +410,16 @@ function readerScreen() {
       <button class="back-to-cover" id="backToCover" type="button">
         Back to cover
       </button>
+
     </main>`;
 }
 
 /* =========================================
-   APP RENDERING + EVENTS
+   EVENT HANDLERS
 ========================================= */
 
-function renderApp() {
-  app.innerHTML = `
-    <div class="app-shell ${view === "opening" ? "app-shell--opening" : ""}">
-      <div class="winter-moon" aria-hidden="true"></div>
-      ${firSprig("evergreen-branch--left")}
-      ${firSprig("evergreen-branch--right")}
-      <span class="scene-caption">December 15, 2026</span>
-
-      ${view === "opening" ? openingScreen() : ""}
-      ${view === "cover" ? coverScreen() : ""}
-      ${view === "reader" ? readerScreen() : ""}
-    </div>`;
-
-  attachEvents();
-}
-
 function attachEvents() {
+
   document.getElementById("openCube")?.addEventListener("click", () => {
     view = "cover";
     renderApp();
@@ -380,13 +432,17 @@ function attachEvents() {
   });
 
   document.getElementById("previousPages")?.addEventListener("click", () => {
-    spread = Math.max(0, spread - 1);
-    renderApp();
+    if (spread > 0) {
+      spread--;
+      renderApp();
+    }
   });
 
   document.getElementById("nextPages")?.addEventListener("click", () => {
-    spread = Math.min(1, spread + 1);
-    renderApp();
+    if (spread < 1) {
+      spread++;
+      renderApp();
+    }
   });
 
   document.getElementById("backToCover")?.addEventListener("click", () => {
@@ -395,5 +451,33 @@ function attachEvents() {
     renderApp();
   });
 }
+
+/* =========================================
+   APP RENDERING
+========================================= */
+
+function renderApp() {
+  app.innerHTML = `
+    <div class="app-shell ${view === "opening" ? "app-shell--opening" : ""}">
+
+      <div class="winter-moon" aria-hidden="true"></div>
+
+      ${firSprig("evergreen-branch--left")}
+      ${firSprig("evergreen-branch--right")}
+
+      <span class="scene-caption">December 15, 2026</span>
+
+      ${view === "opening" ? openingScreen() : ""}
+      ${view === "cover" ? coverScreen() : ""}
+      ${view === "reader" ? readerScreen() : ""}
+
+    </div>`;
+
+  attachEvents();
+}
+
+/* =========================================
+   START APPLICATION
+========================================= */
 
 renderApp();
