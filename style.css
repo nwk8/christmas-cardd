@@ -1,3 +1,4 @@
+
 /* =========================================
    CHRISTMAS LETTER — GLOBAL STYLES
 ========================================= */
@@ -20,13 +21,18 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+body {
+  width: 100%;
   min-height: 100%;
+  margin: 0;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
   background: var(--deep-green);
   color: var(--ink);
@@ -39,6 +45,7 @@ button {
 
 #app {
   min-height: 100vh;
+  width: 100%;
 }
 
 /* =========================================
@@ -47,7 +54,9 @@ button {
 
 .opening-screen {
   position: relative;
+  width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -138,8 +147,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  background:
-    linear-gradient(145deg, #fffaf0, #e7dbc5);
+  background: linear-gradient(145deg, #fffaf0, #e7dbc5);
   border: 1px solid #d9c8ad;
   box-shadow:
     inset 0 0 20px rgba(255, 255, 255, 0.6),
@@ -180,17 +188,19 @@ button {
 }
 
 /* =========================================
-   READER
+   READER SCREEN
 ========================================= */
 
 .reader-screen {
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px 70px;
+  padding: 24px 70px;
+  overflow: hidden;
   background:
     radial-gradient(
       ellipse at center,
@@ -200,30 +210,34 @@ button {
     );
 }
 
-/* Book plus arrow positioning */
+/* =========================================
+   BOOK FRAME
+========================================= */
 
 .book-frame {
   position: relative;
-  width: min(80vw, 780px);
+  width: min(76vw, 720px, calc(100svh - 110px));
+  aspect-ratio: 1 / 1;
+  flex: 0 1 auto;
   margin: 0 auto;
 }
 
 /* =========================================
-   SQUARE TWO-PAGE SPREAD
+   TWO-PAGE SQUARE SPREAD
 ========================================= */
 
 .book-spread {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   overflow: hidden;
   background: var(--paper);
   border-radius: 4px;
   box-shadow:
     0 25px 65px rgba(0, 0, 0, 0.32),
     0 8px 20px rgba(0, 0, 0, 0.15);
-  position: relative;
 }
 
 /* Center seam */
@@ -247,12 +261,13 @@ button {
 ========================================= */
 
 .book-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
   min-width: 0;
   min-height: 0;
-  height: 100%;
   overflow: hidden;
   background: var(--paper);
-  position: relative;
 }
 
 .book-page--left {
@@ -264,12 +279,14 @@ button {
 }
 
 .book-page-content {
-  height: 100%;
   width: 100%;
-  overflow-y: auto;
+  height: 100%;
+  min-height: 0;
   overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
-  padding: clamp(20px, 3.5vw, 40px);
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(18px, 3vw, 36px);
   scrollbar-width: thin;
   scrollbar-color: var(--paper-edge) transparent;
 }
@@ -293,6 +310,7 @@ button {
 
 .page-content {
   position: relative;
+  width: 100%;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -300,7 +318,7 @@ button {
 
 .page-heading {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
 }
 
 .page-eyebrow {
@@ -313,7 +331,7 @@ button {
 }
 
 .page-content h1 {
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: clamp(23px, 2.8vw, 34px);
   line-height: 1.1;
   color: var(--green);
   font-weight: 500;
@@ -321,7 +339,7 @@ button {
 }
 
 .page-content h2 {
-  font-size: clamp(19px, 2.5vw, 28px);
+  font-size: clamp(18px, 2.2vw, 26px);
   color: var(--green);
   line-height: 1.2;
   font-weight: 500;
@@ -329,13 +347,32 @@ button {
 }
 
 .page-content p {
-  font-size: clamp(14px, 1.7vw, 18px);
-  line-height: 1.65;
+  font-size: clamp(13px, 1.55vw, 17px);
+  line-height: 1.6;
 }
+
+/* =========================================
+   LETTER PAGE
+========================================= */
 
 .letter-body p {
   text-align: left;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
+}
+
+.letter-page .photo-gallery {
+  margin-top: 20px;
+}
+
+.letter-page .photo {
+  max-width: 100%;
+}
+
+.letter-signoff {
+  text-align: center;
+  font-style: italic;
+  color: var(--green);
+  margin: 15px 0 30px;
 }
 
 /* =========================================
@@ -348,7 +385,7 @@ button {
   justify-content: center;
   align-items: center;
   gap: 14px;
-  margin: 22px 0;
+  margin: 20px 0;
 }
 
 .photo-gallery--multiple {
@@ -372,6 +409,7 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
   object-fit: contain;
   border: none;
   padding: 0;
@@ -389,25 +427,6 @@ button {
 }
 
 /* =========================================
-   LETTER PAGE
-========================================= */
-
-.letter-page .photo-gallery {
-  margin-top: 25px;
-}
-
-.letter-page .photo {
-  max-width: 100%;
-}
-
-.letter-signoff {
-  text-align: center;
-  font-style: italic;
-  color: var(--green);
-  margin: 15px 0 35px;
-}
-
-/* =========================================
    TIMELINE PAGE
 ========================================= */
 
@@ -416,8 +435,8 @@ button {
 }
 
 .timeline-entry {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
   border-bottom: 1px solid rgba(130, 105, 75, 0.25);
 }
 
@@ -443,7 +462,7 @@ button {
 }
 
 .timeline-entry .photo-gallery {
-  margin-top: 18px;
+  margin-top: 16px;
   margin-bottom: 0;
 }
 
@@ -454,12 +473,12 @@ button {
 .reminder-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin: 10px 0;
 }
 
 .reminder-item {
-  padding: 12px 10px;
+  padding: 11px 8px;
   margin: 0;
   text-align: center;
   color: var(--green);
@@ -477,14 +496,14 @@ button {
 
 .voice-intro {
   text-align: center;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 .audio-card {
   background: rgba(190, 166, 126, 0.12);
   border: 1px solid rgba(130, 105, 75, 0.25);
   border-radius: 8px;
-  padding: 16px;
+  padding: 14px;
   margin: 15px 0;
   text-align: center;
 }
@@ -504,7 +523,7 @@ button {
   text-align: center;
   font-style: italic;
   color: var(--green);
-  margin: 15px 0 35px;
+  margin: 15px 0 30px;
 }
 
 /* =========================================
@@ -517,7 +536,7 @@ button {
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
   font-size: 10px;
-  margin-top: 30px;
+  margin-top: 25px;
   padding-bottom: 10px;
 }
 
@@ -530,8 +549,8 @@ button {
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(230, 215, 190, 0.45);
   border-radius: 50%;
   background: rgba(245, 237, 223, 0.12);
@@ -560,11 +579,11 @@ button {
 }
 
 .turn-control--prev {
-  left: -60px;
+  left: -58px;
 }
 
 .turn-control--next {
-  right: -60px;
+  right: -58px;
 }
 
 .turn-control:focus-visible {
@@ -573,15 +592,15 @@ button {
 }
 
 /* =========================================
-   FOOTER
+   READER FOOTER
 ========================================= */
 
 .reader-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 25px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .spread-label {
@@ -609,24 +628,24 @@ button {
 }
 
 /* =========================================
-   RESPONSIVE — TABLETS
+   TABLET / IPAD
 ========================================= */
 
 @media (max-width: 900px) {
   .reader-screen {
-    padding: 35px 60px;
+    padding: 24px 55px;
   }
 
   .book-frame {
-    width: min(78vw, 700px);
+    width: min(78vw, 680px, calc(100svh - 115px));
   }
 
   .turn-control--prev {
-    left: -48px;
+    left: -45px;
   }
 
   .turn-control--next {
-    right: -48px;
+    right: -45px;
   }
 
   .turn-control {
@@ -637,17 +656,17 @@ button {
 }
 
 /* =========================================
-   RESPONSIVE — MOBILE
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
   .reader-screen {
-    padding: 22px 38px;
+    padding: 18px 38px;
     min-height: 100svh;
   }
 
   .book-frame {
-    width: calc(100vw - 76px);
+    width: min(calc(100vw - 76px), calc(100svh - 105px));
     max-width: 480px;
   }
 
@@ -656,29 +675,29 @@ button {
   }
 
   .book-page-content {
-    padding: 14px 12px;
+    padding: 13px 11px;
   }
 
   .page-heading {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
   }
 
   .page-content h1 {
-    font-size: clamp(19px, 5vw, 27px);
+    font-size: clamp(18px, 4.8vw, 26px);
   }
 
   .page-content h2 {
-    font-size: clamp(16px, 4vw, 22px);
+    font-size: clamp(15px, 3.8vw, 21px);
   }
 
   .page-content p {
-    font-size: clamp(12px, 3.3vw, 15px);
+    font-size: clamp(11px, 3vw, 14px);
     line-height: 1.5;
   }
 
   .page-eyebrow {
     font-size: 7px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.3px;
   }
 
   .timeline-date {
@@ -712,7 +731,7 @@ button {
   }
 
   .reader-footer {
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .back-to-opening {
@@ -757,7 +776,7 @@ button {
   }
 
   .book-frame {
-    width: calc(100vw - 64px);
+    width: min(calc(100vw - 64px), calc(100svh - 100px));
   }
 
   .book-page-content {
