@@ -194,7 +194,6 @@ button {
 
 .page .photo-caption {
   text-align: center;
-  font-style: italic;
   color: var(--muted);
   font-size: 17px;
 }
@@ -208,6 +207,8 @@ button {
 
 .page .letter-text {
   white-space: pre-line;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+
 }
 
 .page .quote {

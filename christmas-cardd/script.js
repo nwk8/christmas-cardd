@@ -48,21 +48,10 @@ const pages = [
 
     <img class="photo" src="images/aMelMelMel.jpg" alt="A memory together">
 
-    <p class="photo-caption">
-      One of my favourite memories of us.
-    </p>
-
     <img class="photo" src="images/timeline-1.HEIC" alt="Another memory together">
-
-    <p class="photo-caption">
-      A moment I wish I could relive.
-    </p>
 
     <img class="photo" src="images/timeline-4.heic" alt="Another moment together">
 
-    <p class="photo-caption">
-      And so many more to come.
-    </p>
 
     <div class="ornament">❦</div>
   `,
@@ -85,7 +74,7 @@ const pages = [
       </p>
 
       <p>
-        You deserve softness, patience and kindness.
+        You deserve softness and gentleness.
       </p>
 
       <p>
@@ -105,7 +94,6 @@ const pages = [
     <div class="ornament">❦</div>
 
     <div class="center">
-      <h2 class="script">Always, always.</h2>
     </div>
   `,
 
