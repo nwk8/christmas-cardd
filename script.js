@@ -99,7 +99,7 @@ function timelinePage() {
       date: "October 9,10,11th",
       title: "Our first date",
       description:
-        "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
+        "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much. “Mwenza wangu wa maisha",
       images: [
         "images/timeline-1.JPG",
         "images/10-10.JPG"
@@ -123,8 +123,7 @@ function timelinePage() {
       <div class="page-content">
 
         <div class="timeline-heading">
-          <p class="eyebrow">A FEW OF MY FAVOURITE MOMENTS</p>
-          <h2>Our little timeline</h2>
+          <h2>Our story! </h2>
         </div>
 
         <div class="timeline">
