@@ -16,11 +16,11 @@ function asset(path) {
 
 function sugarCube() {
   return `
-    <button class="sugar-cube-button" id="openCard" aria-label="Open Christmas card">
-      <span class="sugar-cube">
-        <span class="sugar-cube-top"></span>
-        <span class="sugar-cube-front">OPEN ME</span>
-        <span class="sugar-cube-side"></span>
+    <button class="sugar-cube" id="openCard" aria-label="Open Christmas card">
+      <span class="cube-face cube-face--top"></span>
+      <span class="cube-face cube-face--side"></span>
+      <span class="cube-face cube-face--front">
+        <span class="cube-label">OPEN ME</span>
       </span>
     </button>
   `;
@@ -128,11 +128,9 @@ function timelinePage() {
 
           ${memories.map((memory) => `
             <article class="timeline-item">
-
               <div class="timeline-marker"></div>
 
               <div class="timeline-entry">
-
                 <p class="timeline-date">${memory.date}</p>
 
                 <h3>${memory.title}</h3>
@@ -148,7 +146,6 @@ function timelinePage() {
                     >
                   `).join("")}
                 </div>
-
               </div>
             </article>
           `).join("")}
@@ -164,11 +161,29 @@ function timelinePage() {
 // =========================================
 
 function reminderPage() {
+  const reminders = [
+    "You are so, so loved. You are worthy of love even on your hardest days.",
+    "You never have to earn my affection.",
+    "I accept all the things that I cannot change. There's nothing about you that you need to change to earn my love.",
+    "I don't have to have everything figured out.",
+    "I treat myself with compassion, even a fraction of the tenderness I see you with.",
+    "You never EVER have to face everything alone. I will keep choosing you."
+  ];
+
   return `
     <section class="reminder-page">
       <div class="page-content">
 
         <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
+
+        <div class="reminder-list">
+          ${reminders.map((reminder) => `
+            <div class="reminder-item">
+              <span class="reminder-heart" aria-hidden="true">♡</span>
+              <p>${reminder}</p>
+            </div>
+          `).join("")}
+        </div>
 
         <img
           src="${asset("images/reminder-2.JPG")}"
@@ -276,11 +291,11 @@ function openingScreen() {
 
       <div class="opening-content">
 
-        <p class="eyebrow">A CHRISTMAS SURPRISE</p>
+        <p class="opening-eyebrow">A CHRISTMAS SURPRISE</p>
 
         <h1>For my favourite person</h1>
 
-        <p class="opening-subtitle">
+        <p class="opening-instruction">
           Something little, made with love.
         </p>
 
@@ -316,13 +331,13 @@ function readerScreen() {
 
         <div class="book-spread">
 
-          <article class="book-page">
+          <article class="book-page book-page--left">
             <div class="book-page-content">
               ${renderPage(leftPage)}
             </div>
           </article>
 
-          <article class="book-page">
+          <article class="book-page book-page--right">
             <div class="book-page-content">
               ${renderPage(rightPage)}
             </div>
