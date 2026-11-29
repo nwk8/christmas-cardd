@@ -94,6 +94,10 @@ button {
   letter-spacing: 1px;
 }
 
+/* =========================================
+   FIR DECORATION
+========================================= */
+
 .fir-sprig {
   position: absolute;
   width: 180px;
@@ -192,6 +196,7 @@ button {
 ========================================= */
 
 .reader-screen {
+  position: relative;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
@@ -239,8 +244,6 @@ button {
     0 25px 65px rgba(0, 0, 0, 0.32),
     0 8px 20px rgba(0, 0, 0, 0.15);
 }
-
-/* Center seam */
 
 .book-spread::after {
   content: "";
@@ -435,8 +438,8 @@ button {
 }
 
 .timeline-entry {
-  padding-bottom: 22px;
-  margin-bottom: 22px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
   border-bottom: 1px solid rgba(130, 105, 75, 0.25);
 }
 
@@ -461,9 +464,101 @@ button {
   text-align: left;
 }
 
+/* Smaller timeline photos */
+
 .timeline-entry .photo-gallery {
-  margin-top: 16px;
+  margin-top: 12px;
   margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.timeline-entry .photo {
+  flex: 0 1 42%;
+  width: 42%;
+  max-width: 125px;
+  min-width: 0;
+}
+
+.timeline-entry .photo img {
+  width: 100%;
+  max-width: 125px;
+  max-height: 125px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================
+   SCRIPT.JS TIMELINE CLASS COMPATIBILITY
+========================================= */
+
+.timeline {
+  width: 100%;
+}
+
+.timeline-item {
+  padding: 0 0 16px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid rgba(130, 105, 75, 0.25);
+}
+
+.timeline-item:last-child {
+  border-bottom: none;
+}
+
+.timeline-item h3 {
+  text-align: center;
+  font-size: clamp(14px, 1.8vw, 20px);
+  color: var(--green);
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+.timeline-item > p:not(.timeline-date) {
+  text-align: left;
+}
+
+.timeline-photo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.timeline-image {
+  display: block;
+  width: min(42%, 125px);
+  max-width: 125px;
+  max-height: 125px;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 2px;
+}
+
+/* =========================================
+   PAGE PHOTOS
+========================================= */
+
+.page-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 14px auto;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 2px;
 }
 
 /* =========================================
@@ -644,6 +739,16 @@ button {
   outline-offset: 5px;
 }
 
+/* Compatibility with previous script arrow classes */
+
+.turn-control.previous {
+  left: -58px;
+}
+
+.turn-control.next {
+  right: -58px;
+}
+
 /* =========================================
    READER FOOTER
 ========================================= */
@@ -674,6 +779,7 @@ button {
   font-size: 11px;
   letter-spacing: 1px;
   transition: background 0.25s ease;
+  margin-top: 18px;
 }
 
 .back-to-opening:hover {
@@ -693,11 +799,13 @@ button {
     width: min(78vw, 680px, calc(100svh - 115px));
   }
 
-  .turn-control--prev {
+  .turn-control--prev,
+  .turn-control.previous {
     left: -45px;
   }
 
-  .turn-control--next {
+  .turn-control--next,
+  .turn-control.next {
     right: -45px;
   }
 
@@ -757,6 +865,23 @@ button {
     font-size: 7px !important;
   }
 
+  .timeline-image {
+    width: min(42%, 105px);
+    max-width: 105px;
+    max-height: 105px;
+  }
+
+  .timeline-entry .photo {
+    flex: 0 1 42%;
+    width: 42%;
+    max-width: 105px;
+  }
+
+  .timeline-entry .photo img {
+    max-width: 105px;
+    max-height: 105px;
+  }
+
   .photo-gallery {
     gap: 8px;
   }
@@ -789,11 +914,13 @@ button {
     font-size: 28px;
   }
 
-  .turn-control--prev {
+  .turn-control--prev,
+  .turn-control.previous {
     left: -35px;
   }
 
-  .turn-control--next {
+  .turn-control--next,
+  .turn-control.next {
     right: -35px;
   }
 
@@ -850,11 +977,13 @@ button {
     padding: 10px 8px;
   }
 
-  .turn-control--prev {
+  .turn-control--prev,
+  .turn-control.previous {
     left: -30px;
   }
 
-  .turn-control--next {
+  .turn-control--next,
+  .turn-control.next {
     right: -30px;
   }
 }

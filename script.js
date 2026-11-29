@@ -6,69 +6,35 @@ let spread = 0;
 
 const TOTAL_SPREADS = 2;
 
-const asset = (path) => new URL(path, document.baseURI).href;
+function asset(path) {
+  return new URL(path, document.baseURI).href;
+}
 
-// Try alternate filename extensions if an image fails to load.
-// GitHub Pages treats uppercase and lowercase filenames differently.
-function imageWithFallback(path, alt, alternatives = []) {
-  const candidates = [path, ...alternatives];
-  const candidateList = JSON.stringify(candidates);
+// =========================================
+// SUGAR CUBE OPENING
+// =========================================
 
+function sugarCube() {
   return `
-    <img
-      src="${asset(path)}"
-      alt="${alt}"
-      data-image-candidates='${candidateList}'
-      class="page-image"
-    >
+    <button class="sugar-cube-button" id="openCard" aria-label="Open Christmas card">
+      <span class="sugar-cube">
+        <span class="sugar-cube-top"></span>
+        <span class="sugar-cube-front">OPEN ME</span>
+        <span class="sugar-cube-side"></span>
+      </span>
+    </button>
   `;
 }
 
-function attachImageFallbacks() {
-  document.querySelectorAll("img[data-image-candidates]").forEach((img) => {
-    img.addEventListener("error", function () {
-      const candidates = JSON.parse(this.dataset.imageCandidates);
-      let currentIndex = Number(this.dataset.fallbackIndex || 0);
-
-      currentIndex++;
-
-      if (currentIndex < candidates.length) {
-        this.dataset.fallbackIndex = currentIndex;
-        this.src = asset(candidates[currentIndex]);
-      } else {
-        console.error("Could not load image:", candidates);
-      }
-    });
-  });
-}
+// =========================================
+// DECORATIVE ELEMENT
+// =========================================
 
 function firSprig() {
   return `
     <div class="fir-sprig" aria-hidden="true">
       <span>✦</span>
     </div>
-  `;
-}
-
-function photoGallery(images, alt = "A special memory") {
-  return `
-    <div class="photo-gallery">
-      ${images.map((image) => `
-        <img
-          src="${asset(image)}"
-          alt="${alt}"
-          class="gallery-image"
-        >
-      `).join("")}
-    </div>
-  `;
-}
-
-function sugarCube() {
-  return `
-    <button class="sugar-cube" id="openCard" aria-label="Open your Christmas card">
-      <span class="cube-text">OPEN ME</span>
-    </button>
   `;
 }
 
@@ -100,11 +66,11 @@ function christmasLetter() {
           I'm so grateful I met you, I really wouldn't want it any other way.
         </p>
 
-        ${imageWithFallback(
-          "images/front-1.JPG",
-          "My baby ❤️",
-          ["images/front-1.jpg", "images/front-1.jpeg", "images/front-1.HEIC"]
-        )}
+        <img
+          src="${asset("images/front-1.JPG")}"
+          alt="My baby ❤️"
+          class="page-photo"
+        >
 
         <p class="image-caption">My baby ❤️</p>
       </div>
@@ -113,7 +79,7 @@ function christmasLetter() {
 }
 
 // =========================================
-// PAGE 2 — OUR MEMORIES
+// PAGE 2 — OUR TIMELINE
 // =========================================
 
 function timelinePage() {
@@ -123,40 +89,70 @@ function timelinePage() {
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      images: ["images/aMelMelMel.jpg"]
+      images: [
+        "images/aMelMelMel.jpg"
+      ]
     },
     {
       date: "October 9,10,11th",
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
-      images: ["images/timeline-1.JPG", "images/10-10.JPG"]
+      images: [
+        "images/timeline-1.JPG",
+        "images/10-10.JPG"
+      ]
     },
     {
       date: "Our daily facetime calls",
       title: "My favorite memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday, plus we photograph so well <3",
-      images: ["images/timeline-4.JPG", "images/timeline-4-2.JPG"]
+      images: [
+        "images/timeline-4.JPG",
+        "images/timeline-4-2.JPG"
+      ]
     }
   ];
 
   return `
     <section class="timeline-page">
       <div class="page-content">
-        <p class="eyebrow">A FEW OF MY FAVOURITE MOMENTS</p>
-        <h2>Our little timeline</h2>
+
+        <div class="timeline-heading">
+          <p class="eyebrow">A FEW OF MY FAVOURITE MOMENTS</p>
+          <h2>Our little timeline</h2>
+        </div>
 
         <div class="timeline">
+
           ${memories.map((memory) => `
             <article class="timeline-item">
-              <p class="timeline-date">${memory.date}</p>
-              <h3>${memory.title}</h3>
-              <p>${memory.description}</p>
 
-              ${photoGallery(memory.images, memory.title)}
+              <div class="timeline-marker"></div>
+
+              <div class="timeline-entry">
+
+                <p class="timeline-date">${memory.date}</p>
+
+                <h3>${memory.title}</h3>
+
+                <p>${memory.description}</p>
+
+                <div class="timeline-photo">
+                  ${memory.images.map((image) => `
+                    <img
+                      src="${asset(image)}"
+                      alt="${memory.title}"
+                      class="timeline-image"
+                    >
+                  `).join("")}
+                </div>
+
+              </div>
             </article>
           `).join("")}
+
         </div>
       </div>
     </section>
@@ -164,37 +160,23 @@ function timelinePage() {
 }
 
 // =========================================
-// PAGE 3 — LITTLE REMINDERS
+// PAGE 3 — REMINDERS
 // =========================================
 
 function reminderPage() {
-  const reminders = [
-    "You are so, so loved. You are worthy of love even on your hardest days.",
-    "You never have to earn my affection.",
-    "I accept all the things that I cannot change. There's nothing about you that you need to change to earn my love",
-    "I don't have to have everything figured out.",
-    "I treat myself with compassion, even a fraction of the tenderness I see you with.",
-    "You never EVER have to face everything alone. I will keep choosing you."
-  ];
-
   return `
     <section class="reminder-page">
       <div class="page-content">
+
         <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
 
-        <h2>Some reminders for you</h2>
-
-        <div class="reminder-list">
-          ${reminders.map((reminder) => `
-            <p class="reminder-item">${reminder}</p>
-          `).join("")}
-        </div>
-
         <img
-  src="${asset("images/reminder-2.JPG")}"
-  alt="A little reminder for you"
-  class="page-image"
->
+          src="${asset("images/reminder-2.JPG")}"
+          alt="A little reminder for you"
+          class="page-photo"
+        >
+
+      </div>
     </section>
   `;
 }
@@ -207,6 +189,7 @@ function voiceMessagePage() {
   return `
     <section class="voice-message-page">
       <div class="page-content">
+
         <p class="eyebrow">JUST FOR YOU</p>
 
         <h2>One Last Thing...</h2>
@@ -217,12 +200,12 @@ function voiceMessagePage() {
           of it with you. Either way, I hope you enjoy it. ❤️
         </p>
 
-          <img
-  src="${asset("images/reminder.JPG")}"
-  alt="A little something for you"
-  class="page-image"
->
-        
+        <img
+          src="${asset("images/reminder.JPG")}"
+          alt="A little something for you"
+          class="page-photo"
+        >
+
         <div class="spotify-card">
           <iframe
             src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
@@ -243,6 +226,18 @@ function voiceMessagePage() {
             Listen on Spotify ↗
           </a>
         </div>
+
+        <div class="audio-card">
+          <p class="audio-title">A message from me to you</p>
+
+          <audio controls preload="metadata">
+            <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+
+        <p class="closing-message">All my love, always.</p>
+
       </div>
     </section>
   `;
@@ -278,18 +273,27 @@ function renderPage(pageNumber) {
 function openingScreen() {
   return `
     <main class="opening-screen" id="opening">
+
       <div class="opening-content">
+
         <p class="eyebrow">A CHRISTMAS SURPRISE</p>
+
         <h1>For my favourite person</h1>
-        <p class="opening-subtitle">Something little, made with love.</p>
+
+        <p class="opening-subtitle">
+          Something little, made with love.
+        </p>
+
         ${sugarCube()}
+
       </div>
+
     </main>
   `;
 }
 
 // =========================================
-// BOOK / TWO-PAGE SPREAD
+// TWO-PAGE BOOK SPREAD
 // =========================================
 
 function readerScreen() {
@@ -309,6 +313,7 @@ function readerScreen() {
       </button>
 
       <div class="book-frame">
+
         <div class="book-spread">
 
           <article class="book-page">
@@ -324,6 +329,7 @@ function readerScreen() {
           </article>
 
         </div>
+
       </div>
 
       <button
@@ -341,42 +347,6 @@ function readerScreen() {
 
     </main>
   `;
-}
-
-// =========================================
-// RENDER
-// =========================================
-
-function render() {
-  if (view === "opening") {
-    app.innerHTML = openingScreen();
-
-    document.getElementById("openCard").addEventListener("click", () => {
-      view = "reader";
-      spread = 0;
-      render();
-    });
-
-    return;
-  }
-
-  app.innerHTML = readerScreen();
-
-  // Attach image fallback handling after rendering the pages.
-  attachImageFallbacks();
-
-  const nextButton = document.getElementById("nextPage");
-  const previousButton = document.getElementById("prevPage");
-  const backButton = document.getElementById("backToOpening");
-
-  nextButton.addEventListener("click", nextSpread);
-  previousButton.addEventListener("click", previousSpread);
-
-  backButton.addEventListener("click", () => {
-    view = "opening";
-    spread = 0;
-    render();
-  });
 }
 
 // =========================================
@@ -398,7 +368,45 @@ function previousSpread() {
 }
 
 // =========================================
-// KEYBOARD NAVIGATION
+// MAIN RENDER FUNCTION
+// =========================================
+
+function render() {
+  if (view === "opening") {
+    app.innerHTML = openingScreen();
+
+    document
+      .getElementById("openCard")
+      .addEventListener("click", () => {
+        view = "reader";
+        spread = 0;
+        render();
+      });
+
+    return;
+  }
+
+  app.innerHTML = readerScreen();
+
+  document
+    .getElementById("nextPage")
+    .addEventListener("click", nextSpread);
+
+  document
+    .getElementById("prevPage")
+    .addEventListener("click", previousSpread);
+
+  document
+    .getElementById("backToOpening")
+    .addEventListener("click", () => {
+      view = "opening";
+      spread = 0;
+      render();
+    });
+}
+
+// =========================================
+// KEYBOARD CONTROLS
 // =========================================
 
 document.addEventListener("keydown", (event) => {
@@ -419,5 +427,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Start the website.
+// =========================================
+// START
+// =========================================
+
 render();
