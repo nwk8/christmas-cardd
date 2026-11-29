@@ -306,9 +306,7 @@ function openingScreen() {
 
       <div class="opening-content">
 
-        <p class="opening-eyebrow">A CHRISTMAS SURPRISE</p>
-
-        <h1>For my favourite person</h1>
+        <p class="opening-eyebrow">SURPRISE!</p>
 
         <p class="opening-instruction">
           Something little, made with love.
