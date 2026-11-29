@@ -1,3 +1,4 @@
+
 const app = document.getElementById("app");
 
 if (!app) throw new Error("Cannot find #app element.");
@@ -76,23 +77,21 @@ function christmasLetter() {
         <p>
           I hope this Christmas brings you as much warmth and happiness as you
           bring into my life. I'm so grateful for all the little moments we've
-          shared, and for the memories still waiting for us.
+          shared and for the memories still waiting for us.
         </p>
 
         <p>
           Meeting you changed my life, I really didn't think I would find my
           match. I wasn't even looking for it. Out of all the people in that
-          godforsaken city, I met you. I got to know you, care about you, and
+          godforsaken city, I met you. I got to know you and
           experience what it's like to have someone who means everything to me.
-          I'm so grateful I met you, and I wouldn't want it any other way.
+          I'm so grateful I met you, I really wouldn't want it any other way.
         </p>
       </div>
 
       ${photoGallery([
         { src: "images/front-1.JPG", alt: "My baby ❤️", caption: "My baby ❤️" }
       ])}
-
-      <p class="letter-signoff">With all my love.</p>
       <span class="page-number">1</span>
     </article>
   `;
@@ -111,7 +110,7 @@ function timelinePage() {
           <p class="timeline-date">THE BEGINNING</p>
           <h2>June 26th / September 29th at 10:20pm</h2>
           <p>
-            when we first met / when you asked me to be my girlfriend,
+            When we first met / when you asked me to be my girlfriend,
             i was shocked and i remember thinking: holy shit i cant
             believe this is happening right now.
           </p>
@@ -137,10 +136,10 @@ function timelinePage() {
 
         <section class="timeline-entry">
           <p class="timeline-date">OUR DAILY FACETIME CALLS</p>
-          <h2>A special memory</h2>
+          <h2>My favorite memory</h2>
           <p>
             The best part of my day, it makes long distance seem like
-            nothing. You make my life better everyday
+            nothing. You make my life better everyday, plus we photograph so well <3
           </p>
 
           ${photoGallery([
@@ -157,32 +156,22 @@ function timelinePage() {
 
 function reminderPage() {
   const reminders = [
-    "You are so, so loved.",
+    "You are so, so loved. You are worthy of love even on your hardest days.",
     "You never have to earn my affection.",
-    "I'm happy with you, even in the quiet moments.",
-    "You don't have to have everything figured out.",
-    "I'm grateful that I get to know you.",
-    "You never EVER have to face everything alone."
+    "I accept all the things that I cannot change. There's nothing about you that you need to change to earn my love",
+    "I don't have to have everything figured out.",
+    "I treat myself with compassion, even a fraction of the tenderness I see you with.",
+    "You never EVER have to face everything alone. I will keep choosing you."
   ];
 
   return `
     <article class="page-content reminder-page">
       <div class="page-heading">
         <p class="page-eyebrow">For the days you need some affirmations</p>
-        <h1>A little reminder for you.</h1>
-      </div>
-
-      <div class="reminder-list">
-        ${reminders.map((reminder) => `
-          <p class="reminder-item">
-            <span class="reminder-heart">♡</span>
-            ${reminder}
-          </p>
-        `).join("")}
       </div>
 
       ${photoGallery([
-        { src: "images/reminder.JPG", alt: "A little reminder" }
+        { src: "images/reminder-2.JPG", alt: "A little reminder" }
       ])}
 
       <span class="page-number">3</span>
@@ -199,14 +188,35 @@ function voiceMessagePage() {
       </div>
 
       <p class="voice-intro">
-        I wanted to leave you something special to me. It took me weeks
-        to get it right, maybe you just want to hear my voice, but
-        regardless i hope this brings you some solace.
+        I picked out a song that’s been stuck in my head for a while now. 
+        Maybe it’s a sign, or maybe I just wanted to share a little piece of it with you.
+         Either way, I hope you enjoy it. ❤️
       </p>
 
       ${photoGallery([
-        { src: "images/reminder-2.jpg", alt: "One last thing" }
+        { src: "images/reminder.jpg", alt: "One last thing" }
       ])}
+
+      <div class="spotify-card">
+        <iframe
+          src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Spotify song player">
+        </iframe>
+
+        <a
+          class="spotify-link"
+          href="https://open.spotify.com/track/3jdP60owJ6h0qseocVMu4E"
+          target="_blank"
+          rel="noopener noreferrer">
+          Listen on Spotify ↗
+        </a>
+      </div>
 
       <div class="audio-card">
         <p class="audio-title">A message from me to you</p>
