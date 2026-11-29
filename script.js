@@ -1,7 +1,6 @@
 
 /* =========================================
    CHRISTMAS LETTER WEBSITE
-   FOUR DISTINCT PAGES
 ========================================= */
 
 const app = document.getElementById("app");
@@ -13,6 +12,9 @@ if (!app) {
 const asset = (path) => new URL(path, document.baseURI).href;
 
 let view = "opening";
+let spread = 0;
+
+const TOTAL_SPREADS = 2;
 
 /* =========================================
    IMAGE GALLERY HELPER
@@ -69,8 +71,7 @@ function firSprig(className = "") {
       fill="none"
       aria-hidden="true">
 
-      <path
-        d="M15 28C105 73 188 136 410 290"
+      <path d="M15 28C105 73 188 136 410 290"
         stroke="#8b9b70"
         stroke-width="5"
         stroke-linecap="round"/>
@@ -124,48 +125,42 @@ function openingScreen() {
 
 function christmasLetter() {
   return `
-    <section class="letter-page letter-page--1">
+    <section class="greeting">
 
-      <span class="page-label">01</span>
+      <div class="greeting-content">
 
-      <div class="greeting">
+        <div class="greeting-text">
 
-        <div class="greeting-content">
+          <h2 class="letter-heading">
+            Merry Christmas, my love.
+          </h2>
 
-          <div class="greeting-text">
+          <p class="greeting-message">
+            I hope this Christmas brings you as much warmth and
+            happiness as you bring into my life. I'm so grateful
+            for all the little moments we've shared, and for the
+            memories still waiting for us.
+          </p>
 
-            <h2 class="letter-heading">
-              Merry Christmas, my love.
-            </h2>
-
-            <p class="greeting-message">
-              I hope this Christmas brings you as much warmth and
-              happiness as you bring into my life. I'm so grateful
-              for all the little moments we've shared, and for the
-              memories still waiting for us.
-            </p>
-
-            <p class="story-text">
-              Meeting you changed my life, I really didn't think
-              I would find my match. I wasn't even looking for it.
-              Out of all the people in that godforsaken city, I
-              met you. I got to know you, care about you, and
-              experience what it's like to have someone who means
-              everything to me. I'm so grateful I met you, and
-              I wouldn't want it any other way.
-            </p>
-
-          </div>
-
-          ${photoGallery([
-            {
-              src: "images/front-1.JPG",
-              alt: "My baby ❤️",
-              caption: "My baby ❤️"
-            }
-          ], "letter-gallery")}
+          <p class="story-text">
+            Meeting you changed my life, I really didn't think
+            I would find my match. I wasn't even looking for it.
+            Out of all the people in that godforsaken city, I
+            met you. I got to know you, care about you, and
+            experience what it's like to have someone who means
+            everything to me. I'm so grateful I met you, and
+            I wouldn't want it any other way.
+          </p>
 
         </div>
+
+        ${photoGallery([
+          {
+            src: "images/front-1.JPG",
+            alt: "My baby ❤️",
+            caption: "My baby ❤️"
+          }
+        ], "letter-gallery")}
 
       </div>
 
@@ -213,49 +208,43 @@ function timelinePage() {
   ];
 
   return `
-    <section class="letter-page letter-page--2">
+    <section class="timeline-page">
 
-      <span class="page-label">02</span>
+      <div class="timeline-heading">
+        <h2>Our story so far!</h2>
+      </div>
 
-      <section class="timeline-page">
+      <div class="timeline">
 
-        <div class="timeline-heading">
-          <h2>Our story so far!</h2>
-        </div>
+        ${milestones.map((milestone) => `
+          <article class="timeline-item">
 
-        <div class="timeline">
+            <span class="timeline-marker"></span>
 
-          ${milestones.map((milestone) => `
-            <article class="timeline-item">
+            <div class="timeline-entry">
 
-              <span class="timeline-marker"></span>
+              <span class="timeline-date">
+                ${milestone.date}
+              </span>
 
-              <div class="timeline-entry">
+              <h3>${milestone.title}</h3>
 
-                <span class="timeline-date">
-                  ${milestone.date}
-                </span>
+              <p>${milestone.description}</p>
 
-                <h3>${milestone.title}</h3>
+              ${photoGallery(
+                milestone.images.map((image) => ({
+                  src: image,
+                  alt: milestone.title
+                })),
+                "timeline-gallery"
+              )}
 
-                <p>${milestone.description}</p>
+            </div>
 
-                ${photoGallery(
-                  milestone.images.map((image) => ({
-                    src: image,
-                    alt: milestone.title
-                  })),
-                  "timeline-gallery"
-                )}
+          </article>
+        `).join("")}
 
-              </div>
-
-            </article>
-          `).join("")}
-
-        </div>
-
-      </section>
+      </div>
 
     </section>
   `;
@@ -267,44 +256,31 @@ function timelinePage() {
 
 function reminderPage() {
   return `
-    <section class="letter-page letter-page--3">
+    <section class="reminder-page">
 
-      <span class="page-label">03</span>
+      <h2 class="letter-heading">
+        A little reminder for you.
+      </h2>
 
-      <section class="reminder-page">
+      <span class="letter-eyebrow">
+        For the days you need some affirmations
+      </span>
 
-        <h2 class="letter-heading">
-          A little reminder for you.
-        </h2>
+      <div class="love-reminders">
+        <p>You are so, so loved.</p>
+        <p>You never have to earn my affection.</p>
+        <p>I'm happy with you, even in the quiet moments.</p>
+        <p>You don't have to have everything figured out.</p>
+        <p>I'm grateful that I get to know you.</p>
+        <p>You never EVER have to face everything alone.</p>
+      </div>
 
-        <span class="letter-eyebrow">
-          For the days you need some affirmations
-        </span>
-
-        <div class="love-reminders">
-
-          <p>You are so, so loved.</p>
-
-          <p>You never have to earn my affection.</p>
-
-          <p>I'm happy with you, even in the quiet moments.</p>
-
-          <p>You don't have to have everything figured out.</p>
-
-          <p>I'm grateful that I get to know you.</p>
-
-          <p>You never EVER have to face everything alone.</p>
-
-        </div>
-
-        ${photoGallery([
-          {
-            src: "images/reminder.JPG",
-            alt: "A little reminder"
-          }
-        ], "reminder-gallery")}
-
-      </section>
+      ${photoGallery([
+        {
+          src: "images/reminder.JPG",
+          alt: "A little reminder"
+        }
+      ], "reminder-gallery")}
 
     </section>
   `;
@@ -316,103 +292,151 @@ function reminderPage() {
 
 function voiceMessagePage() {
   return `
-    <section class="letter-page letter-page--4">
+    <section class="voice-page">
 
-      <span class="page-label">04</span>
+      <h2>One Last Thing...</h2>
 
-      <section class="voice-page">
+      <p>
+        I wanted to leave you something special to me.
+        It took me weeks to get it right, maybe you just
+        want to hear my voice, but regardless i hope
+        this brings you some solace.
+      </p>
 
-        <h2>One Last Thing...</h2>
+      ${photoGallery([
+        {
+          src: "images/reminder-2.jpg",
+          alt: "A special memory"
+        }
+      ], "voice-gallery")}
 
-        <p>
-          I wanted to leave you something special to me.
-          It took me weeks to get it right, maybe you just
-          want to hear my voice, but regardless i hope
-          this brings you some solace.
-        </p>
+      <div class="voice-player">
 
-        ${photoGallery([
-          {
-            src: "images/reminder-2.jpg",
-            alt: "A special memory"
-          }
-        ], "voice-gallery")}
-
-        <div class="voice-player">
-
-          <div class="voice-player-icon">
-            <span>♫</span>
-          </div>
-
-          <p class="voice-player-title">
-            A message from me to you
-          </p>
-
-          <audio controls preload="metadata">
-            <source
-              src="${asset("voice-message.mp3")}"
-              type="audio/mpeg"/>
-
-            Your browser does not support audio playback.
-          </audio>
-
+        <div class="voice-player-icon">
+          <span>♫</span>
         </div>
 
-        <span class="page-closing">
-          All my love, always.
-        </span>
+        <p class="voice-player-title">
+          A message from me to you
+        </p>
 
-      </section>
+        <audio controls preload="metadata">
+          <source
+            src="${asset("voice-message.mp3")}"
+            type="audio/mpeg"/>
+
+          Your browser does not support audio playback.
+        </audio>
+
+      </div>
+
+      <span class="page-closing">
+        All my love, always.
+      </span>
 
     </section>
   `;
 }
 
 /* =========================================
-   FOUR-PAGE LETTER LAYOUT
+   PAGE RENDERING
+========================================= */
+
+function renderPage(pageNumber) {
+  switch (pageNumber) {
+    case 1:
+      return christmasLetter();
+
+    case 2:
+      return timelinePage();
+
+    case 3:
+      return reminderPage();
+
+    case 4:
+      return voiceMessagePage();
+
+    default:
+      return "";
+  }
+}
+
+/* =========================================
+   OPEN BOOK - TWO SPREADS
 ========================================= */
 
 function readerScreen() {
+  const leftPageNumber = spread * 2 + 1;
+  const rightPageNumber = leftPageNumber + 1;
+
   return `
     <main class="reader">
 
-      <div class="letter-frame">
+      <div class="book-frame">
 
-        <!-- LEFT PANE: PAGES 1 AND 3 -->
+        <button
+          class="turn-control turn-control--prev"
+          id="previousSpread"
+          ${spread === 0 ? "disabled" : ""}
+          aria-label="Previous pages"
+          type="button">
 
-        <section
-          class="letter-pane letter-pane--left"
-          aria-label="Pages one and three">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15 18L9 12L15 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
 
-          <div class="pane-content">
+        </button>
 
-            ${christmasLetter()}
+        <div class="book-spread">
 
-            <div class="pane-divider"></div>
+          <div class="book-page book-page--left">
 
-            ${reminderPage()}
+            <div class="book-page-content">
+              ${renderPage(leftPageNumber)}
+            </div>
 
-          </div>
-
-        </section>
-
-        <!-- RIGHT PANE: PAGES 2 AND 4 -->
-
-        <section
-          class="letter-pane letter-pane--right"
-          aria-label="Pages two and four">
-
-          <div class="pane-content">
-
-            ${timelinePage()}
-
-            <div class="pane-divider"></div>
-
-            ${voiceMessagePage()}
+            <span class="page-number">
+              ${leftPageNumber}
+            </span>
 
           </div>
 
-        </section>
+          <div class="book-page book-page--right">
+
+            <div class="book-page-content">
+              ${renderPage(rightPageNumber)}
+            </div>
+
+            <span class="page-number">
+              ${rightPageNumber}
+            </span>
+
+          </div>
+
+        </div>
+
+        <button
+          class="turn-control turn-control--next"
+          id="nextSpread"
+          ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}
+          aria-label="Next pages"
+          type="button">
+
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M9 18L15 12L9 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
+
+        </button>
 
       </div>
 
@@ -456,12 +480,28 @@ function renderApp() {
 
 function openReader() {
   view = "reader";
+  spread = 0;
   renderApp();
 }
 
 function backToOpening() {
   view = "opening";
+  spread = 0;
   renderApp();
+}
+
+function previousSpread() {
+  if (spread > 0) {
+    spread--;
+    renderApp();
+  }
+}
+
+function nextSpread() {
+  if (spread < TOTAL_SPREADS - 1) {
+    spread++;
+    renderApp();
+  }
 }
 
 /* =========================================
@@ -473,6 +513,18 @@ function attachEvents() {
 
   if (sugarCube) {
     sugarCube.addEventListener("click", openReader);
+  }
+
+  const previous = document.getElementById("previousSpread");
+
+  if (previous) {
+    previous.addEventListener("click", previousSpread);
+  }
+
+  const next = document.getElementById("nextSpread");
+
+  if (next) {
+    next.addEventListener("click", nextSpread);
   }
 
   const back = document.getElementById("backToOpening");
@@ -487,7 +539,17 @@ function attachEvents() {
 ========================================= */
 
 document.addEventListener("keydown", (event) => {
-  if (view === "reader" && event.key === "Escape") {
+  if (view !== "reader") return;
+
+  if (event.key === "ArrowLeft") {
+    previousSpread();
+  }
+
+  if (event.key === "ArrowRight") {
+    nextSpread();
+  }
+
+  if (event.key === "Escape") {
     backToOpening();
   }
 });
