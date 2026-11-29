@@ -237,15 +237,6 @@ function voiceMessagePage() {
             loading="lazy"
             title="Spotify song player">
           </iframe>
-
-          <a
-            class="spotify-link"
-            href="https://open.spotify.com/track/3jdP60owJ6h0qseocVMu4E"
-            target="_blank"
-            rel="noopener noreferrer">
-            Listen on Spotify ↗
-          </a>
-
         </div>
 
         <p class="closing-message">All my love, always.</p>
