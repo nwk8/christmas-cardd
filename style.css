@@ -323,10 +323,94 @@ img {
 
 .greeting-image figcaption {
   margin-top: 8px;
-  color: var(--red);
+  color: var(--dark-green);
   font-family: "Great Vibes", cursive;
   font-size: 20px;
 }
+
+
+/* =========================================
+   BOOK READER - THE ACTUAL BOOK
+========================================= */
+
+.reader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  animation: fadeIn 0.45s ease both;
+}
+
+.book-frame {
+  position: relative;
+  width: 100%;
+  padding: 0 45px;
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 900px;
+  min-height: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.28),
+    0 5px 15px rgba(0, 0, 0, 0.16);
+}
+
+.book-page {
+  position: relative;
+  min-width: 0;
+  min-height: 520px;
+  padding: 35px 30px 40px;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(255, 255, 255, 0.35),
+      transparent 75%
+    ),
+    var(--paper);
+}
+
+.book-page--left {
+  border-right: 1px solid rgba(145, 119, 83, 0.35);
+  box-shadow: inset -8px 0 15px rgba(93, 67, 38, 0.035);
+}
+
+.book-page--right {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 8px 0 15px rgba(93, 67, 38, 0.035);
+}
+
+.page-number {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+}
+
+.reader-footer {
+  color: #c7b89e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
 
 /* =========================================
    PAGE 2 - TIMELINE
