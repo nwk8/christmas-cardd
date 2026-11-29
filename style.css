@@ -113,14 +113,12 @@ button {
   margin: 0;
 }
 
-
-
-
 /* =========================================
-   OPEN ME — 3D LOVE LETTER
+   OPEN ME — LOVE LETTER ENVELOPE
 ========================================= */
 
 .love-letter {
+  position: relative;
   width: 220px;
   height: 155px;
   padding: 0;
@@ -128,7 +126,7 @@ button {
   background: transparent;
   cursor: pointer;
   perspective: 900px;
-  transition: transform 0.4s ease, filter 0.4s ease;
+  transition: transform 0.4s ease;
   filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.25));
 }
 
@@ -148,50 +146,56 @@ button {
   transform-style: preserve-3d;
 }
 
-/* Envelope body */
+/* Back of envelope */
 
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: #e9dfcc;
-  border: 1px solid #d1c1a5;
+  background: #d9cbb5;
+  border: 1px solid #c4b397;
   border-radius: 5px;
-  box-shadow: inset 0 2px 8px rgba(255,255,255,.7);
+  z-index: 0;
 }
 
-/* Letter peeking out */
+/* Letter sticking out */
 
 .envelope-paper {
   position: absolute;
   left: 15%;
-  top: -12%;
+  top: -17%;
   width: 70%;
-  height: 90%;
-  background: linear-gradient(135deg, #fffdf6, #f0e7d7);
+  height: 100%;
+  background: linear-gradient(145deg, #fffef8, #eee5d5);
   border: 1px solid #e0d5c2;
   border-radius: 3px;
-  box-shadow: 0 2px 5px rgba(0,0,0,.08);
+  box-shadow: 0 3px 7px rgba(0,0,0,.12);
+  z-index: 1;
 }
 
-/* Front folded envelope panels */
+/* Envelope front */
 
 .envelope-front {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #f7efdf, #e6d9c3);
-  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(145deg, #f7efdf, #e5d7bf);
+  clip-path: polygon(
+    0 0,
+    50% 60%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
   border-radius: 5px;
   z-index: 2;
 }
 
-/* Top envelope flap */
+/* Envelope flap */
 
 .envelope-flap {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, #fff9ec, #e7dac4);
+  background: linear-gradient(160deg, #fffaf0, #e6d9c3);
   clip-path: polygon(0 0, 100% 0, 50% 58%);
-  filter: drop-shadow(0 2px 2px rgba(90,65,40,.15));
   z-index: 3;
 }
 
@@ -200,12 +204,16 @@ button {
 .wax-seal {
   position: absolute;
   left: 50%;
-  top: 56%;
+  top: 57%;
   transform: translate(-50%, -50%);
   width: 43px;
   height: 43px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #c86a66, #913b3e 70%);
+  background: radial-gradient(
+    circle at 35% 30%,
+    #c86a66,
+    #913b3e 75%
+  );
   color: #f7e5d4;
   display: flex;
   align-items: center;
@@ -218,7 +226,7 @@ button {
   z-index: 4;
 }
 
-/* OPEN ME lettering */
+/* OPEN ME */
 
 .envelope-label {
   position: absolute;
@@ -251,44 +259,6 @@ button {
   .envelope-label {
     font-size: 9px;
   }
-}
-
-
-
-/* =========================================
-   READER SCREEN
-========================================= */
-
-.reader-screen {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 24px 70px;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at center,
-      #416453 0%,
-      #274639 50%,
-      #19382f 100%
-    );
-}
-
-/* =========================================
-   BOOK FRAME — DESKTOP
-========================================= */
-
-.book-frame {
-  position: relative;
-  width: min(76vw, 720px, calc(100svh - 110px));
-  aspect-ratio: 1 / 1;
-  flex: 0 1 auto;
-  margin: 0 auto;
 }
 
 /* =========================================
