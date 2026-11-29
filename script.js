@@ -193,7 +193,7 @@ function voiceMessagePage() {
       </p>
 
       ${photoGallery([
-        { src: "images/reminder.jpg", alt: "One last thing" }
+        { src: "images/reminder.JPG", alt: "One last thing" }
       ])}
 
       <div class="spotify-card">
