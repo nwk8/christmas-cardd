@@ -280,8 +280,8 @@ function openingScreen() {
       <div class="opening-content">
 
         <p class="opening-eyebrow">SURPRISE!</p>
-
-        ${sugarCube()}
+        <p class="opening-instruction">Merry Christmas/Kwanza!!</p>
+            ${sugarCube()}
 
       </div>
 

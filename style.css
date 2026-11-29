@@ -92,6 +92,8 @@ button {
   color: #e8d6b6;
   font-size: 18px;
   letter-spacing: 1px;
+  font-style: italic;
+ font-family: 'Great Vibes', cursive;
 }
 
 /* =========================================
