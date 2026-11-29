@@ -94,10 +94,11 @@ button {
   letter-spacing: 1px;
 }
 
-.opening h1 {
-color: #e8d6b6;
-font-size: 25px;
+.opening-screen h1 {
+  color: #e8d6b6;
+  font-size: 25px;
 }
+
 /* =========================================
    FIR DECORATION
 ========================================= */
@@ -130,6 +131,19 @@ font-size: 25px;
   bottom: 25px;
   right: 20px;
   transform: rotate(180deg);
+}
+
+/* Fixed star on the first spread only */
+.book-page--left > .fir-sprig {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* =========================================
@@ -479,36 +493,6 @@ font-size: 25px;
   text-align: left;
 }
 
-/* Smaller timeline photos */
-
-.timeline-entry .photo-gallery {
-  margin-top: 12px;
-  margin-bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.timeline-entry .photo {
-  flex: 0 1 42%;
-  width: 42%;
-  max-width: 125px;
-  min-width: 0;
-}
-
-.timeline-entry .photo img {
-  width: 100%;
-  max-width: 125px;
-  max-height: 125px;
-  height: auto;
-  object-fit: contain;
-}
-
-/* =========================================
-   SCRIPT.JS TIMELINE CLASS COMPATIBILITY
-========================================= */
-
 .timeline {
   width: 100%;
 }
@@ -609,10 +593,6 @@ font-size: 25px;
   margin: 0 0 18px;
 }
 
-/* =========================================
-   SPOTIFY EMBED
-========================================= */
-
 .spotify-card {
   width: 100%;
   margin: 15px 0;
@@ -643,9 +623,7 @@ font-size: 25px;
   border: 1px solid var(--paper-edge);
   border-radius: 30px;
   padding: 9px 18px;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .spotify-link:hover {
@@ -657,10 +635,6 @@ font-size: 25px;
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
-
-/* =========================================
-   AUDIO MESSAGE
-========================================= */
 
 .audio-card {
   background: rgba(190, 166, 126, 0.12);
@@ -682,7 +656,8 @@ font-size: 25px;
   max-width: 100%;
 }
 
-.voice-closing {
+.voice-closing,
+.closing-message {
   text-align: center;
   font-style: italic;
   color: var(--green);
@@ -711,20 +686,27 @@ font-size: 25px;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 5;
+  z-index: 30;
+
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(230, 215, 190, 0.45);
+
+  border: 1px solid rgba(230, 215, 190, 0.65);
   border-radius: 50%;
-  background: rgba(245, 237, 223, 0.12);
+
+  background: rgba(245, 237, 223, 0.16);
   color: #f5eddf;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   font-family: Georgia, serif;
-  font-size: 38px;
+  font-size: 34px;
   line-height: 1;
+
   cursor: pointer;
+
   transition:
     background 0.25s ease,
     transform 0.25s ease,
@@ -732,7 +714,7 @@ font-size: 25px;
 }
 
 .turn-control:hover:not(:disabled) {
-  background: rgba(245, 237, 223, 0.25);
+  background: rgba(245, 237, 223, 0.32);
   transform: translateY(-50%) scale(1.08);
 }
 
@@ -741,27 +723,17 @@ font-size: 25px;
   cursor: default;
 }
 
-.turn-control--prev {
-  left: -58px;
+.turn-control.previous {
+  left: 12px;
 }
 
-.turn-control--next {
-  right: -58px;
+.turn-control.next {
+  right: 12px;
 }
 
 .turn-control:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 5px;
-}
-
-/* Compatibility with previous script arrow classes */
-
-.turn-control.previous {
-  left: -58px;
-}
-
-.turn-control.next {
-  right: -58px;
 }
 
 /* =========================================
@@ -814,20 +786,18 @@ font-size: 25px;
     width: min(78vw, 680px, calc(100svh - 115px));
   }
 
-  .turn-control--prev,
-  .turn-control.previous {
-    left: -45px;
-  }
-
-  .turn-control--next,
-  .turn-control.next {
-    right: -45px;
-  }
-
   .turn-control {
     width: 38px;
     height: 38px;
-    font-size: 32px;
+    font-size: 30px;
+  }
+
+  .turn-control.previous {
+    left: 8px;
+  }
+
+  .turn-control.next {
+    right: 8px;
   }
 }
 
@@ -844,10 +814,6 @@ font-size: 25px;
   .book-frame {
     width: min(calc(100vw - 76px), calc(100svh - 105px));
     max-width: 480px;
-  }
-
-  .book-spread {
-    aspect-ratio: 1 / 1;
   }
 
   .book-page-content {
@@ -926,17 +892,15 @@ font-size: 25px;
   .turn-control {
     width: 32px;
     height: 32px;
-    font-size: 28px;
+    font-size: 26px;
   }
 
-  .turn-control--prev,
   .turn-control.previous {
-    left: -35px;
+    left: 3px;
   }
 
-  .turn-control--next,
   .turn-control.next {
-    right: -35px;
+    right: 3px;
   }
 
   .reader-footer {
@@ -992,59 +956,11 @@ font-size: 25px;
     padding: 10px 8px;
   }
 
-  .turn-control--prev,
   .turn-control.previous {
-    left: -30px;
+    left: 2px;
   }
 
-  .turn-control--next,
   .turn-control.next {
-    right: -30px;
+    right: 2px;
   }
-}
-/* Page navigation arrows */
-.turn-control {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 20;
-
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-
-  background: var(--cream);
-  color: var(--deep-green);
-
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: background 0.2s ease, opacity 0.2s ease;
-}
-
-.turn-control:hover:not(:disabled) {
-  background: var(--paper);
-}
-
-.turn-control:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.turn-control.previous {
-  left: 20px;
-}
-
-.turn-control.next {
-  right: 20px;
-}
-
-.reader-screen {
-  position: relative;
 }
