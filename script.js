@@ -1,28 +1,23 @@
 
 /* =========================================
-   CHRISTMAS LETTER
-   VANILLA JAVASCRIPT
+   CHRISTMAS LETTER WEBSITE
 ========================================= */
 
 const app = document.getElementById("app");
 
 if (!app) {
-  throw new Error(
-    'Cannot find #app. Make sure index.html contains <div id="app"></div>.'
-  );
+  throw new Error('Cannot find the #app element in index.html.');
 }
 
-// Resolve assets relative to the website, including GitHub Pages.
 const asset = (path) => new URL(path, document.baseURI).href;
 
-// Application state
 let view = "opening";
 let spread = 0;
 
 const TOTAL_SPREADS = 2;
 
 /* =========================================
-   EVERGREEN DECORATIONS
+   EVERGREEN DECORATION
 ========================================= */
 
 function firSprig(className = "") {
@@ -87,6 +82,7 @@ function sugarCube() {
 
         <span class="sugar-cube-side"></span>
       </span>
+
     </button>
   `;
 }
@@ -94,17 +90,7 @@ function sugarCube() {
 function openingScreen() {
   return `
     <main class="opening-scene">
-
-      <div class="opening-copy">
-        <span class="opening-eyebrow">
-          A little something awaits
-        </span>
-
-        <h1>A Christmas surprise</h1>
-      </div>
-
       ${sugarCube()}
-
     </main>
   `;
 }
@@ -116,6 +102,7 @@ function openingScreen() {
 function christmasLetter() {
   return `
     <section class="greeting">
+
       <div class="greeting-content">
 
         <div class="greeting-text">
@@ -152,12 +139,13 @@ function christmasLetter() {
         </figure>
 
       </div>
+
     </section>
   `;
 }
 
 /* =========================================
-   PAGE 2 - RELATIONSHIP TIMELINE
+   PAGE 2 - TIMELINE
 ========================================= */
 
 function timelinePage() {
@@ -221,12 +209,13 @@ function timelinePage() {
         `).join("")}
 
       </div>
+
     </section>
   `;
 }
 
 /* =========================================
-   PAGE 3 - LOVE REMINDERS
+   PAGE 3 - REMINDERS
 ========================================= */
 
 function reminderPage() {
@@ -238,12 +227,19 @@ function reminderPage() {
       </span>
 
       <div class="love-reminders">
+
         <p>You are so, so loved.</p>
+
         <p>You never have to earn my affection.</p>
+
         <p>I'm happy with you, even in the quiet moments.</p>
+
         <p>You don't have to have everything figured out.</p>
+
         <p>I'm grateful that I get to know you.</p>
+
         <p>You never EVER have to face everything alone.</p>
+
       </div>
 
     </section>
@@ -296,7 +292,7 @@ function voiceMessagePage() {
 }
 
 /* =========================================
-   BOOK READER - FOUR PAGES / TWO SPREADS
+   PAGE RENDERING
 ========================================= */
 
 function renderPage(pageNumber) {
@@ -318,17 +314,16 @@ function renderPage(pageNumber) {
   }
 }
 
+/* =========================================
+   OPEN BOOK - TWO SPREADS
+========================================= */
+
 function readerScreen() {
   const leftPageNumber = spread * 2 + 1;
   const rightPageNumber = leftPageNumber + 1;
 
   return `
     <main class="reader">
-
-      <div class="reader-topline">
-        <span>A little book of memories</span>
-        <span>Pages ${leftPageNumber}–${rightPageNumber} of 4</span>
-      </div>
 
       <div class="book-frame">
 
@@ -347,6 +342,7 @@ function readerScreen() {
               stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
+
         </button>
 
         <div class="book-spread">
@@ -378,12 +374,9 @@ function readerScreen() {
               stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
+
         </button>
 
-      </div>
-
-      <div class="reader-footer">
-        <span>Made with love, just for you</span>
       </div>
 
       <button
@@ -398,28 +391,19 @@ function readerScreen() {
 }
 
 /* =========================================
-   MAIN RENDER
+   MAIN APPLICATION RENDER
 ========================================= */
 
 function renderApp() {
-  const openingClass =
-    view === "opening" ? "app-shell--opening" : "";
-
   const screenContent =
     view === "reader" ? readerScreen() : openingScreen();
 
   app.innerHTML = `
-    <div class="app-shell ${openingClass}">
-
-      <div class="winter-moon" aria-hidden="true"></div>
+    <div class="app-shell">
 
       ${firSprig("evergreen-branch--left")}
 
       ${firSprig("evergreen-branch--right")}
-
-      <span class="scene-caption">
-        December 15, 2026
-      </span>
 
       ${screenContent}
 
@@ -510,7 +494,7 @@ document.addEventListener("keydown", event => {
 });
 
 /* =========================================
-   START APPLICATION
+   START WEBSITE
 ========================================= */
 
 renderApp();
