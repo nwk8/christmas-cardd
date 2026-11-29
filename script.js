@@ -67,84 +67,6 @@ function firSprig(className = "") {
 }
 
 /* =========================================
-   CHRISTMAS TREE
-========================================= */
-
-function winterTree() {
-  return `
-    <svg class="tree-scene"
-      viewBox="0 0 260 300"
-      fill="none"
-      role="img"
-      aria-label="Illustration of a snow-covered Christmas tree">
-
-      <defs>
-        <linearGradient id="treeGreen"
-          x1="50" y1="20" x2="210" y2="270">
-          <stop stop-color="#66866a"/>
-          <stop offset="1" stop-color="#183b32"/>
-        </linearGradient>
-
-        <linearGradient id="snowWhite"
-          x1="80" y1="20" x2="190" y2="230">
-          <stop stop-color="#fffdf3"/>
-          <stop offset="1" stop-color="#d8e1d5"/>
-        </linearGradient>
-      </defs>
-
-      <path
-        d="M130 31L139 48L157 43L151 61L171 68L153 81L176 91L151 105L183 119L151 134L195 153L150 170L210 195L151 214L222 235H38L109 214L50 195L110 170L66 153L109 134L77 119L108 105L84 91L108 81L89 68L111 61L105 43L124 48Z"
-        fill="url(#treeGreen)"
-        stroke="#c7d2bc"
-        stroke-width="1.5"/>
-
-      <path
-        d="M130 31L139 48L157 43L151 61L171 68L153 81L176 91L151 105L183 119L151 134L195 153L150 170L210 195L151 214L222 235H38L109 214L50 195L110 170L66 153L109 134L77 119L108 105L84 91L108 81L89 68L111 61L105 43L124 48Z"
-        stroke="url(#snowWhite)"
-        stroke-width="3"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-dasharray="2 9"/>
-
-      <path d="M119 234H141V264H119Z" fill="#8a5b3e"/>
-
-      <path
-        d="M129 8L134 19L146 20L137 28L140 40L129 33L118 40L121 28L112 20L124 19Z"
-        fill="#e6c987"
-        stroke="#f5e8c9"
-        stroke-width="1.5"/>
-
-      <g fill="#d8b875">
-        <circle cx="129" cy="78" r="4"/>
-        <circle cx="104" cy="119" r="4"/>
-        <circle cx="155" cy="145" r="4"/>
-        <circle cx="112" cy="179" r="4"/>
-        <circle cx="174" cy="200" r="4"/>
-      </g>
-
-      <g fill="#a84347">
-        <circle cx="145" cy="100" r="5"/>
-        <circle cx="128" cy="158" r="5"/>
-        <circle cx="92" cy="195" r="5"/>
-      </g>
-
-      <g fill="#fffaf0">
-        <circle cx="75" cy="87" r="2"/>
-        <circle cx="188" cy="128" r="2"/>
-        <circle cx="75" cy="177" r="2"/>
-        <circle cx="190" cy="214" r="2"/>
-      </g>
-
-      <path d="M27 266C78 253 181 253 233 266"
-        stroke="#e7e0cb" stroke-width="3" stroke-linecap="round"/>
-
-      <path d="M48 276C102 267 166 267 213 276"
-        stroke="#b8c8b8" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  `;
-}
-
-/* =========================================
    OPENING SCREEN - SUGAR CUBE
 ========================================= */
 
@@ -372,6 +294,7 @@ function voiceMessagePage() {
     </section>
   `;
 }
+
 /* =========================================
    BOOK READER - FOUR PAGES / TWO SPREADS
 ========================================= */
@@ -465,9 +388,9 @@ function readerScreen() {
 
       <button
         class="back-to-cover"
-        id="backToCover"
+        id="backToOpening"
         type="button">
-        Back to cover
+        Back to opening
       </button>
 
     </main>
@@ -482,15 +405,8 @@ function renderApp() {
   const openingClass =
     view === "opening" ? "app-shell--opening" : "";
 
-  let screenContent = "";
-
-  if (view === "opening") {
-    screenContent = openingScreen();
-  } else if (view === "cover") {
-    screenContent = coverScreen();
-  } else if (view === "reader") {
-    screenContent = readerScreen();
-  }
+  const screenContent =
+    view === "reader" ? readerScreen() : openingScreen();
 
   app.innerHTML = `
     <div class="app-shell ${openingClass}">
@@ -517,20 +433,14 @@ function renderApp() {
    NAVIGATION
 ========================================= */
 
-function openCover() {
-  view = "cover";
-  spread = 0;
-  renderApp();
-}
-
 function openReader() {
   view = "reader";
   spread = 0;
   renderApp();
 }
 
-function backToCover() {
-  view = "cover";
+function backToOpening() {
+  view = "opening";
   spread = 0;
   renderApp();
 }
@@ -557,13 +467,7 @@ function attachEvents() {
   const sugarCube = document.getElementById("openSugarCube");
 
   if (sugarCube) {
-    sugarCube.addEventListener("click", openCover);
-  }
-
-  const book = document.getElementById("openBook");
-
-  if (book) {
-    book.addEventListener("click", openReader);
+    sugarCube.addEventListener("click", openReader);
   }
 
   const previous = document.getElementById("previousSpread");
@@ -578,10 +482,10 @@ function attachEvents() {
     next.addEventListener("click", nextSpread);
   }
 
-  const back = document.getElementById("backToCover");
+  const back = document.getElementById("backToOpening");
 
   if (back) {
-    back.addEventListener("click", backToCover);
+    back.addEventListener("click", backToOpening);
   }
 }
 
@@ -601,7 +505,7 @@ document.addEventListener("keydown", event => {
   }
 
   if (event.key === "Escape") {
-    backToCover();
+    backToOpening();
   }
 });
 
