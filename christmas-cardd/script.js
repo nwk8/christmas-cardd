@@ -52,7 +52,6 @@ const pages = [
 
     <img class="photo" src="images/timeline-4.heic" alt="Another moment together">
 
-
     <div class="ornament">❦</div>
   `,
 
@@ -64,37 +63,26 @@ const pages = [
       <div class="ornament">✦</div>
     </div>
 
-    <div class="letter-text">
-      <p>
-        You are never too much.
-      </p>
+    <div class="letter-text affirmations">
+      <p class="script">You are never too much.</p>
 
-      <p>
-        You don't have to earn my love.
-      </p>
+      <p class="script">You don't have to earn my love.</p>
 
-      <p>
-        You deserve softness and gentleness.
-      </p>
+      <p class="script">You deserve softness and gentleness.</p>
 
-      <p>
+      <p class="script">
         I am proud of you, even on the days when you
         don't feel proud of yourself.
       </p>
 
-      <p>
+      <p class="script">
         You make my life a little brighter simply by being in it.
       </p>
 
-      <p>
-        I love you in the ordinary moments, too.
-      </p>
+      <p class="script">I love you in the ordinary moments, too.</p>
     </div>
 
     <div class="ornament">❦</div>
-
-    <div class="center">
-    </div>
   `,
 
   // PAGE 4: VOICE MESSAGE
