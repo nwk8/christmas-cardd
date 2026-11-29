@@ -429,13 +429,11 @@ function render() {
     .getElementById("prevPage")
     .addEventListener("click", previousSpread);
 
-  document
-    .getElementById("backToOpening")
-    .addEventListener("click", () => {
-      view = "opening";
-      spread = 0;
-      render();
-    });
+  document.getElementById("backToOpening")?.addEventListener("click", () => {
+  view = "opening";
+  spread = 0;
+  render();
+});
 }
 
 // =========================================
