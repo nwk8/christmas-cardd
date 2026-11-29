@@ -190,17 +190,11 @@ function reminderPage() {
           `).join("")}
         </div>
 
-        ${imageWithFallback(
-          "images/reminder-2.JPG",
-          "A little reminder for you",
-          [
-            "images/reminder-2.jpg",
-            "images/reminder-2.jpeg",
-            "images/reminder-2.HEIC",
-            "images/reminder-2.heic"
-          ]
-        )}
-      </div>
+        <img
+  src="${asset("images/reminder-2.JPG")}"
+  alt="A little reminder for you"
+  class="page-image"
+>
     </section>
   `;
 }
@@ -223,17 +217,12 @@ function voiceMessagePage() {
           of it with you. Either way, I hope you enjoy it. ❤️
         </p>
 
-        ${imageWithFallback(
-          "images/reminder.jpg",
-          "A little something for you",
-          [
-            "images/reminder.JPG",
-            "images/reminder.jpeg",
-            "images/reminder.HEIC",
-            "images/reminder.heic"
-          ]
-        )}
-
+          <img
+  src="${asset("images/reminder.JPG")}"
+  alt="A little something for you"
+  class="page-image"
+>
+        
         <div class="spotify-card">
           <iframe
             src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
