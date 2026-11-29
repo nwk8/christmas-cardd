@@ -46,7 +46,6 @@ function christmasLetter() {
   return `
     <section class="letter-page">
 
-      ${firSprig()}
 
       <div class="page-content">
 

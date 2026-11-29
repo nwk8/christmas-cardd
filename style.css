@@ -106,15 +106,29 @@ button {
   pointer-events: none;
 }
 
-.letter-page {
-  position: relative;
+
+/* =========================================
+   DECORATIVE STAR — PAGE 1 ONLY
+========================================= */
+
+.book-page--left > .fir-sprig {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 1;
 }
 
-.letter-page .fir-sprig {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  pointer-events: none;
+.book-page--left > .fir-sprig span {
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1;
 }
 
 .opening-screen > .fir-sprig:first-child {
