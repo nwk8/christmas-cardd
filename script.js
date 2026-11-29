@@ -1,4 +1,3 @@
-
 const app = document.getElementById("app");
 
 if (!app) throw new Error("Cannot find #app element.");
@@ -196,27 +195,6 @@ function voiceMessagePage() {
       ${photoGallery([
         { src: "images/reminder.jpg", alt: "One last thing" }
       ])}
-
-      <div class="spotify-card">
-        <iframe
-          src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
-          width="100%"
-          height="152"
-          frameborder="0"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          title="Spotify song player">
-        </iframe>
-
-        <a
-          class="spotify-link"
-          href="https://open.spotify.com/track/3jdP60owJ6h0qseocVMu4E"
-          target="_blank"
-          rel="noopener noreferrer">
-          Listen on Spotify ↗
-        </a>
-      </div>
 
       <div class="audio-card">
         <p class="audio-title">A message from me to you</p>
