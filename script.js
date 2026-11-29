@@ -227,19 +227,12 @@ function reminderPage() {
       </span>
 
       <div class="love-reminders">
-
         <p>You are so, so loved.</p>
-
         <p>You never have to earn my affection.</p>
-
         <p>I'm happy with you, even in the quiet moments.</p>
-
         <p>You don't have to have everything figured out.</p>
-
         <p>I'm grateful that I get to know you.</p>
-
         <p>You never EVER have to face everything alone.</p>
-
       </div>
 
     </section>
@@ -347,14 +340,32 @@ function readerScreen() {
 
         <div class="book-spread">
 
-          <div class="book-page book-page--left">
-            ${renderPage(leftPageNumber)}
-            <span class="page-number">${leftPageNumber}</span>
+          <div
+            class="book-page book-page--left"
+            style="background-color: #f1e6d3; color: #394a3e;">
+
+            <div class="book-page-content">
+              ${renderPage(leftPageNumber)}
+            </div>
+
+            <span class="page-number">
+              ${leftPageNumber}
+            </span>
+
           </div>
 
-          <div class="book-page book-page--right">
-            ${renderPage(rightPageNumber)}
-            <span class="page-number">${rightPageNumber}</span>
+          <div
+            class="book-page book-page--right"
+            style="background-color: #f1e6d3; color: #394a3e;">
+
+            <div class="book-page-content">
+              ${renderPage(rightPageNumber)}
+            </div>
+
+            <span class="page-number">
+              ${rightPageNumber}
+            </span>
+
           </div>
 
         </div>
