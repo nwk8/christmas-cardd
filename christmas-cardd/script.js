@@ -30,6 +30,10 @@ const pages = [
         something you could open whenever you wanted to be reminded
         of how loved you are.
       </p>
+
+      <p>
+        So here's a little piece of my heart, in writing.
+      </p>
     </div>
 
     <div class="ornament">✦</div>
@@ -51,38 +55,36 @@ const pages = [
     <div class="ornament">❦</div>
   `,
 
-  
   // PAGE 3: REMINDERS
-`
-  <div class="center">
-    <p class="small-label">For the days you need it</p>
-    <h2 class="script">A few reminders</h2>
-    <div class="ornament">✦</div>
-  </div>
+  `
+    <div class="center">
+      <p class="small-label">For the days you need it</p>
+      <h2 class="script">A few reminders</h2>
+      <div class="ornament">✦</div>
+    </div>
 
-  <div class="affirmations">
-    <p>You are never too much.</p>
+    <div class="affirmations">
+      <p>You are never too much.</p>
 
-    <p>You don't have to earn my love.</p>
+      <p>You don't have to earn my love.</p>
 
-    <p>You deserve softness and gentleness.</p>
+      <p>You deserve softness and gentleness.</p>
 
-    <p>
-      I am proud of you, even on the days when you
-      don't feel proud of yourself.
-    </p>
+      <p>
+        I am proud of you, even on the days when you
+        don't feel proud of yourself.
+      </p>
 
-    <p>
-      You make my life a little brighter simply by being in it.
-    </p>
+      <p>
+        You make my life a little brighter simply by being in it.
+      </p>
 
-    <p>I love you in the ordinary moments, too.</p>
-  </div>
+      <p>I love you in the ordinary moments, too.</p>
+    </div>
 
-  <div class="ornament">❦</div>
-`,
+    <div class="ornament">❦</div>
+  `,
 
-  
   // PAGE 4: SPOTIFY MESSAGE
   `
     <div class="center">
@@ -107,8 +109,14 @@ const pages = [
         loading="lazy">
       </iframe>
     </div>
-  `
 
+    <div class="ornament">❦</div>
+
+    <div class="center">
+      <p class="small-label">Until every Christmas to come</p>
+      <h2 class="script">I love you.</h2>
+    </div>
+  `
 ];
 
 function renderPage() {
