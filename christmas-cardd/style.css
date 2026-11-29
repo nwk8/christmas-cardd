@@ -417,3 +417,43 @@ button {
     margin: 25px auto;
   }
 }
+
+/* =========================================
+   AFFIRMATIONS
+   Same script font as the page headings
+========================================= */
+
+.page .affirmations {
+  width: 100%;
+  text-align: center;
+  margin: 20px auto;
+}
+
+.page .affirmations h2.script {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #9a7747;
+  text-align: center;
+
+  padding: 0 0 18px;
+  margin: 20px auto 25px;
+
+  border-bottom: 1px solid rgba(154, 119, 71, 0.45);
+  max-width: 90%;
+}
+
+.page .affirmations h2.script:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 600px) {
+  .page .affirmations h2.script {
+    font-size: 34px;
+    line-height: 1.45;
+    padding-bottom: 15px;
+    margin: 18px auto 22px;
+  }
+}
+

@@ -55,6 +55,7 @@ const pages = [
     <div class="ornament">❦</div>
   `,
 
+  
   // PAGE 3: REMINDERS
   `
     <div class="center">
@@ -63,23 +64,25 @@ const pages = [
       <div class="ornament">✦</div>
     </div>
 
-    <div class="letter-text affirmations">
-      <p class="script">You are never too much.</p>
+    <div class="affirmations">
 
-      <p class="script">You don't have to earn my love.</p>
+      <h2 class="script">You are never too much.</h2>
 
-      <p class="script">You deserve softness and gentleness.</p>
+      <h2 class="script">You don't have to earn my love.</h2>
 
-      <p class="script">
+      <h2 class="script">You deserve softness and gentleness.</h2>
+
+      <h2 class="script">
         I am proud of you, even on the days when you
         don't feel proud of yourself.
-      </p>
+      </h2>
 
-      <p class="script">
+      <h2 class="script">
         You make my life a little brighter simply by being in it.
-      </p>
+      </h2>
 
-      <p class="script">I love you in the ordinary moments, too.</p>
+      <h2 class="script">I love you in the ordinary moments, too.</h2>
+
     </div>
 
     <div class="ornament">❦</div>
