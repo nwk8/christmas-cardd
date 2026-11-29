@@ -17,6 +17,29 @@ let spread = 0;
 const TOTAL_SPREADS = 2;
 
 /* =========================================
+   IMAGE HELPER
+========================================= */
+
+function photoGallery(images, className = "") {
+  return `
+    <div class="photo-gallery ${className}">
+      ${images.map((photo) => `
+        <figure class="gallery-photo">
+          <img
+            src="${asset(photo.src)}"
+            alt="${photo.alt || "A special memory"}"
+            loading="lazy"
+          />
+          ${photo.caption ? `
+            <figcaption>${photo.caption}</figcaption>
+          ` : ""}
+        </figure>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* =========================================
    EVERGREEN DECORATION
 ========================================= */
 
@@ -130,17 +153,17 @@ function christmasLetter() {
 
         </div>
 
-        <figure class="greeting-image">
-          <img
-            src="${asset("images/front-1.JPG")}"
-            alt="My baby ❤️"/>
-
-          <figcaption>My baby ❤️</figcaption>
-        </figure>
-         <figure class="greeting-image">
-          <img
-            src="${asset("images/page-1.JPG")}"
-        </figure>
+        ${photoGallery([
+          {
+            src: "images/front-1.JPG",
+            alt: "My baby ❤️",
+            caption: "My baby ❤️"
+          },
+          {
+            src: "images/page-1.JPG",
+            alt: "Another special memory"
+          }
+        ], "letter-gallery")}
 
       </div>
 
@@ -159,24 +182,31 @@ function timelinePage() {
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      image: asset("images/aMelMelMel.jpg")
+      images: [
+        "images/aMelMelMel.jpg",
+        "images/10-10.JPG"
+      ]
     },
     {
       date: "October 9,10,11th",
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
-      image: asset("images/timeline-1.JPG")
-            image: asset("images/usus.JPG")
+      images: [
+        "images/timeline-1.JPG",
+        "images/usus.JPG",
+        "images/timeline-3.JPG"
+      ]
     },
     {
       date: "Our daily facetime calls",
       title: "A special memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
-      image: asset("images/timeline-4.JPG")
-      image: asset("images/timeline-4-2.JPG")
-
+      images: [
+        "images/timeline-4.JPG",
+        "images/timeline-4-2.JPG"
+      ]
     }
   ];
 
@@ -189,7 +219,7 @@ function timelinePage() {
 
       <div class="timeline">
 
-        ${milestones.map(milestone => `
+        ${milestones.map((milestone) => `
           <article class="timeline-item">
 
             <span class="timeline-marker"></span>
@@ -204,11 +234,13 @@ function timelinePage() {
 
               <p>${milestone.description}</p>
 
-              <figure class="timeline-photo">
-                <img
-                  src="${milestone.image}"
-                  alt="${milestone.title}"/>
-              </figure>
+              ${photoGallery(
+                milestone.images.map((image) => ({
+                  src: image,
+                  alt: milestone.title
+                })),
+                "timeline-gallery"
+              )}
 
             </div>
 
@@ -242,12 +274,20 @@ function reminderPage() {
         <p>You never EVER have to face everything alone.</p>
       </div>
 
-      <figure class="greeting-image">
-          <img
-            src="${asset("images/page3.JPG")}"
-            alt="My baby ❤️"/>
-          </figure>
-
+      ${photoGallery([
+        {
+          src: "images/page3.JPG",
+          alt: "A memory for you"
+        },
+        {
+          src: "images/reminder.JPG",
+          alt: "A little reminder"
+        },
+        {
+          src: "images/reminder-2.jpg",
+          alt: "Another little reminder"
+        }
+      ], "reminder-gallery")}
 
     </section>
   `;
@@ -502,7 +542,7 @@ function attachEvents() {
    KEYBOARD NAVIGATION
 ========================================= */
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown", (event) => {
   if (view !== "reader") return;
 
   if (event.key === "ArrowLeft") {
