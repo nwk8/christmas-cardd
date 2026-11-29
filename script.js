@@ -1,12 +1,13 @@
 
 /* =========================================
    CHRISTMAS LETTER WEBSITE
+   TWO-SPREAD OPEN BOOK
 ========================================= */
 
 const app = document.getElementById("app");
 
 if (!app) {
-  throw new Error('Cannot find the #app element in index.html.');
+  throw new Error("Cannot find #app in index.html.");
 }
 
 const asset = (path) => new URL(path, document.baseURI).href;
@@ -17,7 +18,7 @@ let spread = 0;
 const TOTAL_SPREADS = 2;
 
 /* =========================================
-   IMAGE GALLERY HELPER
+   PHOTO GALLERY
 ========================================= */
 
 function photoGallery(images, className = "") {
@@ -40,7 +41,7 @@ function photoGallery(images, className = "") {
 }
 
 /* =========================================
-   EVERGREEN DECORATION
+   EVERGREEN DECORATIONS
 ========================================= */
 
 function firSprig(className = "") {
@@ -65,18 +66,19 @@ function firSprig(className = "") {
   }
 
   return `
-    <svg class="evergreen-branch ${className}"
+    <svg
+      class="evergreen-branch ${className}"
       viewBox="0 0 420 310"
       fill="none"
-      aria-hidden="true">
-
-      <path d="M15 28C105 73 188 136 410 290"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 28C105 73 188 136 410 290"
         stroke="#8b9b70"
         stroke-width="5"
-        stroke-linecap="round"/>
-
+        stroke-linecap="round"
+      />
       ${branches}
-
       <circle cx="106" cy="89" r="6" fill="#a84347"/>
       <circle cx="248" cy="193" r="6" fill="#b94d4d"/>
       <circle cx="327" cy="244" r="5" fill="#d9b875"/>
@@ -85,7 +87,7 @@ function firSprig(className = "") {
 }
 
 /* =========================================
-   OPENING SCREEN - SUGAR CUBE
+   OPENING SCREEN
 ========================================= */
 
 function sugarCube() {
@@ -93,19 +95,16 @@ function sugarCube() {
     <button
       class="sugar-cube-button"
       id="openSugarCube"
+      type="button"
       aria-label="Open me"
-      type="button">
-
+    >
       <span class="sugar-cube">
         <span class="sugar-cube-top"></span>
-
         <span class="sugar-cube-front">
           <span>OPEN ME</span>
         </span>
-
         <span class="sugar-cube-side"></span>
       </span>
-
     </button>
   `;
 }
@@ -124,57 +123,57 @@ function openingScreen() {
 
 function christmasLetter() {
   return `
-    <section class="greeting">
+    <section class="letter-page letter-page--1">
+      <div class="page-label">01</div>
 
-      <div class="greeting-content">
+      <div class="greeting">
+        <div class="greeting-content">
 
-        <div class="greeting-text">
+          <div class="greeting-text">
+            <h2 class="letter-heading">
+              Merry Christmas, my love.
+            </h2>
 
-          <h2 class="letter-heading">
-            Merry Christmas, my love.
-          </h2>
+            <p class="greeting-message">
+              I hope this Christmas brings you as much warmth and
+              happiness as you bring into my life. I'm so grateful
+              for all the little moments we've shared, and for the
+              memories still waiting for us.
+            </p>
 
-          <p class="greeting-message">
-            I hope this Christmas brings you as much warmth and
-            happiness as you bring into my life. I'm so grateful
-            for all the little moments we've shared, and for the
-            memories still waiting for us.
-          </p>
+            <p class="story-text">
+              Meeting you changed my life, I really didn't think I
+              would find my match. I wasn't even looking for it.
+              Out of all the people in that godforsaken city, I
+              met you. I got to know you, care about you, and
+              experience what it's like to have someone who means
+              everything to me. I'm so grateful I met you, and
+              I wouldn't want it any other way.
+            </p>
+          </div>
 
-          <p class="story-text">
-            Meeting you changed my life, I really didn't think
-            I would find my match. I wasn't even looking for it.
-            Out of all the people in that godforsaken city, I
-            met you. I got to know you, care about you, and
-            experience what it's like to have someone who means
-            everything to me. I'm so grateful I met you, and
-            I wouldn't want it any other way.
-          </p>
+          ${photoGallery([
+            {
+              src: "images/front-1.JPG",
+              alt: "My baby ❤️",
+              caption: "My baby ❤️"
+            }
+          ], "letter-gallery")}
 
         </div>
-
-        ${photoGallery([
-          {
-            src: "images/front-1.JPG",
-            alt: "My baby ❤️",
-            caption: "My baby ❤️"
-          }
-        ], "letter-gallery")}
-
       </div>
-
     </section>
   `;
 }
 
 /* =========================================
-   PAGE 2 - TIMELINE
+   PAGE 2 - RELATIONSHIP TIMELINE
 ========================================= */
 
 function timelinePage() {
   const milestones = [
     {
-      date: "The beginning",
+      date: "THE BEGINNING",
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
@@ -182,9 +181,8 @@ function timelinePage() {
         "images/aMelMelMel.jpg"
       ]
     },
-
     {
-      date: "October 9,10,11th",
+      date: "OCTOBER 9,10,11TH",
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
@@ -193,9 +191,8 @@ function timelinePage() {
         "images/10-10.JPG"
       ]
     },
-
     {
-      date: "Our daily facetime calls",
+      date: "OUR DAILY FACETIME CALLS",
       title: "A special memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
@@ -207,157 +204,155 @@ function timelinePage() {
   ];
 
   return `
-    <section class="timeline-page">
+    <section class="letter-page letter-page--2">
+      <div class="page-label">02</div>
 
-      <div class="timeline-heading">
-        <h2>Our story so far!</h2>
+      <div class="timeline-page">
+        <div class="timeline-heading">
+          <h2>Our story so far!</h2>
+        </div>
+
+        <div class="timeline">
+          ${milestones.map((milestone) => `
+            <article class="timeline-item">
+              <span class="timeline-marker"></span>
+
+              <div class="timeline-entry">
+                <span class="timeline-date">
+                  ${milestone.date}
+                </span>
+
+                <h3>${milestone.title}</h3>
+
+                <p>${milestone.description}</p>
+
+                ${photoGallery(
+                  milestone.images.map((image) => ({
+                    src: image,
+                    alt: milestone.title
+                  })),
+                  "timeline-gallery"
+                )}
+              </div>
+            </article>
+          `).join("")}
+        </div>
       </div>
-
-      <div class="timeline">
-
-        ${milestones.map((milestone) => `
-          <article class="timeline-item">
-
-            <span class="timeline-marker"></span>
-
-            <div class="timeline-entry">
-
-              <span class="timeline-date">
-                ${milestone.date}
-              </span>
-
-              <h3>${milestone.title}</h3>
-
-              <p>${milestone.description}</p>
-
-              ${photoGallery(
-                milestone.images.map((image) => ({
-                  src: image,
-                  alt: milestone.title
-                })),
-                "timeline-gallery"
-              )}
-
-            </div>
-
-          </article>
-        `).join("")}
-
-      </div>
-
     </section>
   `;
 }
 
 /* =========================================
-   PAGE 3 - REMINDERS
+   PAGE 3 - AFFIRMATIONS
 ========================================= */
 
 function reminderPage() {
   return `
-    <section class="placeholder-page love-page reminder-page">
+    <section class="letter-page letter-page--3">
+      <div class="page-label">03</div>
 
-      <span class="letter-eyebrow">
-        For the days you need some affirmations
-      </span>
+      <div class="reminder-page">
+        <h2 class="letter-heading">
+          A little reminder for you.
+        </h2>
 
-      <div class="love-reminders">
-        <p>You are so, so loved.</p>
-        <p>You never have to earn my affection.</p>
-        <p>I'm happy with you, even in the quiet moments.</p>
-        <p>You don't have to have everything figured out.</p>
-        <p>I'm grateful that I get to know you.</p>
-        <p>You never EVER have to face everything alone.</p>
+        <span class="letter-eyebrow">
+          For the days you need some affirmations
+        </span>
+
+        <div class="love-reminders">
+          <p>You are so, so loved.</p>
+          <p>You never have to earn my affection.</p>
+          <p>I'm happy with you, even in the quiet moments.</p>
+          <p>You don't have to have everything figured out.</p>
+          <p>I'm grateful that I get to know you.</p>
+          <p>You never EVER have to face everything alone.</p>
+        </div>
+
+        ${photoGallery([
+          {
+            src: "images/reminder.JPG",
+            alt: "A little reminder"
+          }
+        ], "reminder-gallery")}
       </div>
-
-      ${photoGallery([
-        {
-          src: "images/reminder.JPG",
-          alt: "A little reminder"
-        }
-      ], "reminder-gallery")}
-
     </section>
   `;
 }
 
 /* =========================================
-   PAGE 4 - VOICE RECORDING
+   PAGE 4 - VOICE MESSAGE
 ========================================= */
 
 function voiceMessagePage() {
   return `
-    <section class="placeholder-page voice-page">
+    <section class="letter-page letter-page--4">
+      <div class="page-label">04</div>
 
-      <h2>One Last Thing...</h2>
+      <div class="voice-page">
+        <h2>One Last Thing...</h2>
 
-      <p>
-        I wanted to leave you something special to me.
-        It took me weeks to get it right, maybe you just
-        want to hear my voice, but regardless i hope
-        this brings you some solace.
-      </p>
-
-      ${photoGallery([
-        {
-          src: "images/reminder-2.jpg",
-          alt: "A special memory"
-        }
-      ], "voice-gallery")}
-
-      <div class="voice-player">
-
-        <div class="voice-player-icon">
-          <span>♫</span>
-        </div>
-
-        <p class="voice-player-title">
-          A message from me to you
+        <p>
+          I wanted to leave you something special to me.
+          It took me weeks to get it right, maybe you just
+          want to hear my voice, but regardless i hope
+          this brings you some solace.
         </p>
 
-        <audio controls preload="metadata">
-          <source
-            src="${asset("voice-message.mp3")}"
-            type="audio/mpeg"/>
+        ${photoGallery([
+          {
+            src: "images/reminder-2.jpg",
+            alt: "A special memory"
+          }
+        ], "voice-gallery")}
 
-          Your browser does not support audio playback.
-        </audio>
+        <div class="voice-player">
+          <div class="voice-player-icon">
+            <span>♫</span>
+          </div>
 
+          <p class="voice-player-title">
+            A message from me to you
+          </p>
+
+          <audio controls preload="metadata">
+            <source
+              src="${asset("voice-message.mp3")}"
+              type="audio/mpeg"
+            />
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+
+        <span class="page-closing">
+          All my love, always.
+        </span>
       </div>
-
-      <span class="page-closing">
-        All my love, always.
-      </span>
-
     </section>
   `;
 }
 
 /* =========================================
-   PAGE RENDERING
+   PAGE SELECTION
 ========================================= */
 
 function renderPage(pageNumber) {
   switch (pageNumber) {
     case 1:
       return christmasLetter();
-
     case 2:
       return timelinePage();
-
     case 3:
       return reminderPage();
-
     case 4:
       return voiceMessagePage();
-
     default:
       return "";
   }
 }
 
 /* =========================================
-   OPEN BOOK - TWO SPREADS
+   OPEN BOOK
 ========================================= */
 
 function readerScreen() {
@@ -372,49 +367,33 @@ function readerScreen() {
         <button
           class="turn-control turn-control--prev"
           id="previousSpread"
-          ${spread === 0 ? "disabled" : ""}
+          type="button"
           aria-label="Previous pages"
-          type="button">
-
+          ${spread === 0 ? "disabled" : ""}
+        >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M15 18L9 12L15 6"
               stroke="currentColor"
               stroke-width="1.7"
               stroke-linecap="round"
-              stroke-linejoin="round"/>
+              stroke-linejoin="round"
+            />
           </svg>
-
         </button>
 
         <div class="book-spread">
 
-          <div
-            class="book-page book-page--left"
-            style="background-color: #f1e6d3; color: #394a3e;">
-
+          <div class="book-page book-page--left">
             <div class="book-page-content">
               ${renderPage(leftPageNumber)}
             </div>
-
-            <span class="page-number">
-              ${leftPageNumber}
-            </span>
-
           </div>
 
-          <div
-            class="book-page book-page--right"
-            style="background-color: #f1e6d3; color: #394a3e;">
-
+          <div class="book-page book-page--right">
             <div class="book-page-content">
               ${renderPage(rightPageNumber)}
             </div>
-
-            <span class="page-number">
-              ${rightPageNumber}
-            </span>
-
           </div>
 
         </div>
@@ -422,27 +401,28 @@ function readerScreen() {
         <button
           class="turn-control turn-control--next"
           id="nextSpread"
-          ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}
+          type="button"
           aria-label="Next pages"
-          type="button">
-
+          ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}
+        >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M9 18L15 12L9 6"
               stroke="currentColor"
               stroke-width="1.7"
               stroke-linecap="round"
-              stroke-linejoin="round"/>
+              stroke-linejoin="round"
+            />
           </svg>
-
         </button>
 
       </div>
 
       <button
-        class="back-to-cover"
+        class="back-to-opening"
         id="backToOpening"
-        type="button">
+        type="button"
+      >
         Back to opening
       </button>
 
@@ -451,22 +431,19 @@ function readerScreen() {
 }
 
 /* =========================================
-   MAIN APPLICATION RENDER
+   RENDER APPLICATION
 ========================================= */
 
 function renderApp() {
-  const screenContent =
-    view === "reader" ? readerScreen() : openingScreen();
+  const content = view === "reader"
+    ? readerScreen()
+    : openingScreen();
 
   app.innerHTML = `
     <div class="app-shell">
-
       ${firSprig("evergreen-branch--left")}
-
       ${firSprig("evergreen-branch--right")}
-
-      ${screenContent}
-
+      ${content}
     </div>
   `;
 
@@ -508,29 +485,21 @@ function nextSpread() {
 ========================================= */
 
 function attachEvents() {
-  const sugarCube = document.getElementById("openSugarCube");
+  document
+    .getElementById("openSugarCube")
+    ?.addEventListener("click", openReader);
 
-  if (sugarCube) {
-    sugarCube.addEventListener("click", openReader);
-  }
+  document
+    .getElementById("previousSpread")
+    ?.addEventListener("click", previousSpread);
 
-  const previous = document.getElementById("previousSpread");
+  document
+    .getElementById("nextSpread")
+    ?.addEventListener("click", nextSpread);
 
-  if (previous) {
-    previous.addEventListener("click", previousSpread);
-  }
-
-  const next = document.getElementById("nextSpread");
-
-  if (next) {
-    next.addEventListener("click", nextSpread);
-  }
-
-  const back = document.getElementById("backToOpening");
-
-  if (back) {
-    back.addEventListener("click", backToOpening);
-  }
+  document
+    .getElementById("backToOpening")
+    ?.addEventListener("click", backToOpening);
 }
 
 /* =========================================
@@ -554,7 +523,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* =========================================
-   START WEBSITE
+   START
 ========================================= */
 
 renderApp();

@@ -1,7 +1,7 @@
 
 /* =========================================
    CHRISTMAS LETTER
-   TWO-PANE SCROLLABLE LETTER
+   TWO-SPREAD OPEN BOOK
 ========================================= */
 
 :root {
@@ -59,6 +59,7 @@ img {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 .app-shell {
@@ -69,6 +70,7 @@ img {
   justify-content: center;
   isolation: isolate;
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   padding: 55px 25px 35px;
   overflow: hidden;
@@ -96,19 +98,6 @@ img {
   background-image:
     radial-gradient(#fff 0.7px, transparent 0.7px);
   background-size: 27px 27px;
-}
-
-.winter-moon {
-  position: absolute;
-  top: 8%;
-  right: 14%;
-  width: 115px;
-  height: 115px;
-  border-radius: 50%;
-  background: rgba(245, 237, 223, 0.07);
-  box-shadow: 0 0 65px rgba(245, 237, 223, 0.07);
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* =========================================
@@ -246,54 +235,43 @@ img {
 }
 
 /* =========================================
-   SQUARE LETTER FRAME
+   SQUARE OPEN BOOK
 ========================================= */
 
-.letter-frame {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-  /* Keeps the overall letter square */
+.book-frame {
+  position: relative;
   width: min(88vw, 850px, 82vh);
+  width: min(88vw, 850px, 82svh);
   aspect-ratio: 1 / 1;
-
   min-width: 0;
   min-height: 0;
+}
 
+.book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-
   border: 1px solid var(--paper-edge);
   border-radius: 4px;
-
   background: var(--paper);
-
   box-shadow:
     0 25px 60px rgba(0, 0, 0, 0.28),
     0 5px 15px rgba(0, 0, 0, 0.16);
 }
 
 /* =========================================
-   INDEPENDENT SCROLLABLE PANES
+   INDIVIDUAL BOOK PAGES
 ========================================= */
 
-.letter-pane {
+.book-page {
   position: relative;
   min-width: 0;
   min-height: 0;
-
   height: 100%;
-
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba(161, 122, 79, 0.65) transparent;
-
+  overflow: hidden;
   color: var(--ink);
-
   background:
     radial-gradient(
       ellipse at 50% 40%,
@@ -303,65 +281,70 @@ img {
     var(--paper);
 }
 
-/* Scrollbar for Chrome, Safari and Edge */
-
-.letter-pane::-webkit-scrollbar {
-  width: 6px;
-}
-
-.letter-pane::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.letter-pane::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background: rgba(161, 122, 79, 0.55);
-}
-
-.letter-pane::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 122, 79, 0.85);
-}
-
-/* Centre divider between the two panes */
-
-.letter-pane--left {
+.book-page--left {
   border-right: 1px solid rgba(145, 119, 83, 0.4);
   box-shadow: inset -8px 0 15px rgba(93, 67, 38, 0.035);
 }
 
-.letter-pane--right {
+.book-page--right {
   border-left: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: inset 8px 0 15px rgba(93, 67, 38, 0.035);
 }
 
-/* Inner content spacing */
+/* Each page scrolls independently */
 
-.pane-content {
+.book-page-content {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 28px 24px 40px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 122, 79, 0.65) transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.book-page-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.book-page-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-page-content::-webkit-scrollbar-thumb {
+  background: rgba(161, 122, 79, 0.55);
+  border-radius: 10px;
+}
+
+/* =========================================
+   PAGE LABELS
+========================================= */
+
+.page-label {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* =========================================
+   CHRISTMAS LETTER - PAGE 1
+========================================= */
+
+.letter-page {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  padding: 28px 24px 35px;
+  padding-bottom: 18px;
 }
-
-/* Divider between sections within each pane */
-
-.pane-divider {
-  width: 65%;
-  height: 1px;
-  flex-shrink: 0;
-  margin: 30px auto;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(161, 122, 79, 0.55),
-    transparent
-  );
-}
-
-/* =========================================
-   CHRISTMAS LETTER
-========================================= */
 
 .greeting {
   display: flex;
@@ -401,7 +384,7 @@ img {
 }
 
 /* =========================================
-   PHOTO GALLERIES
+   PHOTOGRAPHS
 ========================================= */
 
 .photo-gallery {
@@ -415,15 +398,14 @@ img {
   margin-top: 12px;
 }
 
-
 .gallery-photo {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
   margin: 0;
   padding: 0;
-  background: transparent;
   border: none;
+  background: transparent;
   box-shadow: none;
   text-align: center;
 }
@@ -444,16 +426,13 @@ img {
   font-size: 19px;
 }
 
-
-/* Main letter photograph */
-
 .letter-gallery .gallery-photo {
   max-width: 85%;
   transform: rotate(2deg);
 }
 
 /* =========================================
-   RELATIONSHIP TIMELINE
+   TIMELINE - PAGE 2
 ========================================= */
 
 .timeline-page {
@@ -520,7 +499,6 @@ img {
   font-size: 8px;
   letter-spacing: 1.2px;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .timeline-entry h3 {
@@ -545,7 +523,6 @@ img {
 
 .timeline-gallery .gallery-photo {
   max-width: 100%;
-  padding: 5px 5px 9px;
 }
 
 .timeline-gallery .gallery-photo img {
@@ -553,7 +530,7 @@ img {
 }
 
 /* =========================================
-   REMINDERS
+   AFFIRMATIONS - PAGE 3
 ========================================= */
 
 .reminder-page {
@@ -604,7 +581,7 @@ img {
 }
 
 /* =========================================
-   VOICE MESSAGE
+   VOICE MESSAGE - PAGE 4
 ========================================= */
 
 .voice-page {
@@ -633,8 +610,6 @@ img {
   font-size: clamp(14px, 1.6vw, 17px);
   line-height: 1.55;
 }
-
-/* Photo on voice message section */
 
 .voice-gallery {
   margin: 8px 0 16px;
@@ -696,7 +671,53 @@ img {
 }
 
 /* =========================================
-   BACK TO OPENING BUTTON
+   PAGE TURNING ARROWS
+========================================= */
+
+.turn-control {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid rgba(231, 215, 184, 0.55);
+  border-radius: 50%;
+  color: var(--cream);
+  background: rgba(20, 46, 39, 0.85);
+  transform: translateY(-50%);
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.turn-control svg {
+  width: 100%;
+  height: 100%;
+}
+
+.turn-control:hover:not(:disabled) {
+  background: var(--green);
+}
+
+.turn-control:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.turn-control--prev {
+  left: -52px;
+}
+
+.turn-control--next {
+  right: -52px;
+}
+
+/* =========================================
+   BACK TO OPENING
 ========================================= */
 
 .back-to-opening {
@@ -744,12 +765,12 @@ img {
     padding: 45px 18px 25px;
   }
 
-  .letter-frame {
-    width: min(92vw, 760px, 82vh);
+  .book-frame {
+    width: min(92vw, 760px, 82svh);
   }
 
-  .pane-content {
-    padding: 23px 17px 30px;
+  .book-page-content {
+    padding: 23px 17px 35px;
   }
 
   .greeting-message,
@@ -795,12 +816,6 @@ img {
     bottom: -35px;
   }
 
-  .winter-moon {
-    width: 75px;
-    height: 75px;
-    right: 8%;
-  }
-
   .opening-scene {
     min-height: 65vh;
     gap: 38px;
@@ -810,38 +825,26 @@ img {
     gap: 12px;
   }
 
-  /* Keep both scroll panes side by side on mobile */
-
-  .letter-frame {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    width: min(96vw, 82svh);
-    aspect-ratio: 1 / 1;
-    border-radius: 3px;
+  .book-frame {
+    width: min(82vw, 72svh);
   }
 
-  .letter-pane {
-    min-width: 0;
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+  .book-page-content {
+    padding: 18px 10px 35px;
   }
 
-  .pane-content {
-    padding: 18px 10px 24px;
+  .turn-control {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
   }
 
-  .letter-pane--left {
-    border-right: 1px solid rgba(145, 119, 83, 0.4);
-    border-bottom: 0;
+  .turn-control--prev {
+    left: -35px;
   }
 
-  .letter-pane--right {
-    border-left: 1px solid rgba(255, 255, 255, 0.35);
-  }
-
-  .pane-divider {
-    width: 75%;
-    margin: 22px auto;
+  .turn-control--next {
+    right: -35px;
   }
 
   .letter-heading {
@@ -860,10 +863,6 @@ img {
 
   .letter-gallery .gallery-photo {
     max-width: 100%;
-  }
-
-  .gallery-photo {
-    padding: 5px 5px 12px;
   }
 
   .gallery-photo img {
@@ -906,10 +905,6 @@ img {
 
   .timeline-gallery {
     gap: 5px;
-  }
-
-  .timeline-gallery .gallery-photo {
-    padding: 4px 4px 7px;
   }
 
   .timeline-gallery .gallery-photo img {
@@ -983,11 +978,11 @@ img {
     padding-right: 7px;
   }
 
-  .letter-frame {
-    width: min(97vw, 82svh);
+  .book-frame {
+    width: min(82vw, 72svh);
   }
 
-  .pane-content {
+  .book-page-content {
     padding-left: 8px;
     padding-right: 8px;
   }
