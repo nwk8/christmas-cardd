@@ -1,6 +1,7 @@
 
 /* =========================================
    CHRISTMAS LETTER WEBSITE
+   FOUR DISTINCT PAGES
 ========================================= */
 
 const app = document.getElementById("app");
@@ -118,47 +119,53 @@ function openingScreen() {
 }
 
 /* =========================================
-   CHRISTMAS LETTER
+   PAGE 1 - CHRISTMAS LETTER
 ========================================= */
 
 function christmasLetter() {
   return `
-    <section class="greeting">
+    <section class="letter-page letter-page--1">
 
-      <div class="greeting-content">
+      <span class="page-label">01</span>
 
-        <div class="greeting-text">
+      <div class="greeting">
 
-          <h2 class="letter-heading">
-            Merry Christmas, my love.
-          </h2>
+        <div class="greeting-content">
 
-          <p class="greeting-message">
-            I hope this Christmas brings you as much warmth and
-            happiness as you bring into my life. I'm so grateful
-            for all the little moments we've shared, and for the
-            memories still waiting for us.
-          </p>
+          <div class="greeting-text">
 
-          <p class="story-text">
-            Meeting you changed my life, I really didn't think
-            I would find my match. I wasn't even looking for it.
-            Out of all the people in that godforsaken city, I
-            met you. I got to know you, care about you, and
-            experience what it's like to have someone who means
-            everything to me. I'm so grateful I met you, and
-            I wouldn't want it any other way.
-          </p>
+            <h2 class="letter-heading">
+              Merry Christmas, my love.
+            </h2>
+
+            <p class="greeting-message">
+              I hope this Christmas brings you as much warmth and
+              happiness as you bring into my life. I'm so grateful
+              for all the little moments we've shared, and for the
+              memories still waiting for us.
+            </p>
+
+            <p class="story-text">
+              Meeting you changed my life, I really didn't think
+              I would find my match. I wasn't even looking for it.
+              Out of all the people in that godforsaken city, I
+              met you. I got to know you, care about you, and
+              experience what it's like to have someone who means
+              everything to me. I'm so grateful I met you, and
+              I wouldn't want it any other way.
+            </p>
+
+          </div>
+
+          ${photoGallery([
+            {
+              src: "images/front-1.JPG",
+              alt: "My baby ❤️",
+              caption: "My baby ❤️"
+            }
+          ], "letter-gallery")}
 
         </div>
-
-        ${photoGallery([
-          {
-            src: "images/front-1.JPG",
-            alt: "My baby ❤️",
-            caption: "My baby ❤️"
-          }
-        ], "letter-gallery")}
 
       </div>
 
@@ -167,7 +174,7 @@ function christmasLetter() {
 }
 
 /* =========================================
-   RELATIONSHIP TIMELINE
+   PAGE 2 - RELATIONSHIP TIMELINE
 ========================================= */
 
 function timelinePage() {
@@ -206,134 +213,163 @@ function timelinePage() {
   ];
 
   return `
-    <section class="timeline-page">
+    <section class="letter-page letter-page--2">
 
-      <div class="timeline-heading">
-        <h2>Our story so far!</h2>
-      </div>
+      <span class="page-label">02</span>
 
-      <div class="timeline">
+      <section class="timeline-page">
 
-        ${milestones.map((milestone) => `
-          <article class="timeline-item">
+        <div class="timeline-heading">
+          <h2>Our story so far!</h2>
+        </div>
 
-            <span class="timeline-marker"></span>
+        <div class="timeline">
 
-            <div class="timeline-entry">
+          ${milestones.map((milestone) => `
+            <article class="timeline-item">
 
-              <span class="timeline-date">
-                ${milestone.date}
-              </span>
+              <span class="timeline-marker"></span>
 
-              <h3>${milestone.title}</h3>
+              <div class="timeline-entry">
 
-              <p>${milestone.description}</p>
+                <span class="timeline-date">
+                  ${milestone.date}
+                </span>
 
-              ${photoGallery(
-                milestone.images.map((image) => ({
-                  src: image,
-                  alt: milestone.title
-                })),
-                "timeline-gallery"
-              )}
+                <h3>${milestone.title}</h3>
 
-            </div>
+                <p>${milestone.description}</p>
 
-          </article>
-        `).join("")}
+                ${photoGallery(
+                  milestone.images.map((image) => ({
+                    src: image,
+                    alt: milestone.title
+                  })),
+                  "timeline-gallery"
+                )}
 
-      </div>
+              </div>
+
+            </article>
+          `).join("")}
+
+        </div>
+
+      </section>
 
     </section>
   `;
 }
 
 /* =========================================
-   REMINDERS
+   PAGE 3 - AFFIRMATIONS
 ========================================= */
 
 function reminderPage() {
   return `
-    <section class="reminder-page">
+    <section class="letter-page letter-page--3">
 
-      <span class="letter-eyebrow">
-        For the days you need some affirmations
-      </span>
+      <span class="page-label">03</span>
 
-      <div class="love-reminders">
-        <p>You are so, so loved.</p>
-        <p>You never have to earn my affection.</p>
-        <p>I'm happy with you, even in the quiet moments.</p>
-        <p>You don't have to have everything figured out.</p>
-        <p>I'm grateful that I get to know you.</p>
-        <p>You never EVER have to face everything alone.</p>
-      </div>
+      <section class="reminder-page">
 
-      ${photoGallery([
-        {
-          src: "images/reminder.JPG",
-          alt: "A little reminder"
-        }
-      ], "reminder-gallery")}
+        <h2 class="letter-heading">
+          A little reminder for you.
+        </h2>
+
+        <span class="letter-eyebrow">
+          For the days you need some affirmations
+        </span>
+
+        <div class="love-reminders">
+
+          <p>You are so, so loved.</p>
+
+          <p>You never have to earn my affection.</p>
+
+          <p>I'm happy with you, even in the quiet moments.</p>
+
+          <p>You don't have to have everything figured out.</p>
+
+          <p>I'm grateful that I get to know you.</p>
+
+          <p>You never EVER have to face everything alone.</p>
+
+        </div>
+
+        ${photoGallery([
+          {
+            src: "images/reminder.JPG",
+            alt: "A little reminder"
+          }
+        ], "reminder-gallery")}
+
+      </section>
 
     </section>
   `;
 }
 
 /* =========================================
-   VOICE MESSAGE
+   PAGE 4 - ONE LAST THING
 ========================================= */
 
 function voiceMessagePage() {
   return `
-    <section class="voice-page">
+    <section class="letter-page letter-page--4">
 
-      <h2>One Last Thing...</h2>
+      <span class="page-label">04</span>
 
-      <p>
-        I wanted to leave you something special to me.
-        It took me weeks to get it right, maybe you just
-        want to hear my voice, but regardless i hope
-        this brings you some solace.
-      </p>
+      <section class="voice-page">
 
-      ${photoGallery([
-        {
-          src: "images/reminder-2.jpg",
-          alt: "A special memory"
-        }
-      ], "voice-gallery")}
+        <h2>One Last Thing...</h2>
 
-      <div class="voice-player">
-
-        <div class="voice-player-icon">
-          <span>♫</span>
-        </div>
-
-        <p class="voice-player-title">
-          A message from me to you
+        <p>
+          I wanted to leave you something special to me.
+          It took me weeks to get it right, maybe you just
+          want to hear my voice, but regardless i hope
+          this brings you some solace.
         </p>
 
-        <audio controls preload="metadata">
-          <source
-            src="${asset("voice-message.mp3")}"
-            type="audio/mpeg"/>
+        ${photoGallery([
+          {
+            src: "images/reminder-2.jpg",
+            alt: "A special memory"
+          }
+        ], "voice-gallery")}
 
-          Your browser does not support audio playback.
-        </audio>
+        <div class="voice-player">
 
-      </div>
+          <div class="voice-player-icon">
+            <span>♫</span>
+          </div>
 
-      <span class="page-closing">
-        All my love, always.
-      </span>
+          <p class="voice-player-title">
+            A message from me to you
+          </p>
+
+          <audio controls preload="metadata">
+            <source
+              src="${asset("voice-message.mp3")}"
+              type="audio/mpeg"/>
+
+            Your browser does not support audio playback.
+          </audio>
+
+        </div>
+
+        <span class="page-closing">
+          All my love, always.
+        </span>
+
+      </section>
 
     </section>
   `;
 }
 
 /* =========================================
-   TWO-PANE LETTER FRAME
+   FOUR-PAGE LETTER LAYOUT
 ========================================= */
 
 function readerScreen() {
@@ -342,11 +378,11 @@ function readerScreen() {
 
       <div class="letter-frame">
 
-        <!-- LEFT SCROLLABLE PANE -->
+        <!-- LEFT PANE: PAGES 1 AND 3 -->
 
         <section
           class="letter-pane letter-pane--left"
-          aria-label="Christmas letter and reminders">
+          aria-label="Pages one and three">
 
           <div class="pane-content">
 
@@ -360,11 +396,11 @@ function readerScreen() {
 
         </section>
 
-        <!-- RIGHT SCROLLABLE PANE -->
+        <!-- RIGHT PANE: PAGES 2 AND 4 -->
 
         <section
           class="letter-pane letter-pane--right"
-          aria-label="Our memories and voice message">
+          aria-label="Pages two and four">
 
           <div class="pane-content">
 
