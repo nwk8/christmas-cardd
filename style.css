@@ -151,8 +151,8 @@ button {
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: #d9cbb5;
-  border: 1px solid #c4b397;
+  background: --gold;
+  border: 1px solid --cream;
   border-radius: 5px;
   z-index: 0;
 }
@@ -211,8 +211,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 30%,
-    #c86a66,
-    #913b3e 75%
+    #146b47,
+    #274639 75%
   );
   color: #f7e5d4;
   display: flex;
