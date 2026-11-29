@@ -308,10 +308,6 @@ function openingScreen() {
 
         <p class="opening-eyebrow">SURPRISE!</p>
 
-        <p class="opening-instruction">
-          Something little, made with love.
-        </p>
-
         ${sugarCube()}
 
       </div>
