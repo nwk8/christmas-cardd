@@ -4,50 +4,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173c37">
-  <meta name="description" content="A little Christmas love letter.">
-  <title>Christmas Letter</title>
-  <link rel="stylesheet" href="style.css">
+  <title>GitHub Pages Test</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #173c37;
+      color: #f6eddd;
+      font-family: Georgia, serif;
+      text-align: center;
+      padding: 25px;
+    }
+
+    h1 {
+      font-size: 38px;
+      color: #c4a36b;
+    }
+
+    p {
+      font-size: 20px;
+    }
+
+    .test-box {
+      border: 2px solid #c4a36b;
+      padding: 30px;
+      max-width: 500px;
+    }
+  </style>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-
-  <main class="app">
-    <!-- Opening screen -->
-    <section id="opening" class="screen opening">
-      <div class="opening-decoration">✦</div>
-      <p class="eyebrow">A little something for you</p>
-      <h1>Merry Christmas,<br><span>my love.</span></h1>
-
-      <p class="opening-note">TESTING — NEW VERSION ✨</p>
-
-      <button id="openCard" class="primary-button">Open your letter</button>
-      <div class="opening-decoration bottom">❄</div>
-    </section>
-
-    <!-- Card -->
-    <section id="card" class="screen card-screen hidden">
-      <div class="book">
-        <div class="book-header">
-          <span>WITH LOVE, ALWAYS</span>
-          <span id="pageLabel">01 / 04</span>
-        </div>
-
-        <article id="page" class="page">
-          <!-- Content rendered by script.js -->
-        </article>
-
-        <div class="book-footer">
-          <button id="prevPage" class="nav-button" aria-label="Previous page">←</button>
-          <span class="page-dots" id="pageDots"></span>
-          <button id="nextPage" class="nav-button" aria-label="Next page">→</button>
-        </div>
-      </div>
-
-      <button id="closeCard" class="close-button">Close letter</button>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+  <div class="test-box">
+    <h1>GITHUB PAGES TEST</h1>
+    <p>NEW VERSION — NOVEMBER 28, 2026</p>
+    <p>If you can see this, the latest HTML is being published!</p>
+  </div>
 </body>
 </html>
