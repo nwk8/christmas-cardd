@@ -190,7 +190,7 @@ function timelinePage() {
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
       images: [
         "images/timeline-1.JPG",
-        "images/timeline-3.JPG"
+        "images/10-10.JPG"
       ]
     },
 
@@ -274,10 +274,6 @@ function reminderPage() {
         {
           src: "images/reminder.JPG",
           alt: "A little reminder"
-        },
-        {
-          src: "images/reminder-2.jpg",
-          alt: "Another little reminder"
         }
       ], "reminder-gallery")}
 
@@ -301,6 +297,13 @@ function voiceMessagePage() {
         want to hear my voice, but regardless i hope
         this brings you some solace.
       </p>
+
+      ${photoGallery([
+        {
+          src: "images/reminder-2.jpg",
+          alt: "A special memory"
+        }
+      ], "voice-gallery")}
 
       <div class="voice-player">
 
