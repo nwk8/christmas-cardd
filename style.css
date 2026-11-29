@@ -74,7 +74,6 @@ button {
 .opening-content {
   display: flex;
   flex-direction: column;
-  perspective: 900px;
   align-items: center;
   justify-content: center;
   text-align: center;
