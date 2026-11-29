@@ -11,19 +11,22 @@ function asset(path) {
 }
 
 // =========================================
-// SUGAR CUBE OPENING
+// LOVE LETTER OPENING
 // =========================================
 
 
-function sugarCube() {
+function loveLetter() {
   return `
-    <button class="sugar-cube" id="openCard" aria-label="Open Christmas card">
-      <span class="cube-face cube-face--top"></span>
-
-      <span class="cube-face cube-face--side"></span>
-
-      <span class="cube-face cube-face--front">
-        <span class="cube-label">OPEN ME</span>
+    <button class="love-letter" id="openCard" aria-label="Open Christmas letter">
+      <span class="envelope">
+        <span class="envelope-back"></span>
+        <span class="envelope-paper"></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="wax-seal">
+          <span>♥</span>
+        </span>
+        <span class="envelope-label">OPEN ME</span>
       </span>
     </button>
   `;
@@ -273,7 +276,7 @@ function openingScreen() {
 
         <p class="opening-eyebrow">SURPRISE!</p>
         <p class="opening-instruction">Merry Christmas/Kwanza!!</p>
-            ${sugarCube()}
+            ${loveLetter()}
 
       </div>
 

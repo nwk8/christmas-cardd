@@ -114,161 +114,146 @@ button {
 }
 
 
+
+
 /* =========================================
-   3D SUGAR CUBE
+   OPEN ME — 3D LOVE LETTER
 ========================================= */
 
-.opening-content {
-  perspective: 900px;
-}
-
-.sugar-cube {
-  position: relative;
-  width: 130px;
-  height: 130px;
+.love-letter {
+  width: 220px;
+  height: 155px;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-
-  transform-style: preserve-3d;
-  transform: rotateX(-25deg) rotateY(-35deg);
-
-  transition:
-    transform 0.5s ease,
-    filter 0.5s ease;
-
-  filter:
-    drop-shadow(12px 20px 12px rgba(0, 0, 0, 0.28));
+  perspective: 900px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.25));
 }
 
-.sugar-cube:hover {
-  transform: rotateX(-25deg) rotateY(-35deg) translateY(-8px);
+.love-letter:hover {
+  transform: translateY(-9px) rotate(-2deg);
 }
 
-.sugar-cube:active {
-  transform: rotateX(-25deg) rotateY(-35deg) scale(0.96);
+.love-letter:active {
+  transform: translateY(-2px) scale(0.97);
 }
 
-/* All three cube faces */
-
-.cube-face {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  width: 130px;
-  height: 130px;
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 7px;
-
-  box-sizing: border-box;
-  backface-visibility: visible;
-}
-
-/* Front face */
-
-.cube-face--front {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  transform: translateZ(65px);
-
-  background-color: #f7f3e9;
-
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(255,255,255,.95) 0 1px, transparent 2px),
-    radial-gradient(circle at 75% 35%, rgba(210,200,180,.28) 0 1px, transparent 2px),
-    radial-gradient(circle at 40% 80%, rgba(255,255,255,.9) 0 1px, transparent 2px),
-    linear-gradient(145deg, #fffef8, #e9e1d2);
-
-  box-shadow:
-    inset 5px 5px 12px rgba(255,255,255,.95),
-    inset -5px -5px 12px rgba(160,145,120,.18);
-}
-
-/* Top face */
-
-.cube-face--top {
-  transform: rotateX(90deg) translateZ(65px);
-
-  background-color: #fffdf7;
-
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,.95) 0 1px, transparent 2px),
-    radial-gradient(circle at 70% 65%, rgba(210,200,180,.2) 0 1px, transparent 2px),
-    linear-gradient(135deg, #ffffff, #eee9dc);
-
-  box-shadow:
-    inset 4px 4px 12px rgba(255,255,255,.95),
-    inset -3px -3px 8px rgba(180,165,140,.12);
-}
-
-/* Right-side face */
-
-.cube-face--side {
-  transform: rotateY(90deg) translateZ(65px);
-
-  background-color: #ded5c4;
-
-  background-image:
-    radial-gradient(circle at 25% 25%, rgba(255,255,255,.35) 0 1px, transparent 2px),
-    radial-gradient(circle at 70% 65%, rgba(130,110,85,.12) 0 1px, transparent 2px),
-    linear-gradient(145deg, #e8dfcf, #c9bda8);
-
-  box-shadow:
-    inset -5px 0 12px rgba(90,70,45,.12),
-    inset 3px 3px 8px rgba(255,255,255,.3);
-}
-
-/* OPEN ME label */
-
-.cube-label {
+.envelope {
   position: relative;
-  z-index: 2;
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 3px;
-
-  color: #8a7b63;
-  text-align: center;
-  text-shadow: 0 1px 1px rgba(255,255,255,.9);
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
 }
 
-/* Mobile sizing */
+/* Envelope body */
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9dfcc;
+  border: 1px solid #d1c1a5;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.7);
+}
+
+/* Letter peeking out */
+
+.envelope-paper {
+  position: absolute;
+  left: 15%;
+  top: -12%;
+  width: 70%;
+  height: 90%;
+  background: linear-gradient(135deg, #fffdf6, #f0e7d7);
+  border: 1px solid #e0d5c2;
+  border-radius: 3px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.08);
+}
+
+/* Front folded envelope panels */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f7efdf, #e6d9c3);
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 5px;
+  z-index: 2;
+}
+
+/* Top envelope flap */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #fff9ec, #e7dac4);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  filter: drop-shadow(0 2px 2px rgba(90,65,40,.15));
+  z-index: 3;
+}
+
+/* Wax seal */
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c86a66, #913b3e 70%);
+  color: #f7e5d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow:
+    inset 2px 2px 4px rgba(255,255,255,.25),
+    inset -3px -3px 5px rgba(65,15,20,.25),
+    0 3px 5px rgba(0,0,0,.2);
+  z-index: 4;
+}
+
+/* OPEN ME lettering */
+
+.envelope-label {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #8a7358;
+  z-index: 5;
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
-  .sugar-cube {
-    width: 110px;
-    height: 110px;
+  .love-letter {
+    width: 190px;
+    height: 135px;
   }
 
-  .cube-face {
-    width: 110px;
-    height: 110px;
+  .wax-seal {
+    width: 37px;
+    height: 37px;
+    font-size: 17px;
   }
 
-  .cube-face--front {
-    transform: translateZ(55px);
-  }
-
-  .cube-face--top {
-    transform: rotateX(90deg) translateZ(55px);
-  }
-
-  .cube-face--side {
-    transform: rotateY(90deg) translateZ(55px);
-  }
-
-  .cube-label {
-    font-size: 11px;
-    letter-spacing: 2px;
+  .envelope-label {
+    font-size: 9px;
   }
 }
+
+
 
 /* =========================================
    READER SCREEN
