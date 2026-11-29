@@ -636,12 +636,6 @@ button {
   outline-offset: 4px;
 }
 
-
-.audio-card audio {
-  width: 100%;
-  max-width: 100%;
-}
-
 .voice-closing,
 .closing-message {
   text-align: center;
