@@ -564,24 +564,37 @@ button {
    REMINDERS PAGE
 ========================================= */
 
+/* PAGE 3 — REMINDER BULLETS */
+
 .reminder-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 10px 0;
+  list-style-type: disc;
+  padding-left: 24px;
+  margin: 20px 0;
+  text-align: left;
 }
 
 .reminder-item {
-  padding: 11px 8px;
-  margin: 0;
-  text-align: center;
-  color: var(--green);
-  border-bottom: 1px solid rgba(130, 105, 75, 0.18);
+  display: list-item;
+  margin-bottom: 14px;
+  padding-left: 5px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-size: 0.95rem;
 }
 
-.reminder-heart {
-  color: var(--red);
-  margin-right: 6px;
+.reminder-item::marker {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.reminder-page .page-photo {
+  display: block;
+  max-width: 75%;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 20px auto 0;
 }
 
 /* =========================================

@@ -167,6 +167,7 @@ function timelinePage() {
 // PAGE 3 — REMINDERS
 // =========================================
 
+
 function reminderPage() {
   const reminders = [
     "You are so, so loved. You are worthy of love even on your hardest days.",
@@ -184,22 +185,19 @@ function reminderPage() {
 
         <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
 
-        <div class="reminder-list">
-
+        <ul class="reminder-list">
           ${reminders.map((reminder) => `
-            <div class="reminder-item">
-              <span class="reminder-heart" aria-hidden="true">♡</span>
-              <p>${reminder}</p>
-            </div>
+            <li class="reminder-item">
+              ${reminder}
+            </li>
           `).join("")}
-
-        </div>
+        </ul>
 
         <img
-  src="${asset("images/reminder-2.jpg")}"
-  alt="A little reminder for you"
-  class="page-photo"
->
+          src="${asset("images/reminder-2.jpg")}"
+          alt="A little reminder for you"
+          class="page-photo"
+        >
 
       </div>
     </section>
