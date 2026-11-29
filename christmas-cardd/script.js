@@ -85,24 +85,30 @@ const pages = [
     <div class="ornament">❦</div>
   `,
 
-  // PAGE 4: VOICE MESSAGE
+  
+  // PAGE 4: SPOTIFY MESSAGE
   `
     <div class="center">
       <p class="small-label">A little something to listen to</p>
-      <h2 class="script">Hear me say it</h2>
+      <h2 class="script">A song for you</h2>
       <div class="ornament">♫</div>
     </div>
 
     <p class="center">
-      Whenever you miss me, or simply want to hear my voice,
+      Whenever you miss me, or simply want to feel a little closer,
       this is here for you.
     </p>
 
-    <div class="audio-player">
-      <audio controls preload="metadata">
-        <source src="voice-message.mp3" type="audio/mpeg">
-        Your browser does not support audio playback.
-      </audio>
+    <div class="spotify-player">
+      <iframe
+        src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator&theme=0"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
     </div>
 
     <div class="ornament">❦</div>
@@ -112,6 +118,7 @@ const pages = [
       <h2 class="script">I love you.</h2>
     </div>
   `
+
 ];
 
 function renderPage() {

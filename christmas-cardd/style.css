@@ -390,3 +390,30 @@ button {
     margin: 20px 0;
   }
 }
+
+
+/* =========================================
+   SPOTIFY PLAYER
+========================================= */
+
+.page .spotify-player {
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.page .spotify-player iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: none;
+  border-radius: 14px;
+}
+
+@media (max-width: 600px) {
+  .page .spotify-player {
+    margin: 25px auto;
+  }
+}
