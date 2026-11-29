@@ -113,7 +113,6 @@ button {
   margin: 0;
 }
 
-
 /* =========================================
    OPEN ME — SIMPLIFIED LOVE LETTER ENVELOPE
 ========================================= */
@@ -145,8 +144,6 @@ button {
   height: 100%;
 }
 
-/* Solid envelope body */
-
 .envelope-back {
   position: absolute;
   inset: 0;
@@ -155,8 +152,6 @@ button {
   border-radius: 5px;
   z-index: 0;
 }
-
-/* Front folds of the envelope */
 
 .envelope-front {
   position: absolute;
@@ -173,8 +168,6 @@ button {
   z-index: 2;
 }
 
-/* Top envelope flap */
-
 .envelope-flap {
   position: absolute;
   inset: 0;
@@ -182,8 +175,6 @@ button {
   clip-path: polygon(0 0, 100% 0, 50% 58%);
   z-index: 3;
 }
-
-/* Green wax seal */
 
 .wax-seal {
   position: absolute;
@@ -210,8 +201,6 @@ button {
   z-index: 4;
 }
 
-/* OPEN ME label */
-
 .envelope-label {
   position: absolute;
   bottom: 12px;
@@ -225,8 +214,6 @@ button {
   color: #8a7358;
   z-index: 5;
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
   .love-letter {
@@ -246,6 +233,36 @@ button {
 }
 
 /* =========================================
+   READER SCREEN
+========================================= */
+
+.reader-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 65px;
+  overflow: hidden;
+}
+
+/* =========================================
+   BOOK FRAME — SQUARE, 75% SIZE
+========================================= */
+
+.book-frame {
+  position: relative;
+  width: min(75vw, 75svh);
+  height: min(75vw, 75svh);
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  margin: 0 auto;
+}
+
+/* =========================================
    TWO-PAGE SPREAD
 ========================================= */
 
@@ -262,20 +279,6 @@ button {
     0 25px 65px rgba(0, 0, 0, 0.32),
     0 8px 20px rgba(0, 0, 0, 0.15);
 }
-
-/* =========================================
-   BOOK FRAME — SQUARE, 75% SIZE
-========================================= */
-
-.book-frame {
-  width: min(75vw, 75svh);
-  height: min(75vw, 75svh);
-  aspect-ratio: 1 / 1;
-  flex: 0 0 auto;
-  margin: 0 auto;
-  position: relative;
-}
-
 
 .book-spread::after {
   content: "";
@@ -651,7 +654,7 @@ button {
 }
 
 .voice-message img {
-   display: block;
+  display: block;
   width: 100%;
   height: auto;
   max-width: 100%;
@@ -771,16 +774,12 @@ button {
 
 @media (max-width: 900px) {
   .reader-screen {
-    padding: 24px 55px;
+    padding: 24px 45px;
   }
 
-/* Slightly zoom out the book to make room for navigation arrows */
-
-.book-frame {
-  transform: scale(0.75);
-  transform-origin: center center;
-}
-
+  .book-frame {
+    width: min(75vw, 75svh);
+    height: min(75vw, 75svh);
   }
 
   .turn-control {
@@ -799,7 +798,7 @@ button {
 }
 
 /* =========================================
-   MOBILE — RECTANGULAR BOOK SPREAD
+   MOBILE — SQUARE BOOK SPREAD
 ========================================= */
 
 @media (max-width: 600px) {
@@ -809,24 +808,18 @@ button {
     justify-content: center;
   }
 
+  .book-frame {
+    width: 75vw;
+    height: 75vw;
+    max-width: 75svh;
+    max-height: 75svh;
+    aspect-ratio: 1 / 1;
+  }
 
   .book-spread {
     width: 100%;
     height: 100%;
   }
-
-/* =========================================
-   BOOK FRAME — SQUARE, 75% SIZE
-========================================= */
-
-.book-frame {
-  width: min(75vw, 75svh);
-  height: min(75vw, 75svh);
-  aspect-ratio: 1 / 1;
-  flex: 0 0 auto;
-  margin: 0 auto;
-  position: relative;
-}
 
   .book-page-content {
     padding: 16px 12px;
@@ -940,6 +933,7 @@ button {
   .opening-instruction {
     font-size: 35px;
   }
+}
 
 /* =========================================
    SMALL MOBILE
@@ -951,13 +945,12 @@ button {
     padding-right: 8px;
   }
 
-  
-/* Slightly zoom out the book to make room for navigation arrows */
-
-.book-frame {
-  transform: scale(0.75);
-  transform-origin: center center;
-}
+  .book-frame {
+    width: 75vw;
+    height: 75vw;
+    max-width: 75svh;
+    max-height: 75svh;
+  }
 
   .book-page-content {
     padding: 12px 9px;
@@ -970,5 +963,4 @@ button {
   .turn-control.next {
     right: 1px;
   }
-}
 }
