@@ -255,17 +255,6 @@ function voiceMessagePage() {
 
         </div>
 
-        <div class="audio-card">
-
-          <p class="audio-title">A message from me to you</p>
-
-          <audio controls preload="metadata">
-            <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
-            Your browser does not support audio playback.
-          </audio>
-
-        </div>
-
         <p class="closing-message">All my love, always.</p>
 
       </div>

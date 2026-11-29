@@ -636,20 +636,6 @@ button {
   outline-offset: 4px;
 }
 
-.audio-card {
-  background: rgba(190, 166, 126, 0.12);
-  border: 1px solid rgba(130, 105, 75, 0.25);
-  border-radius: 8px;
-  padding: 14px;
-  margin: 15px 0;
-  text-align: center;
-}
-
-.audio-title {
-  font-style: italic;
-  color: var(--green);
-  margin: 0 0 12px;
-}
 
 .audio-card audio {
   width: 100%;
