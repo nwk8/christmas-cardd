@@ -953,3 +953,122 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   FINAL BOOK LAYOUT FIX
+========================================= */
+
+/* Remove leftover headings from the old design */
+.reader-topline,
+.reader-footer,
+.scene-caption {
+  display: none !important;
+}
+
+/* Keep the reader within the available screen */
+.reader {
+  width: 100% !important;
+  max-width: 1050px !important;
+  margin: 0 auto !important;
+}
+
+/* Book container */
+.book-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Two-page open book */
+.book-spread {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  min-height: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #f1e6d3 !important;
+  border: 1px solid #c5aa83;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+}
+
+/* Individual cream pages */
+.book-spread > .book-page {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 520px !important;
+  height: auto !important;
+  padding: 35px 30px 40px !important;
+  overflow: visible !important;
+  background-color: #f1e6d3 !important;
+  color: #394a3e !important;
+  box-sizing: border-box !important;
+  isolation: isolate;
+}
+
+/* Keep all page content inside the paper */
+.book-page-content {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #394a3e;
+  z-index: 1;
+}
+
+/* Page divider */
+.book-page--left {
+  border-right: 1px solid rgba(145, 119, 83, 0.4);
+}
+
+.book-page--right {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Page numbers */
+.book-page > .page-number {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 2;
+}
+
+/* =========================================
+   MOBILE BOOK LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+  .book-spread {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 430px !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .book-spread > .book-page {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 27px 22px 35px !important;
+    overflow: visible !important;
+    background-color: #f1e6d3 !important;
+  }
+
+  .book-page--left {
+    border-right: 0;
+    border-bottom: 1px solid rgba(145, 119, 83, 0.4);
+  }
+
+  .book-page--right {
+    border-left: 0;
+  }
+
+  .book-page-content {
+    width: 100%;
+  }
+}
