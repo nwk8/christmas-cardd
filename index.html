@@ -5,84 +5,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173c37">
-  <meta name="description" content="A little Christmas love letter.">
-  <title>Christmas</title>
+  <meta name="description" content="A little Christmas surprise, made with love.">
+  <title>A Christmas Surprise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
-  <div class="app">
-
-    <div class="snow"></div>
+  <main class="app">
 
     <!-- OPENING SCREEN -->
-    <section id="opening" class="screen opening">
+    <section id="opening" class="opening screen">
 
-      <p class="eyebrow">A little Christmas surprise</p>
+      <div class="opening-glow"></div>
 
-      <h1>
-        Merry Christmas,
-        <span>my love</span>
-      </h1>
+      <div class="moon"></div>
 
-      <p class="opening-note">
-        I made something just for you.
-      </p>
+      <svg class="evergreen evergreen-left" viewBox="0 0 260 300" aria-hidden="true">
+        <path d="M20 290 C80 220 100 140 150 20" fill="none" stroke="#71846b" stroke-width="5"/>
+        <path d="M70 230 L20 190 L95 205 L35 150 L115 180 L70 120 L135 160 L110 95 L155 145" fill="none" stroke="#71846b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M110 150 L165 115 L130 175 L195 145 L150 205 L215 180" fill="none" stroke="#71846b" stroke-width="6" stroke-linecap="round"/>
+      </svg>
 
-      <div class="opening-decoration">❦</div>
+      <svg class="evergreen evergreen-right" viewBox="0 0 260 300" aria-hidden="true">
+        <path d="M240 290 C180 220 160 140 110 20" fill="none" stroke="#71846b" stroke-width="5"/>
+        <path d="M190 230 L240 190 L165 205 L225 150 L145 180 L190 120 L125 160 L150 95 L105 145" fill="none" stroke="#71846b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M150 150 L95 115 L130 175 L65 145 L110 205 L45 180" fill="none" stroke="#71846b" stroke-width="6" stroke-linecap="round"/>
+      </svg>
 
-      <button id="openCard" class="primary-button">
-        Open your letter
-      </button>
+      <div class="opening-content">
+        <p class="opening-eyebrow">A little something awaits</p>
 
-      <div class="opening-decoration bottom">✦</div>
+        <h1>A Christmas <span>surprise</span></h1>
 
-    </section>
+        <p class="opening-subtitle">
+          Made with love, just for you.
+        </p>
 
-    <!-- CARD SCREEN -->
-    <section id="card" class="screen card-screen hidden">
+        <button id="openCard" class="sugar-cube" aria-label="Open me">
+          <span>OPEN ME</span>
+        </button>
 
-      <div class="book">
-
-        <header class="book-header">
-          <span>A CHRISTMAS LETTER</span>
-          <span id="pageLabel">01 / 04</span>
-        </header>
-
-        <main id="page" class="page"></main>
-
-        <footer class="book-footer">
-
-          <button
-            id="prevPage"
-            class="nav-button"
-            aria-label="Previous page"
-          >
-            ←
-          </button>
-
-          <div id="pageDots" class="page-dots"></div>
-
-          <button
-            id="nextPage"
-            class="nav-button"
-            aria-label="Next page"
-          >
-            →
-          </button>
-
-        </footer>
-
+        <p class="opening-footer">December · 2026</p>
       </div>
 
-      <button id="closeCard" class="close-button">
-        Close letter
-      </button>
-
+      <div class="snow" aria-hidden="true"></div>
     </section>
 
-  </div>
 
-  <script src="./script.js" defer></script>
+    <!-- LETTER SCREEN -->
+    <section id="letter" class="letter-screen screen hidden">
+
+      <div class="letter-shell">
+
+        <div class="letter-topline">
+          <span>A LITTLE CHRISTMAS NOTE</span>
+          <span>✦</span>
+        </div>
+
+        <div class="letter-spread">
+
+          <article class="letter-copy">
+            <p class="letter-kicker">A little Christmas note</p>
+
+            <h2>Merry Christmas,<br>my love.</h2>
+
+            <div class="letter-divider">❦</div>
+
+            <p>
+              I hope this Christmas brings you as much warmth and
+              happiness as you bring into my life. I'm so grateful
+              for all the little moments we've shared, and for the
+              memories still waiting for us.
+            </p>
+
+            <p>
+              Meeting you changed my life, I really didn't think I
+              would find my match. I wasn't even looking for it.
+              Out of all the people in that godforsaken city, I met
+              you. I got to know you, care about you, and experience
+              what it's like to have someone who means everything
+              to me. I'm so grateful I met you, and I wouldn't want
+              it any other way.
+            </p>
+
+            <div class="letter-flourish">With love, always ❦</div>
+          </article>
+
+          <figure class="letter-photo">
+            <div class="photo-frame">
+              <img
+                src="images/front.heic"
+                alt="My baby ❤️"
+              >
+            </div>
+            <figcaption>My baby ❤️</figcaption>
+          </figure>
+
+        </div>
+
+        <div class="letter-bottomline">
+          <span>CHRISTMAS 2026</span>
+          <span>MADE WITH LOVE</span>
+        </div>
+
+        <button id="backToOpening" class="back-button">
+          ← Back
+        </button>
+
+      </div>
+    </section>
+
+  </main>
 </body>
 </html>
