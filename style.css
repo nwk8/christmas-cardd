@@ -760,8 +760,13 @@ button {
     padding: 24px 55px;
   }
 
-  .book-frame {
-    width: min(82vw, 680px, calc(100svh - 115px));
+/* Slightly zoom out the book to make room for navigation arrows */
+
+.book-frame {
+  transform: scale(0.75);
+  transform-origin: center center;
+}
+
   }
 
   .turn-control {
@@ -791,13 +796,13 @@ button {
   }
 
   /* Use almost the entire phone width */
-  .book-frame {
-    width: calc(100vw - 48px);
-    max-width: 520px;
-    height: min(72svh, 560px);
-    aspect-ratio: auto;
-    flex: 0 0 auto;
-  }
+ 
+/* Slightly zoom out the book to make room for navigation arrows */
+
+.book-frame {
+  transform: scale(0.75);
+  transform-origin: center center;
+}
 
   .book-spread {
     width: 100%;
@@ -927,10 +932,13 @@ button {
     padding-right: 8px;
   }
 
-  .book-frame {
-    width: calc(100vw - 40px);
-    height: min(70svh, 520px);
-  }
+  
+/* Slightly zoom out the book to make room for navigation arrows */
+
+.book-frame {
+  transform: scale(0.75);
+  transform-origin: center center;
+}
 
   .book-page-content {
     padding: 12px 9px;
