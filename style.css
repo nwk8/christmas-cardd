@@ -250,7 +250,7 @@ button {
 }
 
 /* =========================================
-   BOOK FRAME — SQUARE, 75% SIZE
+   BOOK FRAME — DEFAULT SQUARE
 ========================================= */
 
 .book-frame {
@@ -769,17 +769,18 @@ button {
 }
 
 /* =========================================
-   TABLET / IPAD
+   TABLET / IPAD — SQUARE BOOK
 ========================================= */
 
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
   .reader-screen {
-    padding: 24px 45px;
+    padding: 24px 55px;
   }
 
   .book-frame {
     width: min(75vw, 75svh);
     height: min(75vw, 75svh);
+    aspect-ratio: 1 / 1;
   }
 
   .turn-control {
@@ -798,7 +799,7 @@ button {
 }
 
 /* =========================================
-   MOBILE — SQUARE BOOK SPREAD
+   MOBILE — RECTANGULAR BOOK
 ========================================= */
 
 @media (max-width: 600px) {
@@ -809,11 +810,11 @@ button {
   }
 
   .book-frame {
-    width: 75vw;
-    height: 75vw;
-    max-width: 75svh;
-    max-height: 75svh;
-    aspect-ratio: 1 / 1;
+    width: calc(100vw - 48px);
+    max-width: 520px;
+    height: min(72svh, 560px);
+    aspect-ratio: auto;
+    flex: 0 0 auto;
   }
 
   .book-spread {
@@ -946,10 +947,8 @@ button {
   }
 
   .book-frame {
-    width: 75vw;
-    height: 75vw;
-    max-width: 75svh;
-    max-height: 75svh;
+    width: calc(100vw - 40px);
+    height: min(72svh, 520px);
   }
 
   .book-page-content {
