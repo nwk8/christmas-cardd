@@ -27,7 +27,7 @@ function sugarCube() {
 }
 
 // =========================================
-// DECORATIVE ELEMENT
+// DECORATIVE STAR
 // =========================================
 
 function firSprig() {
@@ -92,35 +92,26 @@ function timelinePage() {
       title: "June 26th / September 29th at 10:20pm",
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
-      images: [
-        "images/aMelMelMel.jpg"
-      ]
+      images: ["images/aMelMelMel.jpg"]
     },
     {
       date: "October 9,10,11th",
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
-      images: [
-        "images/timeline-1.JPG",
-        "images/10-10.JPG"
-      ]
+      images: ["images/timeline-1.JPG", "images/10-10.JPG"]
     },
     {
       date: "Our daily facetime calls",
       title: "My favorite memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday, plus we photograph so well <3",
-      images: [
-        "images/timeline-4.JPG",
-        "images/timeline-4-2.JPG"
-      ]
+      images: ["images/timeline-4.JPG", "images/timeline-4-2.JPG"]
     }
   ];
 
   return `
     <section class="timeline-page">
-
       <div class="page-content">
 
         <div class="timeline-heading">
@@ -179,20 +170,17 @@ function reminderPage() {
 
   return `
     <section class="reminder-page">
-
       <div class="page-content">
 
         <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
 
         <div class="reminder-list">
-
           ${reminders.map((reminder) => `
             <div class="reminder-item">
               <span class="reminder-heart" aria-hidden="true">♡</span>
               <p>${reminder}</p>
             </div>
           `).join("")}
-
         </div>
 
         <img
@@ -213,7 +201,6 @@ function reminderPage() {
 function voiceMessagePage() {
   return `
     <section class="voice-message-page">
-
       <div class="page-content">
 
         <p class="eyebrow">JUST FOR YOU</p>
@@ -233,7 +220,6 @@ function voiceMessagePage() {
         >
 
         <div class="spotify-card">
-
           <iframe
             src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
             width="100%"
@@ -252,18 +238,15 @@ function voiceMessagePage() {
             rel="noopener noreferrer">
             Listen on Spotify ↗
           </a>
-
         </div>
 
         <div class="audio-card">
-
           <p class="audio-title">A message from me to you</p>
 
           <audio controls preload="metadata">
             <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
             Your browser does not support audio playback.
           </audio>
-
         </div>
 
         <p class="closing-message">All my love, always.</p>
@@ -281,16 +264,12 @@ function renderPage(pageNumber) {
   switch (pageNumber) {
     case 1:
       return christmasLetter();
-
     case 2:
       return timelinePage();
-
     case 3:
       return reminderPage();
-
     case 4:
       return voiceMessagePage();
-
     default:
       return "";
   }
@@ -303,7 +282,6 @@ function renderPage(pageNumber) {
 function openingScreen() {
   return `
     <main class="opening-screen" id="opening">
-
       <div class="opening-content">
 
         <p class="opening-eyebrow">A CHRISTMAS SURPRISE</p>
@@ -317,7 +295,6 @@ function openingScreen() {
         ${sugarCube()}
 
       </div>
-
     </main>
   `;
 }
@@ -338,32 +315,25 @@ function readerScreen() {
         id="prevPage"
         aria-label="Previous spread"
         ${spread === 0 ? "disabled" : ""}
-      >
-        ‹
-      </button>
+      >‹</button>
 
       <div class="book-frame">
-
         <div class="book-spread">
 
           <article class="book-page book-page--left">
-
+            ${spread === 0 ? firSprig() : ""}
             <div class="book-page-content">
               ${renderPage(leftPage)}
             </div>
-
           </article>
 
           <article class="book-page book-page--right">
-
             <div class="book-page-content">
               ${renderPage(rightPage)}
             </div>
-
           </article>
 
         </div>
-
       </div>
 
       <button
@@ -371,9 +341,7 @@ function readerScreen() {
         id="nextPage"
         aria-label="Next spread"
         ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}
-      >
-        ›
-      </button>
+      >›</button>
 
       <button class="back-to-opening" id="backToOpening">
         Back to the beginning
@@ -407,37 +375,27 @@ function previousSpread() {
 
 function render() {
   if (view === "opening") {
-
     app.innerHTML = openingScreen();
 
-    document
-      .getElementById("openCard")
-      .addEventListener("click", () => {
-        view = "reader";
-        spread = 0;
-        render();
-      });
+    document.getElementById("openCard").addEventListener("click", () => {
+      view = "reader";
+      spread = 0;
+      render();
+    });
 
     return;
   }
 
   app.innerHTML = readerScreen();
 
-  document
-    .getElementById("nextPage")
-    .addEventListener("click", nextSpread);
+  document.getElementById("nextPage").addEventListener("click", nextSpread);
+  document.getElementById("prevPage").addEventListener("click", previousSpread);
 
-  document
-    .getElementById("prevPage")
-    .addEventListener("click", previousSpread);
-
-  document
-    .getElementById("backToOpening")
-    .addEventListener("click", () => {
-      view = "opening";
-      spread = 0;
-      render();
-    });
+  document.getElementById("backToOpening").addEventListener("click", () => {
+    view = "opening";
+    spread = 0;
+    render();
+  });
 }
 
 // =========================================
@@ -447,13 +405,8 @@ function render() {
 document.addEventListener("keydown", (event) => {
   if (view !== "reader") return;
 
-  if (event.key === "ArrowRight") {
-    nextSpread();
-  }
-
-  if (event.key === "ArrowLeft") {
-    previousSpread();
-  }
+  if (event.key === "ArrowRight") nextSpread();
+  if (event.key === "ArrowLeft") previousSpread();
 
   if (event.key === "Escape") {
     view = "opening";
@@ -463,7 +416,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 // =========================================
-// START
+// START — ALWAYS SHOW OPENING FIRST
 // =========================================
 
+view = "opening";
+spread = 0;
 render();
