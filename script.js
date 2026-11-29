@@ -132,10 +132,14 @@ function christmasLetter() {
 
         <figure class="greeting-image">
           <img
-            src="${asset("images/front.heic")}"
+            src="${asset("images/front-1.JPG")}"
             alt="My baby ❤️"/>
 
           <figcaption>My baby ❤️</figcaption>
+        </figure>
+         <figure class="greeting-image">
+          <img
+            src="${asset("images/page-1.JPG")}"
         </figure>
 
       </div>
@@ -162,14 +166,17 @@ function timelinePage() {
       title: "Our first date",
       description:
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
-      image: asset("images/timeline-1.HEIC")
+      image: asset("images/timeline-1.JPG")
+            image: asset("images/usus.JPG")
     },
     {
       date: "Our daily facetime calls",
       title: "A special memory",
       description:
         "The best part of my day, it makes long distance seem like nothing. You make my life better everyday",
-      image: asset("images/timeline-4.heic")
+      image: asset("images/timeline-4.JPG")
+      image: asset("images/timeline-4-2.JPG")
+
     }
   ];
 
@@ -234,6 +241,13 @@ function reminderPage() {
         <p>I'm grateful that I get to know you.</p>
         <p>You never EVER have to face everything alone.</p>
       </div>
+
+      <figure class="greeting-image">
+          <img
+            src="${asset("images/page3.JPG")}"
+            alt="My baby ❤️"/>
+          </figure>
+
 
     </section>
   `;
