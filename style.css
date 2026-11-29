@@ -79,6 +79,7 @@ button {
   text-align: center;
   gap: 22px;
   z-index: 2;
+  perspective: 900px;
 }
 
 .opening-eyebrow {
@@ -93,10 +94,12 @@ button {
   font-size: 35px;
   letter-spacing: 1px;
   font-style: italic;
- font-family: 'Great Vibes', cursive;
+  font-family: 'Great Vibes', cursive;
 }
 
-
+/* =========================================
+   LETTER HEADING
+========================================= */
 
 .letter-heading {
   display: flex;
@@ -109,6 +112,7 @@ button {
 .letter-heading h1 {
   margin: 0;
 }
+
 /* =========================================
    3D SUGAR CUBE
 ========================================= */
@@ -120,12 +124,9 @@ button {
   border: none;
   background: transparent;
   cursor: pointer;
-
   transform-style: preserve-3d;
   transform: rotateX(-25deg) rotateY(-35deg);
-
   transition: transform 0.4s ease, filter 0.4s ease;
-
   filter: drop-shadow(12px 18px 12px rgba(0, 0, 0, 0.25));
 }
 
@@ -142,55 +143,28 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.7);
 }
 
-/* Front face */
-
 .cube-face--front {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  background: linear-gradient(
-    145deg,
-    #fffdf5,
-    #e8dfca
-  );
-
+  background: linear-gradient(145deg, #fffdf5, #e8dfca);
   transform: translateZ(65px);
-
   box-shadow:
     inset 4px 4px 10px rgba(255, 255, 255, 0.9),
     inset -5px -5px 12px rgba(150, 130, 100, 0.2);
 }
 
-/* Top face */
-
 .cube-face--top {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #eee6d7
-  );
-
+  background: linear-gradient(135deg, #ffffff, #eee6d7);
   transform: rotateX(90deg) translateZ(65px);
-
   box-shadow: inset 3px 3px 10px rgba(255, 255, 255, 0.8);
 }
 
-/* Side face */
-
 .cube-face--side {
-  background: linear-gradient(
-    145deg,
-    #d8cbb4,
-    #b9a98e
-  );
-
+  background: linear-gradient(145deg, #d8cbb4, #b9a98e);
   transform: rotateY(90deg) translateZ(65px);
-
   box-shadow: inset -5px 0 10px rgba(80, 60, 40, 0.15);
 }
-
-/* Text */
 
 .cube-label {
   font-family: 'DM Sans', sans-serif;
@@ -200,6 +174,7 @@ button {
   color: #75664e;
   text-align: center;
 }
+
 /* =========================================
    READER SCREEN
 ========================================= */
@@ -225,7 +200,7 @@ button {
 }
 
 /* =========================================
-   BOOK FRAME
+   BOOK FRAME — DESKTOP
 ========================================= */
 
 .book-frame {
@@ -237,7 +212,7 @@ button {
 }
 
 /* =========================================
-   TWO-PAGE SQUARE SPREAD
+   TWO-PAGE SPREAD
 ========================================= */
 
 .book-spread {
@@ -739,7 +714,7 @@ button {
   }
 
   .book-frame {
-    width: min(78vw, 680px, calc(100svh - 115px));
+    width: min(82vw, 680px, calc(100svh - 115px));
   }
 
   .turn-control {
@@ -758,22 +733,32 @@ button {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE — RECTANGULAR BOOK SPREAD
 ========================================= */
 
 @media (max-width: 600px) {
   .reader-screen {
-    padding: 18px 38px;
+    padding: 18px 12px;
     min-height: 100svh;
+    justify-content: center;
   }
 
+  /* Use almost the entire phone width */
   .book-frame {
-    width: min(calc(100vw - 76px), calc(100svh - 105px));
-    max-width: 480px;
+    width: calc(100vw - 48px);
+    max-width: 520px;
+    height: min(72svh, 560px);
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+  }
+
+  .book-spread {
+    width: 100%;
+    height: 100%;
   }
 
   .book-page-content {
-    padding: 13px 11px;
+    padding: 16px 12px;
   }
 
   .page-heading {
@@ -851,17 +836,17 @@ button {
   }
 
   .turn-control {
-    width: 32px;
-    height: 32px;
-    font-size: 26px;
+    width: 30px;
+    height: 30px;
+    font-size: 25px;
   }
 
   .turn-control.previous {
-    left: 3px;
+    left: 2px;
   }
 
   .turn-control.next {
-    right: 3px;
+    right: 2px;
   }
 
   .reader-footer {
@@ -882,19 +867,11 @@ button {
   }
 
   .opening-instruction {
-    font-size: 15px;
+    font-size: 35px;
   }
 
   .sugar-cube {
     width: 120px;
-    height: 120px;
-  }
-
-  .cube-face--top {
-    width: 120px;
-  }
-
-  .cube-face--side {
     height: 120px;
   }
 }
@@ -905,23 +882,24 @@ button {
 
 @media (max-width: 380px) {
   .reader-screen {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   .book-frame {
-    width: min(calc(100vw - 64px), calc(100svh - 100px));
+    width: calc(100vw - 40px);
+    height: min(70svh, 520px);
   }
 
   .book-page-content {
-    padding: 10px 8px;
+    padding: 12px 9px;
   }
 
   .turn-control.previous {
-    left: 2px;
+    left: 1px;
   }
 
   .turn-control.next {
-    right: 2px;
+    right: 1px;
   }
 }
