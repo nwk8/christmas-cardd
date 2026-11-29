@@ -372,66 +372,6 @@ function voiceMessagePage() {
     </section>
   `;
 }
-
-/* =========================================
-   CHRISTMAS BOOK COVER
-========================================= */
-
-function coverScreen() {
-  return `
-    <main class="cover-scene">
-
-      <section class="cover-copy">
-
-        <p class="eyebrow">
-          A little something for you
-        </p>
-
-        <h1>
-          Merry<em>Christmas</em>
-        </h1>
-
-        <p>
-          For a quiet moment, a warm candle, and someone dear
-          (preferably me).
-        </p>
-
-        <span class="cover-note">
-          Made by yours truly, with love
-        </span>
-
-      </section>
-
-      <button
-        class="cover-book"
-        id="openBook"
-        aria-label="Open the Christmas book"
-        type="button">
-
-        <div class="cover-art">
-
-          <span class="cover-small">
-            A little book of memories
-          </span>
-
-          <h2 class="cover-title">
-            Merry<br/>Christmas
-          </h2>
-
-          ${winterTree()}
-
-          <span class="cover-year">
-            Christmas 2026
-          </span>
-
-        </div>
-
-      </button>
-
-    </main>
-  `;
-}
-
 /* =========================================
    BOOK READER - FOUR PAGES / TWO SPREADS
 ========================================= */
