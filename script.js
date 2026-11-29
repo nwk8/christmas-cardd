@@ -20,7 +20,7 @@ let spread = 0;
 const TOTAL_SPREADS = 2;
 
 /* =========================================
-   EVERGREEN DECORATIONS
+   EVERGREEN DECORATIONS 
 ========================================= */
 
 function firSprig(className = "") {
