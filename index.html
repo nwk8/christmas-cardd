@@ -9,8 +9,80 @@
   <title>Christmas</title>
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <div id="app"></div>
+  <div class="app">
+
+    <div class="snow"></div>
+
+    <!-- OPENING SCREEN -->
+    <section id="opening" class="screen opening">
+
+      <p class="eyebrow">A little Christmas surprise</p>
+
+      <h1>
+        Merry Christmas,
+        <span>my love</span>
+      </h1>
+
+      <p class="opening-note">
+        I made something just for you.
+      </p>
+
+      <div class="opening-decoration">❦</div>
+
+      <button id="openCard" class="primary-button">
+        Open your letter
+      </button>
+
+      <div class="opening-decoration bottom">✦</div>
+
+    </section>
+
+    <!-- CARD SCREEN -->
+    <section id="card" class="screen card-screen hidden">
+
+      <div class="book">
+
+        <header class="book-header">
+          <span>A CHRISTMAS LETTER</span>
+          <span id="pageLabel">01 / 04</span>
+        </header>
+
+        <main id="page" class="page"></main>
+
+        <footer class="book-footer">
+
+          <button
+            id="prevPage"
+            class="nav-button"
+            aria-label="Previous page"
+          >
+            ←
+          </button>
+
+          <div id="pageDots" class="page-dots"></div>
+
+          <button
+            id="nextPage"
+            class="nav-button"
+            aria-label="Next page"
+          >
+            →
+          </button>
+
+        </footer>
+
+      </div>
+
+      <button id="closeCard" class="close-button">
+        Close letter
+      </button>
+
+    </section>
+
+  </div>
+
   <script src="./script.js" defer></script>
 </body>
 </html>
