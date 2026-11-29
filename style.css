@@ -963,3 +963,58 @@ button {
     right: 1px;
   }
 }
+
+/* FORCE LARGE RECTANGULAR PHONE LAYOUT */
+
+@media screen and (max-width: 600px) {
+
+  .reader-screen {
+    width: 100%;
+    min-height: 100svh;
+    height: 100svh;
+    padding: 12px 0;
+    overflow: hidden;
+    justify-content: center;
+  }
+
+  .book-frame {
+    width: calc(100vw - 64px) !important;
+    max-width: none !important;
+    height: 76svh !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 auto;
+  }
+
+  .book-spread {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+
+  .book-page {
+    min-width: 0;
+    height: 100%;
+  }
+
+  .book-page-content {
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px 10px;
+  }
+
+  .turn-control {
+    width: 28px;
+    height: 28px;
+    font-size: 24px;
+  }
+
+  .turn-control.previous {
+    left: 2px;
+  }
+
+  .turn-control.next {
+    right: 2px;
+  }
+}
