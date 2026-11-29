@@ -131,6 +131,7 @@ button {
   line-height: 1;
 }
 
+
 .opening-screen > .fir-sprig:first-child {
   top: 25px;
   left: 20px;
@@ -155,6 +156,34 @@ button {
   align-items: center;
 }
 
+
+.letter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.letter-heading h1 {
+  margin: 0;
+}
+
+.letter-heading .fir-sprig {
+  position: static;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.letter-heading .fir-sprig span {
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1;
+}
 /* =========================================
    SUGAR CUBE
 ========================================= */

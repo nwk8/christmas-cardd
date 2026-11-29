@@ -50,6 +50,7 @@ function christmasLetter() {
       <div class="page-content">
 
         <h1>Merry Christmas, Mpenzi</h1>
+          ${firSprig()}
 
         <p>
           I hope this Christmas brings you warmth na furaha tele,
