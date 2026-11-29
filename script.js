@@ -196,10 +196,10 @@ function reminderPage() {
         </div>
 
         <img
-          src="${asset("images/reminder-2.JPG")}"
-          alt="A little reminder for you"
-          class="page-photo"
-        >
+  src="${asset("images/reminder-2.jpg")}"
+  alt="A little reminder for you"
+  class="page-photo"
+>
 
       </div>
     </section>
