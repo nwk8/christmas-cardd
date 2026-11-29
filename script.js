@@ -6,15 +6,12 @@
 const app = document.getElementById("app");
 
 if (!app) {
-  throw new Error('Cannot find the #app element in index.html.');
+  throw new Error("Cannot find the #app element in index.html.");
 }
 
 const asset = (path) => new URL(path, document.baseURI).href;
 
 let view = "opening";
-let spread = 0;
-
-const TOTAL_SPREADS = 2;
 
 /* =========================================
    IMAGE GALLERY HELPER
@@ -65,12 +62,14 @@ function firSprig(className = "") {
   }
 
   return `
-    <svg class="evergreen-branch ${className}"
+    <svg
+      class="evergreen-branch ${className}"
       viewBox="0 0 420 310"
       fill="none"
       aria-hidden="true">
 
-      <path d="M15 28C105 73 188 136 410 290"
+      <path
+        d="M15 28C105 73 188 136 410 290"
         stroke="#8b9b70"
         stroke-width="5"
         stroke-linecap="round"/>
@@ -119,7 +118,7 @@ function openingScreen() {
 }
 
 /* =========================================
-   PAGE 1 - CHRISTMAS LETTER
+   CHRISTMAS LETTER
 ========================================= */
 
 function christmasLetter() {
@@ -168,7 +167,7 @@ function christmasLetter() {
 }
 
 /* =========================================
-   PAGE 2 - TIMELINE
+   RELATIONSHIP TIMELINE
 ========================================= */
 
 function timelinePage() {
@@ -250,12 +249,12 @@ function timelinePage() {
 }
 
 /* =========================================
-   PAGE 3 - REMINDERS
+   REMINDERS
 ========================================= */
 
 function reminderPage() {
   return `
-    <section class="placeholder-page love-page reminder-page">
+    <section class="reminder-page">
 
       <span class="letter-eyebrow">
         For the days you need some affirmations
@@ -282,12 +281,12 @@ function reminderPage() {
 }
 
 /* =========================================
-   PAGE 4 - VOICE RECORDING
+   VOICE MESSAGE
 ========================================= */
 
 function voiceMessagePage() {
   return `
-    <section class="placeholder-page voice-page">
+    <section class="voice-page">
 
       <h2>One Last Thing...</h2>
 
@@ -334,113 +333,55 @@ function voiceMessagePage() {
 }
 
 /* =========================================
-   PAGE RENDERING
-========================================= */
-
-function renderPage(pageNumber) {
-  switch (pageNumber) {
-    case 1:
-      return christmasLetter();
-
-    case 2:
-      return timelinePage();
-
-    case 3:
-      return reminderPage();
-
-    case 4:
-      return voiceMessagePage();
-
-    default:
-      return "";
-  }
-}
-
-/* =========================================
-   OPEN BOOK - TWO SPREADS
+   TWO-PANE LETTER FRAME
 ========================================= */
 
 function readerScreen() {
-  const leftPageNumber = spread * 2 + 1;
-  const rightPageNumber = leftPageNumber + 1;
-
   return `
     <main class="reader">
 
-      <div class="book-frame">
+      <div class="letter-frame">
 
-        <button
-          class="turn-control turn-control--prev"
-          id="previousSpread"
-          ${spread === 0 ? "disabled" : ""}
-          aria-label="Previous pages"
-          type="button">
+        <!-- LEFT SCROLLABLE PANE -->
 
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M15 18L9 12L15 6"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-          </svg>
+        <section
+          class="letter-pane letter-pane--left"
+          aria-label="Christmas letter and reminders">
 
-        </button>
+          <div class="pane-content">
 
-        <div class="book-spread">
+            ${christmasLetter()}
 
-          <div
-            class="book-page book-page--left"
-            style="background-color: #f1e6d3; color: #394a3e;">
+            <div class="pane-divider"></div>
 
-            <div class="book-page-content">
-              ${renderPage(leftPageNumber)}
-            </div>
-
-            <span class="page-number">
-              ${leftPageNumber}
-            </span>
+            ${reminderPage()}
 
           </div>
 
-          <div
-            class="book-page book-page--right"
-            style="background-color: #f1e6d3; color: #394a3e;">
+        </section>
 
-            <div class="book-page-content">
-              ${renderPage(rightPageNumber)}
-            </div>
+        <!-- RIGHT SCROLLABLE PANE -->
 
-            <span class="page-number">
-              ${rightPageNumber}
-            </span>
+        <section
+          class="letter-pane letter-pane--right"
+          aria-label="Our memories and voice message">
+
+          <div class="pane-content">
+
+            ${timelinePage()}
+
+            <div class="pane-divider"></div>
+
+            ${voiceMessagePage()}
 
           </div>
 
-        </div>
-
-        <button
-          class="turn-control turn-control--next"
-          id="nextSpread"
-          ${spread === TOTAL_SPREADS - 1 ? "disabled" : ""}
-          aria-label="Next pages"
-          type="button">
-
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M9 18L15 12L9 6"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-          </svg>
-
-        </button>
+        </section>
 
       </div>
 
       <button
-        class="back-to-cover"
+        class="back-to-opening"
         id="backToOpening"
         type="button">
         Back to opening
@@ -479,28 +420,12 @@ function renderApp() {
 
 function openReader() {
   view = "reader";
-  spread = 0;
   renderApp();
 }
 
 function backToOpening() {
   view = "opening";
-  spread = 0;
   renderApp();
-}
-
-function previousSpread() {
-  if (spread > 0) {
-    spread--;
-    renderApp();
-  }
-}
-
-function nextSpread() {
-  if (spread < TOTAL_SPREADS - 1) {
-    spread++;
-    renderApp();
-  }
 }
 
 /* =========================================
@@ -512,18 +437,6 @@ function attachEvents() {
 
   if (sugarCube) {
     sugarCube.addEventListener("click", openReader);
-  }
-
-  const previous = document.getElementById("previousSpread");
-
-  if (previous) {
-    previous.addEventListener("click", previousSpread);
-  }
-
-  const next = document.getElementById("nextSpread");
-
-  if (next) {
-    next.addEventListener("click", nextSpread);
   }
 
   const back = document.getElementById("backToOpening");
@@ -538,17 +451,7 @@ function attachEvents() {
 ========================================= */
 
 document.addEventListener("keydown", (event) => {
-  if (view !== "reader") return;
-
-  if (event.key === "ArrowLeft") {
-    previousSpread();
-  }
-
-  if (event.key === "ArrowRight") {
-    nextSpread();
-  }
-
-  if (event.key === "Escape") {
+  if (view === "reader" && event.key === "Escape") {
     backToOpening();
   }
 });
