@@ -94,7 +94,6 @@ button {
   letter-spacing: 1px;
 }
 
-
 /* =========================================
    FIR DECORATION
 ========================================= */
@@ -404,6 +403,19 @@ button {
 }
 
 /* =========================================
+   PAGE 1 IMAGE CAPTION
+========================================= */
+
+.image-caption {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin: 8px 0 16px;
+}
+
+/* =========================================
    PHOTOS — NO WHITE BORDER
 ========================================= */
 
@@ -560,8 +572,6 @@ button {
    REMINDERS PAGE
 ========================================= */
 
-/* PAGE 3 — REMINDER BULLETS */
-
 .reminder-list {
   list-style-type: disc;
   padding-left: 24px;
@@ -620,7 +630,6 @@ button {
   overflow: hidden;
 }
 
-
 .voice-closing,
 .closing-message {
   text-align: center;
@@ -628,6 +637,7 @@ button {
   color: var(--green);
   margin: 15px 0 30px;
 }
+
 .voice-message p {
   font-size: 18px;
 }
@@ -655,26 +665,19 @@ button {
   top: 50%;
   transform: translateY(-50%);
   z-index: 30;
-
   width: 44px;
   height: 44px;
-
   border: 1px solid rgba(230, 215, 190, 0.65);
   border-radius: 50%;
-
   background: rgba(245, 237, 223, 0.16);
   color: #f5eddf;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   font-family: Georgia, serif;
   font-size: 34px;
   line-height: 1;
-
   cursor: pointer;
-
   transition:
     background 0.25s ease,
     transform 0.25s ease,
@@ -808,6 +811,11 @@ button {
   .page-eyebrow {
     font-size: 7px;
     letter-spacing: 1.3px;
+  }
+
+  .image-caption {
+    font-size: 16px;
+    margin-top: 6px;
   }
 
   .timeline-date {
