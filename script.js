@@ -50,14 +50,13 @@ function christmasLetter() {
 
       <div class="page-content">
 
-        <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
-
-        <h1>Merry Christmas, my love.</h1>
+        <h1>Merry Christmas, Mpenzi</h1>
 
         <p>
-          I hope this Christmas brings you as much warmth and happiness
-          as you bring into my life. I'm so grateful for all the little
-          moments we've shared and for the memories still waiting for us.
+          I hope this Christmas brings you warmth na furaha tele,
+          just as you bring so much of it into my life. Nina shukuru sana
+          for all the little moments we’ve shared and for all the beautiful
+          memories still waiting for us.
         </p>
 
         <p>
@@ -91,7 +90,7 @@ function timelinePage() {
       date: "The beginning",
       title: "June 26th / September 29th at 10:20pm",
       description:
-        "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
+        "When we first met / uliponiomba niwe mpenzi wako. I was shocked and I remember thinking: holy shit, I can't believe this is happening right now.",
       images: [
         "images/aMelMelMel.jpg"
       ]
@@ -167,7 +166,6 @@ function timelinePage() {
 // PAGE 3 — REMINDERS
 // =========================================
 
-
 function reminderPage() {
   const reminders = [
     "You are so, so loved. You are worthy of love even on your hardest days.",
@@ -183,7 +181,7 @@ function reminderPage() {
 
       <div class="page-content">
 
-        <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
+        <p class="eyebrow">SOME AFFIRMATIONS TO REMEMBER</p>
 
         <ul class="reminder-list">
           ${reminders.map((reminder) => `
@@ -213,8 +211,6 @@ function voiceMessagePage() {
     <section class="voice-message-page">
 
       <div class="page-content">
-
-        <p class="eyebrow">JUST FOR YOU</p>
 
         <h2>One Last Thing...</h2>
 
@@ -412,11 +408,13 @@ function render() {
     .getElementById("prevPage")
     .addEventListener("click", previousSpread);
 
-  document.getElementById("backToOpening")?.addEventListener("click", () => {
-  view = "opening";
-  spread = 0;
-  render();
-});
+  document
+    .getElementById("backToOpening")
+    ?.addEventListener("click", () => {
+      view = "opening";
+      spread = 0;
+      render();
+    });
 }
 
 // =========================================
