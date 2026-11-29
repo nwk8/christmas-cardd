@@ -6,7 +6,7 @@
 const app = document.getElementById("app");
 
 if (!app) {
-  throw new Error("Cannot find the #app element in index.html.");
+  throw new Error('Cannot find the #app element in index.html.');
 }
 
 const asset = (path) => new URL(path, document.baseURI).href;
@@ -65,8 +65,7 @@ function firSprig(className = "") {
   }
 
   return `
-    <svg
-      class="evergreen-branch ${className}"
+    <svg class="evergreen-branch ${className}"
       viewBox="0 0 420 310"
       fill="none"
       aria-hidden="true">
@@ -169,7 +168,7 @@ function christmasLetter() {
 }
 
 /* =========================================
-   PAGE 2 - RELATIONSHIP TIMELINE
+   PAGE 2 - TIMELINE
 ========================================= */
 
 function timelinePage() {
@@ -251,16 +250,12 @@ function timelinePage() {
 }
 
 /* =========================================
-   PAGE 3 - AFFIRMATIONS
+   PAGE 3 - REMINDERS
 ========================================= */
 
 function reminderPage() {
   return `
-    <section class="reminder-page">
-
-      <h2 class="letter-heading">
-        A little reminder for you.
-      </h2>
+    <section class="placeholder-page love-page reminder-page">
 
       <span class="letter-eyebrow">
         For the days you need some affirmations
@@ -287,12 +282,12 @@ function reminderPage() {
 }
 
 /* =========================================
-   PAGE 4 - ONE LAST THING
+   PAGE 4 - VOICE RECORDING
 ========================================= */
 
 function voiceMessagePage() {
   return `
-    <section class="voice-page">
+    <section class="placeholder-page voice-page">
 
       <h2>One Last Thing...</h2>
 
@@ -394,7 +389,9 @@ function readerScreen() {
 
         <div class="book-spread">
 
-          <div class="book-page book-page--left">
+          <div
+            class="book-page book-page--left"
+            style="background-color: #f1e6d3; color: #394a3e;">
 
             <div class="book-page-content">
               ${renderPage(leftPageNumber)}
@@ -406,7 +403,9 @@ function readerScreen() {
 
           </div>
 
-          <div class="book-page book-page--right">
+          <div
+            class="book-page book-page--right"
+            style="background-color: #f1e6d3; color: #394a3e;">
 
             <div class="book-page-content">
               ${renderPage(rightPageNumber)}
@@ -441,7 +440,7 @@ function readerScreen() {
       </div>
 
       <button
-        class="back-to-opening"
+        class="back-to-cover"
         id="backToOpening"
         type="button">
         Back to opening
