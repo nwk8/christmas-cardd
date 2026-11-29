@@ -1,17 +1,19 @@
 
 /* =========================================
    CHRISTMAS LETTER
-   VANILLA JAVASCRIPT VERSION OF App.jsx
+   VANILLA JAVASCRIPT
 ========================================= */
 
-const app = document.getElementById("app") || document.getElementById("root");
+const app = document.getElementById("app");
 
-// GitHub Pages asset paths
-const BASE = window.location.pathname.startsWith("/christmas-card/")
-  ? "/christmas-card/"
-  : "/";
+if (!app) {
+  throw new Error(
+    'Cannot find #app. Make sure index.html contains <div id="app"></div>.'
+  );
+}
 
-const asset = (path) => `${BASE}${path}`;
+// Resolve assets relative to the website, including GitHub Pages.
+const asset = (path) => new URL(path, document.baseURI).href;
 
 // Application state
 let view = "opening";
@@ -20,7 +22,7 @@ let spread = 0;
 const TOTAL_SPREADS = 2;
 
 /* =========================================
-   EVERGREEN DECORATIONS 
+   EVERGREEN DECORATIONS
 ========================================= */
 
 function firSprig(className = "") {
@@ -65,7 +67,7 @@ function firSprig(className = "") {
 }
 
 /* =========================================
-   CHRISTMAS TREE ILLUSTRATION
+   CHRISTMAS TREE
 ========================================= */
 
 function winterTree() {
@@ -192,7 +194,6 @@ function openingScreen() {
 function christmasLetter() {
   return `
     <section class="greeting">
-
       <div class="greeting-content">
 
         <div class="greeting-text">
@@ -214,24 +215,21 @@ function christmasLetter() {
             Out of all the people in that godforsaken city, I
             met you. I got to know you, care about you, and
             experience what it's like to have someone who means
-            everything to me. I'm so grateful I met you, and I
-            wouldn't want it any other way.
+            everything to me. I'm so grateful I met you, and
+            I wouldn't want it any other way.
           </p>
 
         </div>
 
         <figure class="greeting-image">
-
           <img
             src="${asset("images/front.heic")}"
             alt="My baby ❤️"/>
 
           <figcaption>My baby ❤️</figcaption>
-
         </figure>
 
       </div>
-
     </section>
   `;
 }
@@ -290,11 +288,9 @@ function timelinePage() {
               <p>${milestone.description}</p>
 
               <figure class="timeline-photo">
-
                 <img
                   src="${milestone.image}"
                   alt="${milestone.title}"/>
-
               </figure>
 
             </div>
@@ -303,7 +299,6 @@ function timelinePage() {
         `).join("")}
 
       </div>
-
     </section>
   `;
 }
@@ -321,19 +316,12 @@ function reminderPage() {
       </span>
 
       <div class="love-reminders">
-
         <p>You are so, so loved.</p>
-
         <p>You never have to earn my affection.</p>
-
         <p>I'm happy with you, even in the quiet moments.</p>
-
         <p>You don't have to have everything figured out.</p>
-
         <p>I'm grateful that I get to know you.</p>
-
         <p>You never EVER have to face everything alone.</p>
-
       </div>
 
     </section>
@@ -475,13 +463,8 @@ function readerScreen() {
     <main class="reader">
 
       <div class="reader-topline">
-
         <span>A little book of memories</span>
-
-        <span>
-          Pages ${leftPageNumber}–${rightPageNumber} of 4
-        </span>
-
+        <span>Pages ${leftPageNumber}–${rightPageNumber} of 4</span>
       </div>
 
       <div class="book-frame">
@@ -501,29 +484,18 @@ function readerScreen() {
               stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
-
         </button>
 
         <div class="book-spread">
 
           <div class="book-page book-page--left">
-
             ${renderPage(leftPageNumber)}
-
-            <span class="page-number">
-              ${leftPageNumber}
-            </span>
-
+            <span class="page-number">${leftPageNumber}</span>
           </div>
 
           <div class="book-page book-page--right">
-
             ${renderPage(rightPageNumber)}
-
-            <span class="page-number">
-              ${rightPageNumber}
-            </span>
-
+            <span class="page-number">${rightPageNumber}</span>
           </div>
 
         </div>
@@ -543,7 +515,6 @@ function readerScreen() {
               stroke-linecap="round"
               stroke-linejoin="round"/>
           </svg>
-
         </button>
 
       </div>
@@ -556,9 +527,7 @@ function readerScreen() {
         class="back-to-cover"
         id="backToCover"
         type="button">
-
         Back to cover
-
       </button>
 
     </main>
