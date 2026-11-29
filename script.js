@@ -14,11 +14,14 @@ function asset(path) {
 // SUGAR CUBE OPENING
 // =========================================
 
+
 function sugarCube() {
   return `
     <button class="sugar-cube" id="openCard" aria-label="Open Christmas card">
       <span class="cube-face cube-face--top"></span>
+
       <span class="cube-face cube-face--side"></span>
+
       <span class="cube-face cube-face--front">
         <span class="cube-label">OPEN ME</span>
       </span>
