@@ -365,7 +365,7 @@ button {
 }
 
 /* =========================================
-   AFFIRMATIONS — CORMORANT GARAMOND
+   PAGE 3 REMINDERS — CORMORANT GARAMOND
 ========================================= */
 
 .page .affirmations {
@@ -382,10 +382,8 @@ button {
   line-height: 1.5;
   letter-spacing: 0.3px;
   color: var(--ink);
-
   padding: 0 10px 18px;
   margin: 0 auto 22px;
-
   border-bottom: 1px solid rgba(154, 119, 71, 0.45);
 }
 
@@ -396,13 +394,13 @@ button {
 
 @media (max-width: 600px) {
   .page .affirmations p {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
     font-size: 21px;
     line-height: 1.5;
     padding-bottom: 15px;
     margin-bottom: 18px;
   }
 }
-
 
 /* =========================================
    SPOTIFY PLAYER
