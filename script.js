@@ -45,9 +45,11 @@ function firSprig() {
 function christmasLetter() {
   return `
     <section class="letter-page">
+
       ${firSprig()}
 
       <div class="page-content">
+
         <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
 
         <h1>Merry Christmas, my love.</h1>
@@ -73,6 +75,7 @@ function christmasLetter() {
         >
 
         <p class="image-caption">My baby ❤️</p>
+
       </div>
     </section>
   `;
@@ -117,6 +120,7 @@ function timelinePage() {
 
   return `
     <section class="timeline-page">
+
       <div class="page-content">
 
         <div class="timeline-heading">
@@ -128,9 +132,11 @@ function timelinePage() {
 
           ${memories.map((memory) => `
             <article class="timeline-item">
+
               <div class="timeline-marker"></div>
 
               <div class="timeline-entry">
+
                 <p class="timeline-date">${memory.date}</p>
 
                 <h3>${memory.title}</h3>
@@ -146,6 +152,7 @@ function timelinePage() {
                     >
                   `).join("")}
                 </div>
+
               </div>
             </article>
           `).join("")}
@@ -172,17 +179,20 @@ function reminderPage() {
 
   return `
     <section class="reminder-page">
+
       <div class="page-content">
 
         <p class="eyebrow">A LITTLE SOMETHING TO REMEMBER</p>
 
         <div class="reminder-list">
+
           ${reminders.map((reminder) => `
             <div class="reminder-item">
               <span class="reminder-heart" aria-hidden="true">♡</span>
               <p>${reminder}</p>
             </div>
           `).join("")}
+
         </div>
 
         <img
@@ -203,6 +213,7 @@ function reminderPage() {
 function voiceMessagePage() {
   return `
     <section class="voice-message-page">
+
       <div class="page-content">
 
         <p class="eyebrow">JUST FOR YOU</p>
@@ -222,6 +233,7 @@ function voiceMessagePage() {
         >
 
         <div class="spotify-card">
+
           <iframe
             src="https://open.spotify.com/embed/track/3jdP60owJ6h0qseocVMu4E?utm_source=generator"
             width="100%"
@@ -240,15 +252,18 @@ function voiceMessagePage() {
             rel="noopener noreferrer">
             Listen on Spotify ↗
           </a>
+
         </div>
 
         <div class="audio-card">
+
           <p class="audio-title">A message from me to you</p>
 
           <audio controls preload="metadata">
             <source src="${asset("voice-message.mp3")}" type="audio/mpeg">
             Your browser does not support audio playback.
           </audio>
+
         </div>
 
         <p class="closing-message">All my love, always.</p>
@@ -332,15 +347,19 @@ function readerScreen() {
         <div class="book-spread">
 
           <article class="book-page book-page--left">
+
             <div class="book-page-content">
               ${renderPage(leftPage)}
             </div>
+
           </article>
 
           <article class="book-page book-page--right">
+
             <div class="book-page-content">
               ${renderPage(rightPage)}
             </div>
+
           </article>
 
         </div>
@@ -388,6 +407,7 @@ function previousSpread() {
 
 function render() {
   if (view === "opening") {
+
     app.innerHTML = openingScreen();
 
     document
