@@ -209,7 +209,7 @@ button {
   white-space: pre-line;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 24px;
-  line-height: 500;
+  line-height: 1.65;
   letter-spacing: 0.3px;
   text-align:center;
   color: var(--ink);
@@ -365,29 +365,41 @@ button {
 }
 
 /* =========================================
-   ROMANTIC SCRIPT AFFIRMATIONS
+   AFFIRMATIONS — CORMORANT GARAMOND
 ========================================= */
 
-.page .letter-text.affirmations {
+.page .affirmations {
+  width: 100%;
+  max-width: 520px;
+  margin: 25px auto;
   text-align: center;
 }
 
-.page .letter-text.affirmations p.script {
-  font-family: 'Great Vibes', cursive !important;
-  font-size: 38px;
-  font-weight: 400;
+.page .affirmations p {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 23px;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0;
-  color: #9a7747;
-  text-align: center;
-  margin: 24px 0;
+  letter-spacing: 0.3px;
+  color: var(--ink);
+
+  padding: 0 10px 18px;
+  margin: 0 auto 22px;
+
+  border-bottom: 1px solid rgba(154, 119, 71, 0.45);
+}
+
+.page .affirmations p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
-  .page .letter-text.affirmations p.script {
-    font-size: 32px;
+  .page .affirmations p {
+    font-size: 21px;
     line-height: 1.5;
-    margin: 20px 0;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
   }
 }
 
@@ -415,45 +427,6 @@ button {
 @media (max-width: 600px) {
   .page .spotify-player {
     margin: 25px auto;
-  }
-}
-
-/* =========================================
-   AFFIRMATIONS
-   Same script font as the page headings
-========================================= */
-
-.page .affirmations {
-  width: 100%;
-  text-align: center;
-  margin: 20px auto;
-}
-
-.page .affirmations h2.script {
-  font-family: 'Great Vibes', cursive !important;
-  font-size: 42px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: #9a7747;
-  text-align: center;
-
-  padding: 0 0 18px;
-  margin: 20px auto 25px;
-
-  border-bottom: 1px solid rgba(154, 119, 71, 0.45);
-  max-width: 90%;
-}
-
-.page .affirmations h2.script:last-child {
-  border-bottom: none;
-}
-
-@media (max-width: 600px) {
-  .page .affirmations h2.script {
-    font-size: 34px;
-    line-height: 1.45;
-    padding-bottom: 15px;
-    margin: 18px auto 22px;
   }
 }
 
