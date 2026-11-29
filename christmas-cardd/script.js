@@ -111,13 +111,6 @@ const pages = [
         loading="lazy">
       </iframe>
     </div>
-
-    <div class="ornament">❦</div>
-
-    <div class="center">
-      <p class="small-label">Until every Christmas to come</p>
-      <h2 class="script">I love you.</h2>
-    </div>
   `
 
 ];
