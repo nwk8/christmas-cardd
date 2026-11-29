@@ -96,67 +96,6 @@ button {
  font-family: 'Great Vibes', cursive;
 }
 
-/* =========================================
-   FIR DECORATION
-========================================= */
-
-.fir-sprig {
-  position: absolute;
-  width: 180px;
-  height: 100px;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-
-/* =========================================
-   DECORATIVE STAR — PAGE 1 ONLY
-========================================= */
-
-.book-page--left > .fir-sprig {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: none;
-  opacity: 1;
-}
-
-.book-page--left > .fir-sprig span {
-  color: var(--gold);
-  font-size: 30px;
-  line-height: 1;
-}
-
-
-.opening-screen > .fir-sprig:first-child {
-  top: 25px;
-  left: 20px;
-}
-
-.opening-screen > .fir-sprig:last-child {
-  bottom: 25px;
-  right: 20px;
-  transform: rotate(180deg);
-}
-
-/* Fixed star on the first spread only */
-.book-page--left > .fir-sprig {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 
 
 .letter-heading {
@@ -169,22 +108,6 @@ button {
 
 .letter-heading h1 {
   margin: 0;
-}
-
-.letter-heading .fir-sprig {
-  position: static;
-  width: auto;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.letter-heading .fir-sprig span {
-  color: var(--gold);
-  font-size: 30px;
-  line-height: 1;
 }
 /* =========================================
    SUGAR CUBE

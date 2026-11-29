@@ -26,17 +26,6 @@ function sugarCube() {
   `;
 }
 
-// =========================================
-// DECORATIVE ELEMENT
-// =========================================
-
-function firSprig() {
-  return `
-    <div class="fir-sprig" aria-hidden="true">
-      <span>✦</span>
-    </div>
-  `;
-}
 
 // =========================================
 // PAGE 1 — CHRISTMAS LETTER
@@ -50,7 +39,7 @@ function christmasLetter() {
       <div class="page-content">
 
         <h1>Merry Christmas, Mpenzi</h1>
-          ${firSprig()}
+
 
         <p>
           I hope this Christmas brings you warmth na furaha tele,
