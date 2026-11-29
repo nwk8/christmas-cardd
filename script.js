@@ -17,7 +17,7 @@ let spread = 0;
 const TOTAL_SPREADS = 2;
 
 /* =========================================
-   IMAGE HELPER
+   IMAGE GALLERY HELPER
 ========================================= */
 
 function photoGallery(images, className = "") {
@@ -158,10 +158,6 @@ function christmasLetter() {
             src: "images/front-1.JPG",
             alt: "My baby ❤️",
             caption: "My baby ❤️"
-          },
-          {
-            src: "images/page-1.JPG",
-            alt: "Another special memory"
           }
         ], "letter-gallery")}
 
@@ -186,6 +182,7 @@ function timelinePage() {
         "images/aMelMelMel.jpg"
       ]
     },
+
     {
       date: "October 9,10,11th",
       title: "Our first date",
@@ -196,6 +193,7 @@ function timelinePage() {
         "images/timeline-3.JPG"
       ]
     },
+
     {
       date: "Our daily facetime calls",
       title: "A special memory",
