@@ -183,8 +183,7 @@ function timelinePage() {
       description:
         "when we first met / when you asked me to be my girlfriend, i was shocked and i remember thinking: holy shit i cant believe this is happening right now.",
       images: [
-        "images/aMelMelMel.jpg",
-        "images/10-10.JPG"
+        "images/aMelMelMel.jpg"
       ]
     },
     {
@@ -194,7 +193,6 @@ function timelinePage() {
         "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much.",
       images: [
         "images/timeline-1.JPG",
-        "images/usus.JPG",
         "images/timeline-3.JPG"
       ]
     },
@@ -275,10 +273,6 @@ function reminderPage() {
       </div>
 
       ${photoGallery([
-        {
-          src: "images/page3.JPG",
-          alt: "A memory for you"
-        },
         {
           src: "images/reminder.JPG",
           alt: "A little reminder"
