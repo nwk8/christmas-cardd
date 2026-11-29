@@ -94,10 +94,6 @@ button {
   letter-spacing: 1px;
 }
 
-.opening-screen h1 {
-  color: #e8d6b6;
-  font-size: 25px;
-}
 
 /* =========================================
    FIR DECORATION
@@ -631,6 +627,9 @@ button {
   font-style: italic;
   color: var(--green);
   margin: 15px 0 30px;
+}
+.voice-message p {
+  font-size: 18px;
 }
 
 /* =========================================

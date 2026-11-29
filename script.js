@@ -99,7 +99,7 @@ function timelinePage() {
       date: "October 9,10,11th",
       title: "Our first date",
       description:
-        "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much. “Mwenza wangu wa maisha",
+        "I wasn't sure whether I 'loved' you at first, but this date proved otherwise, I loved you so so much. Mwenza wangu wa maisha",
       images: [
         "images/timeline-1.JPG",
         "images/10-10.JPG"
@@ -168,7 +168,7 @@ function timelinePage() {
 function reminderPage() {
   const reminders = [
     "You are so, so loved. You are worthy of love even on your hardest days.",
-    "You never have to earn my affection.",
+    "You never have to earn my affection. :) ",
     "I accept all the things that I cannot change. There's nothing about you that you need to change to earn my love.",
     "I don't have to have everything figured out.",
     "I treat myself with compassion, even a fraction of the tenderness I see you with.",
