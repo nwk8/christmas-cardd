@@ -30,10 +30,6 @@ const pages = [
         something you could open whenever you wanted to be reminded
         of how loved you are.
       </p>
-
-      <p>
-        So here's a little piece of my heart, in writing.
-      </p>
     </div>
 
     <div class="ornament">✦</div>
